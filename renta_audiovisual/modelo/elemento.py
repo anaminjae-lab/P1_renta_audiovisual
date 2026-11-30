@@ -35,7 +35,7 @@ class Equipo(Tarifable):
         else:
             if(
                 not Clave.es_valida(clave)
-                or not clave[:3] != self.PREFIJO
+                or clave[:3] != self.PREFIJO
             ):
                 raise ValueError("Clave invalida para este tipo de equipo")
 
@@ -60,6 +60,11 @@ class Equipo(Tarifable):
 
     @nombre.setter
     def nombre(self, valor: str) -> None:
+        """Establece y valida el nombre del equipo.
+
+        Raises:
+            ValueError: si el nombre incumple las reglas de validación.
+        """
         nombre_limpio = valor.strip()
 
         if not nombre_limpio:
@@ -78,6 +83,13 @@ class Equipo(Tarifable):
 
     @precio_base.setter
     def precio_base(self, valor: float) -> None:
+        """Establece el precio base del equipo.
+
+        El precio debe ser positivo y finito.
+
+        Raises:
+            ValueError: si el precio no es positivo o finito.
+        """
         if not isfinite(valor) or valor <= 0:
             raise ValueError("El precio base debe ser positivo y finito")
 
@@ -103,7 +115,17 @@ class Equipo(Tarifable):
         """Valor del atributo distintivo del subtipo (para persistencia)."""
 
     def _calcular(self, dias: int) -> float:
-        """Tarifa del subtipo por ``dias`` (fórmula: §6 del DOCX, por deducir)."""
+        """Calcula la tarifa del equipo para el número de días indicado.
+
+        Utiliza el precio base, el factor del subtipo y los recargos
+        correspondientes a sus capacidades.
+
+        Args:
+            dias: Número de días de renta previamente validado.
+
+        Returns:
+            Importe de la renta antes de aplicar el IVA.
+        """
         subtotal = self.precio_base * dias
         total = subtotal * self.factor() * (1 + self.recargo())
         return self.redondear(total)
@@ -112,8 +134,14 @@ class Equipo(Tarifable):
 
     def copiar(self) -> "Equipo":
         """Crea un objeto equivalente con clave NUEVA (identidad distinta)."""
+        return Equipo.crear(
+            self.tipo,
+            self.nombre,
+            self.precio_base,
+            self.valor_atributo()
+        )
         # TODO E05: implementar `Equipo.copiar`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     @staticmethod
     def crear(
@@ -124,10 +152,23 @@ class Equipo(Tarifable):
         Raises:
             ValueError: si el prefijo no corresponde a ningún subtipo.
         """
+        match prefijo:
+            case "CAM":
+                return Camara(nombre, precio_base, valor, clave)
+
+            case "ILU":
+                return Iluminacion(nombre, precio_base, valor, clave)
+
+            case "AUD":
+                return Audio(nombre, precio_base, valor, clave)
+
+            case _:
+                raise ValueError(f"Prefijo desconocido: {prefijo}")
         # TODO E05: implementar `Equipo.crear`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     def __str__(self) -> str:
+        """Devuelve una representación legible del equipo como cadena."""
         return f"{self.clave} {self.nombre} (${self.precio_base:.2f}/día)"
 
 
@@ -146,32 +187,40 @@ class Capacidad:
 class Asegurable(Capacidad):
     """Capacidad: incluye póliza contra daño."""
 
-    RECARGO: ClassVar[float]  # TODO E05: valor por deducir de los ejemplos (§6)
+    RECARGO: ClassVar[float] = 0.10 # TODO E05: valor por deducir de los ejemplos (§6)
 
     def recargo(self) -> float:
+        """Devuelve el recargo correspondiente al seguro contra daños."""
         # TODO E05: implementar `Asegurable.recargo`
-        raise NotImplementedError
+        return Asegurable.RECARGO
+        #raise NotImplementedError
 
     def etiquetas(self) -> list[str]:
+        """Agrega la etiqueta asegurable y continúa la cadena cooperativa de super()."""
         # TODO E05: implementar `Asegurable.etiquetas`
-        raise NotImplementedError
+        return ["asegurable"] + super().etiquetas()
+       # raise NotImplementedError
 
 
 class Transportable(Capacidad):
     """Capacidad: incluye estuche y traslado."""
 
-    RECARGO: ClassVar[float]  # TODO E05: valor por deducir de los ejemplos (§6)
+    RECARGO: ClassVar[float] = 0.05 # TODO E05: valor por deducir de los ejemplos (§6)
 
     def recargo(self) -> float:
+        """Devuelve el recargo correspondiente al estuche y traslado."""
         # TODO E05: implementar `Transportable.recargo`
-        raise NotImplementedError
+        return Transportable.RECARGO
+        # raise NotImplementedError
 
     def etiquetas(self) -> list[str]:
+        """Agrega la etiqueta transportable y continúa la cadena cooperativa de super()."""
         # TODO E05: implementar `Transportable.etiquetas`
-        raise NotImplementedError
+        return ["transportable"] + super().etiquetas()
+        #raise NotImplementedError
 
 
-class Camara(Equipo):
+class Camara(Asegurable, Equipo):
     """Cámara de cine o fotografía. Atributo ``resolucion_mp`` (megapíxeles) entre 8 y 100."""
 
     # TODO E05: declarar las capacidades que hereda y su orden (§6 y prueba 05)
@@ -179,34 +228,57 @@ class Camara(Equipo):
     PREFIJO: ClassVar[str] = "CAM"
     MINIMO: ClassVar[int] = 8
     MAXIMO: ClassVar[int] = 100
-    ESCALA: ClassVar[int]  # TODO E05: valor por deducir de los ejemplos (§6)
+    ESCALA: ClassVar[int] = 100 # TODO E05: valor por deducir de los ejemplos (§6)
 
     def __init__(self, nombre: str, precio_base: float, resolucion_mp: int, clave: str | None = None) -> None:
+        """Inicializa una cámara con nombre, precio base, resolución y clave opcional."""
         # TODO E05: implementar `Camara.__init__`
-        raise NotImplementedError
+        super().__init__(nombre, precio_base, clave)
+        self.resolucion_mp = resolucion_mp
+        #raise NotImplementedError
 
     @property
     def resolucion_mp(self) -> int:
-        """megapíxeles."""
+        """Devuelve la resolución de la cámara en megapíxeles.
+
+        La propiedad admite valores entre 8 y 100, inclusive.
+
+        Raises:
+            ValueError: al asignar un valor fuera del rango permitido.
+        """
+        return self._resolucion_mp
         # TODO E05: implementar `Camara.resolucion_mp`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     @resolucion_mp.setter
     def resolucion_mp(self, valor: int) -> None:
+        """Establece la resolución de la cámara en megapíxeles.
+
+        Raises:
+            ValueError: si la resolución está fuera del rango de 8 a 100.
+        """
+        if not self.MINIMO <= valor <= self.MAXIMO:
+            raise ValueError(
+                "resolucion debe ser entre 8 y 100"
+            )
+        self._resolucion_mp = valor
         # TODO E05: implementar `Camara.resolucion_mp`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     def factor(self) -> float:
         """Factor propio del subtipo; depende de ``resolucion_mp`` y de ``ESCALA``."""
+        return 1 + self.resolucion_mp / self.ESCALA
         # TODO E05: implementar `Camara.factor`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     def valor_atributo(self) -> int:
+        """Devuelve la resolución en megapíxeles para la persistencia del equipo."""
         # TODO E05: implementar `Camara.valor_atributo`
-        raise NotImplementedError
+        return self.resolucion_mp
+        #raise NotImplementedError
 
 
-class Iluminacion(Equipo):
+class Iluminacion(Transportable, Equipo):
     """Luminaria de estudio. Atributo ``potencia_w`` (watts) entre 50 y 2000."""
 
     # TODO E05: declarar las capacidades que hereda y su orden (§6 y prueba 05)
@@ -214,34 +286,55 @@ class Iluminacion(Equipo):
     PREFIJO: ClassVar[str] = "ILU"
     MINIMO: ClassVar[int] = 50
     MAXIMO: ClassVar[int] = 2000
-    ESCALA: ClassVar[int]  # TODO E05: valor por deducir de los ejemplos (§6)
+    ESCALA: ClassVar[int] = 2000 # TODO E05: valor por deducir de los ejemplos (§6)
 
     def __init__(self, nombre: str, precio_base: float, potencia_w: int, clave: str | None = None) -> None:
+        """Inicializa una luminaria con nombre, precio base, potencia y clave opcional."""
         # TODO E05: implementar `Iluminacion.__init__`
-        raise NotImplementedError
+        super().__init__(nombre, precio_base, clave)
+        self.potencia_w = potencia_w
+        #raise NotImplementedError
 
     @property
     def potencia_w(self) -> int:
-        """watts."""
+        """Devuelve la potencia de la luminaria en watts.
+
+        La propiedad admite valores entre 50 y 2000, inclusive.
+
+        Raises:
+            ValueError: al asignar un valor fuera del rango permitido.
+        """
         # TODO E05: implementar `Iluminacion.potencia_w`
-        raise NotImplementedError
+        return self._potencia_w
+        #raise NotImplementedError
 
     @potencia_w.setter
     def potencia_w(self, valor: int) -> None:
+        """Establece la potencia de la luminaria en watts.
+
+        Raises:
+            ValueError: si la potencia está fuera del rango de 50 a 2000.
+        """
+        if not 50 <= valor <= 2000:
+            raise ValueError("potencia debe ser entre 50 y 2000")
+        self._potencia_w = valor
         # TODO E05: implementar `Iluminacion.potencia_w`
-        raise NotImplementedError
+        #raise NotImplementedError
 
     def factor(self) -> float:
         """Factor propio del subtipo; depende de ``potencia_w`` y de ``ESCALA``."""
         # TODO E05: implementar `Iluminacion.factor`
-        raise NotImplementedError
+        return 1 + self.potencia_w / self.ESCALA
+        #raise NotImplementedError
 
     def valor_atributo(self) -> int:
+        """Devuelve la potencia en watts para la persistencia del equipo."""
         # TODO E05: implementar `Iluminacion.valor_atributo`
-        raise NotImplementedError
+        return self.potencia_w
+        #raise NotImplementedError
 
 
-class Audio(Equipo):
+class Audio(Asegurable, Transportable, Equipo):
     """Consola o kit de audio. Atributo ``canales`` (canales) entre 1 y 32."""
 
     # TODO E05: declarar las capacidades que hereda y su orden (§6 y prueba 05)
@@ -249,33 +342,61 @@ class Audio(Equipo):
     PREFIJO: ClassVar[str] = "AUD"
     MINIMO: ClassVar[int] = 1
     MAXIMO: ClassVar[int] = 32
-    ESCALA: ClassVar[int]  # TODO E05: valor por deducir de los ejemplos (§6)
+    ESCALA: ClassVar[int] = 32 # TODO E05: valor por deducir de los ejemplos (§6)
 
     def __init__(self, nombre: str, precio_base: float, canales: int, clave: str | None = None) -> None:
+        """Inicializa un equipo de audio con nombre, precio base, canales y clave opcional."""
         # TODO E05: implementar `Audio.__init__`
-        raise NotImplementedError
+        super().__init__(nombre, precio_base, clave)
+        self.canales = canales
+        #raise NotImplementedError
 
     @property
     def canales(self) -> int:
-        """canales."""
+        """Devuelve el número de canales del equipo de audio.
+
+        La propiedad admite valores entre 1 y 32, inclusive.
+
+        Raises:
+            ValueError: al asignar un valor fuera del rango permitido.
+        """
         # TODO E05: implementar `Audio.canales`
-        raise NotImplementedError
+        return self._canales
+        #raise NotImplementedError
 
     @canales.setter
     def canales(self, valor: int) -> None:
+        """Establece el número de canales del equipo de audio.
+
+        Raises:
+            ValueError: si el número de canales está fuera del rango de 1 a 32.
+        """
         # TODO E05: implementar `Audio.canales`
-        raise NotImplementedError
+        if not self.MINIMO <= valor <= self.MAXIMO:
+            raise ValueError(
+                "canales debe ser entre 1 y 32"
+            )
+        self._canales = valor
+        #raise NotImplementedError
 
     def factor(self) -> float:
         """Factor propio del subtipo; depende de ``canales`` y de ``ESCALA``."""
         # TODO E05: implementar `Audio.factor`
-        raise NotImplementedError
+        return 1 + self.canales / self.ESCALA
+        #raise NotImplementedError
 
     def valor_atributo(self) -> int:
+        """Devuelve el número de canales para la persistencia del equipo."""
         # TODO E05: implementar `Audio.valor_atributo`
-        raise NotImplementedError
+        return self.canales
+        #raise NotImplementedError
 
     def recargo(self) -> float:
-        """Colisión: ambas capacidades definen recargo(); resuélvela de forma explícita (regla: §6)."""
+        """Combina los recargos de Asegurable y Transportable.
+
+        Resuelve explícitamente la colisión de métodos heredados
+        mediante la suma de los recargos de ambas capacidades.
+        """
         # TODO E05: implementar `Audio.recargo`
-        raise NotImplementedError
+        return Asegurable.recargo(self) + Transportable.recargo(self)
+        #raise NotImplementedError
