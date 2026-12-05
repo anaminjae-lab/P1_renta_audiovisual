@@ -93,9 +93,16 @@ class Renta:
             #raise NotImplementedError
 
         def importe(self) -> float:
-            """Importe de la línea = cotización polimórfica del equipo."""
+            """Calcula el importe de la línea mediante la cotización
+                polimórfica del equipo por los días de renta.
+
+            Returns:
+                Importe de la línea en MXN, sin IVA y antes de aplicar
+                el descuento de la productora.
+            """
             # TODO E08: implementar `Renta.Linea.importe`
-            raise NotImplementedError
+            return self.equipo.cotizar(self.dias)
+            #raise NotImplementedError
 
     def __init__(
         self,
@@ -274,19 +281,52 @@ class Renta:
         #raise NotImplementedError
 
     def subtotal(self) -> float:
-        """Suma de importes de las líneas."""
+        """Calcula el subtotal de los importes de las líneas
+        que pertenecen a la renta.
+
+        Returns:
+            Subtotal en MXN redondeado a dos decimales,
+            sin IVA y antes de aplicar el descuento.
+            Si no existen líneas, devuelve 0.0.
+        """
         # TODO E08: implementar `Renta.subtotal`
-        raise NotImplementedError
+        return Tarifable.redondear(
+            sum((linea.importe() for linea in self.lineas), 0.0)
+        )
+        #raise NotImplementedError
 
     def descuento(self) -> float:
-        """Monto de descuento según el nivel del productora."""
+        """Calcula el monto del descuento de la renta según
+        el nivel de la productora.
+
+        Obtiene el subtotal y aplica la fracción de descuento
+        correspondiente al nivel de la productora.
+
+        Returns:
+            Monto del descuento en MXN, redondeado a dos
+            decimales. Si no existen líneas o el nivel no
+            aplica descuento, devuelve 0.0.
+        """
         # TODO E08: implementar `Renta.descuento`
-        raise NotImplementedError
+        return Tarifable.redondear(
+            self.subtotal() * self.productora.descuento()
+        )
+        #raise NotImplementedError
 
     def total(self) -> float:
-        """Total = subtotal - descuento."""
+        """Calcula el importe final de la renta después de
+        aplicar el descuento correspondiente a la productora.
+
+        Returns:
+            Total de la renta en MXN, redondeado a dos
+            decimales y sin IVA. Si la renta no contiene
+            líneas, devuelve 0.0.
+        """
         # TODO E08: implementar `Renta.total`
-        raise NotImplementedError
+        return Tarifable.redondear(
+            self.subtotal() - self.descuento()
+        )
+        #raise NotImplementedError
 
     def __getstate__(self) -> dict[str, object]:
         """Excluye el candado (no serializable), equivalente a ``transient``."""
