@@ -12,45 +12,167 @@ class Inventario:
     """Agregación de equipos: los contiene, pero no los crea ni los destruye."""
 
     def __init__(self, *equipos: Equipo) -> None:
-        # TODO E09: implementar `Inventario.__init__`
-        raise NotImplementedError
+        """Inicializa el inventario con equipos existentes.
 
-    def agregar(self, *equipos: Equipo) -> int:
-        """Agrega uno o varios; rechaza claves repetidas. Devuelve cuántos agregó."""
-        # TODO E09: implementar `Inventario.agregar`
-        raise NotImplementedError
-
-    def obtener(self, clave: str) -> Equipo:
-        """Raises: KeyError si no existe."""
-        # TODO E09: implementar `Inventario.obtener`
-        raise NotImplementedError
-
-    def quitar(self, clave: str) -> Equipo:
-        # TODO E09: implementar `Inventario.quitar`
-        raise NotImplementedError
-
-    def todos(self) -> tuple[Equipo, ...]:
-        """Vista inmutable en orden de inserción."""
-        # TODO E09: implementar `Inventario.todos`
-        raise NotImplementedError
-
-    def __len__(self) -> int:
-        # TODO E09: implementar `Inventario.__len__`
-        raise NotImplementedError
-
-    def buscar(self, **criterios: object) -> list[Equipo]:
-        """Filtra por ``tipo=``, ``texto=`` (en el nombre) y ``precio_max=``.
+        Args:
+            *equipos: Equipos opcionales que se agregan al inventario.
 
         Raises:
-            ValueError: criterio desconocido.
+            ValueError: Si existen claves de equipos repetidas.
+        """
+        # TODO E09: implementar `Inventario.__init__`
+        self.__equipos: dict[str, Equipo] = {}
+
+        if equipos:
+            self.agregar(*equipos)
+        #raise NotImplementedError
+
+    def agregar(self, *equipos: Equipo) -> int:
+        """Agrega uno o varios equipos existentes al inventario.
+
+        Args:
+            *equipos: Equipos que se incorporarán al inventario.
+
+        Returns:
+            Cantidad de equipos agregados.
+
+        Raises:
+            ValueError: Si la clave de un equipo ya existe
+                en el inventario.
+        """
+        # TODO E09: implementar `Inventario.agregar`
+        for equipo in equipos:
+            if equipo.clave in self.__equipos:
+                raise ValueError(f"Clave repetida: {equipo.clave}")
+
+            self.__equipos[equipo.clave] = equipo
+        return len(equipos)
+        #raise NotImplementedError
+
+    def obtener(self, clave: str) -> Equipo:
+        """Recupera un equipo del inventario mediante su clave.
+
+        Args:
+            clave: Identificador único del equipo.
+
+        Returns:
+            Referencia al equipo asociado a la clave.
+
+        Raises:
+            KeyError: Si la clave no existe en el inventario.
+        """
+        # TODO E09: implementar `Inventario.obtener`
+        return self.__equipos[clave]
+        #raise NotImplementedError
+
+    def quitar(self, clave: str) -> Equipo:
+        """Retira un equipo del inventario mediante su clave.
+
+        Args:
+            clave: Identificador único del equipo.
+
+        Returns:
+            Referencia al equipo retirado del inventario.
+
+        Raises:
+            KeyError: Si la clave no existe en el inventario.
+        """
+        # TODO E09: implementar `Inventario.quitar`
+        return self.__equipos.pop(clave)
+        #raise NotImplementedError
+
+    def todos(self) -> tuple[Equipo, ...]:
+        """Devuelve los equipos en orden de inserción.
+
+        Returns:
+            Tupla inmutable con las referencias a todos los
+            equipos almacenados en el inventario.
+        """
+        # TODO E09: implementar `Inventario.todos`
+        return tuple(self.__equipos.values())
+        #raise NotImplementedError
+
+    def __len__(self) -> int:
+        """Devuelve la cantidad de equipos del inventario.
+
+        Returns:
+            Número de equipos almacenados en el inventario.
+        """
+        # TODO E09: implementar `Inventario.__len__`
+        return len(self.__equipos)
+        #raise NotImplementedError
+
+    def buscar(self, **criterios: object) -> list[Equipo]:
+        """Filtra los equipos mediante criterios combinables.
+
+        Args:
+            **criterios: Criterios de búsqueda por tipo,
+                texto en el nombre y precio base máximo.
+
+        Returns:
+            Lista de equipos que cumplen todos los criterios,
+            conservando el orden de inserción.
+
+        Raises:
+            ValueError: Si el criterio es desconocido o
+                su valor tiene un tipo incorrecto.
         """
         # TODO E09: implementar `Inventario.buscar`
-        raise NotImplementedError
+        resultados = list(self.__equipos.values())
+
+        for criterio, valor in criterios.items():
+            match criterio:
+                case "tipo":
+                    if not isinstance(valor, str):
+                        raise ValueError("El tipo debe ser texto")
+
+                    resultados = [
+                        e for e in resultados
+                        if e.tipo == valor
+                    ]
+                case "texto":
+                    if not isinstance(valor, str):
+                        raise ValueError("El criterio texto debe ser str")
+                    resultados = [
+                        e for e in resultados
+                        if valor.lower() in e.nombre.lower()
+                    ]
+
+                case "precio_max":
+                    if not isinstance(valor, (int, float)):
+                        raise ValueError("El precio_max debe ser un numero")
+                    resultados = [
+                        e for e in resultados
+                        if e.precio_base <= valor
+                    ]
+                case _:
+                    raise ValueError(f"El criterio no existe: {criterio}")
+        return resultados
+        #raise NotImplementedError
 
     def ordenados(self, por: str = "nombre", descendente: bool = False) -> list[Equipo]:
         """Ordena por ``"nombre"``, ``"precio"`` o ``"clave"`` usando ``key=lambda``."""
         # TODO E09: implementar `Inventario.ordenados`
-        raise NotImplementedError
+        match por:
+            case "nombre":
+                return sorted(self.__equipos.values(),
+                              key=lambda e: e.nombre,
+                              reverse=descendente,
+                              )
+            case "precio":
+                return sorted(self.__equipos.values(),
+                              key=lambda e: e.precio_base,
+                              reverse=descendente,
+                              )
+            case "clave":
+                return sorted(self.__equipos.values(),
+                              key=lambda e: e.clave,
+                              reverse=descendente,
+                              )
+            case _:
+                raise ValueError(f"Criterio desconocido {por}")
+
+        #raise NotImplementedError
 
     def resumen_por_tipo(self) -> dict[str, int]:
         """Cuenta equipos por tipo usando una CLASE LOCAL como acumulador."""
