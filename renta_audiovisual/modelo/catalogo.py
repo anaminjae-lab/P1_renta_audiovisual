@@ -175,16 +175,38 @@ class Inventario:
         #raise NotImplementedError
 
     def resumen_por_tipo(self) -> dict[str, int]:
-        """Cuenta equipos por tipo usando una CLASE LOCAL como acumulador."""
+        """Cuenta los equipos del inventario mediante una clase local.
 
+        Utiliza un acumulador para registrar la cantidad de equipos
+        existentes de cada tipo.
+
+        Returns:
+            Diccionario con el tipo de equipo como clave y su
+            cantidad como valor. Si el inventario está vacío,
+            devuelve un diccionario vacío.
+        """
         class Acumulador:
-            """Clase local: sólo existe dentro de este método."""
+            """Clase local que contabiliza los equipos por tipo.
+
+            Attributes:
+                cuentas: Diccionario con las cantidades por tipo.
+            """
 
             def __init__(self) -> None:
+                """Inicializa el diccionario de cantidades vacío."""
                 self.cuentas: dict[str, int] = {}
 
             def sumar(self, tipo: str) -> None:
-                self.cuentas[tipo] = self.cuentas.get(tipo, 0) + 1
+                """Incrementa la cantidad correspondiente a un tipo.
 
+                Args:
+                    tipo: Identificador del tipo de equipo.
+                """
+                self.cuentas[tipo] = self.cuentas.get(tipo, 0) + 1
         # TODO E10: implementar `Inventario.resumen_por_tipo`
-        raise NotImplementedError
+        acumulador = Acumulador()
+        for equipo in self.__equipos.values():
+            acumulador.sumar(equipo.tipo)
+
+        return acumulador.cuentas
+        #raise NotImplementedError
