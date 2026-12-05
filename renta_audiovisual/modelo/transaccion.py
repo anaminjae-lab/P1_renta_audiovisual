@@ -24,30 +24,73 @@ class Renta:
     CERRADA: ClassVar[str] = "CERRADA"
     CANCELADA: ClassVar[str] = "CANCELADA"
     # TODO E07: traducir el diagrama de estados (§6) a una tabla de transiciones
-    TRANSICIONES: ClassVar[dict[str, tuple[str, ...]]]
+    TRANSICIONES: ClassVar[dict[str, tuple[str, ...]]]={
+        ABIERTA: (EN_CURSO, CANCELADA),
+        EN_CURSO: (CERRADA, CANCELADA),
+        CERRADA:(),
+        CANCELADA:(),
+    }
+    """Relaciona cada estado con sus posibles estados de destino.
+
+        Las tuplas vacías representan estados terminales que no
+        permiten nuevas transiciones.
+        """
 
     class Linea:
         """Parte de la composición: sólo existe dentro de su transacción."""
 
         def __init__(self, contenedora: "Renta", equipo: Equipo, dias: int) -> None:
+            """Inicializa una línea asociada a su renta contenedora.
+
+            Args:
+                contenedora: Renta propietaria de la línea.
+                equipo: Equipo audiovisual que se renta.
+                dias: Cantidad de días de renta.
+
+            Raises:
+                ValueError: Si los días no son un entero mayor o igual a uno.
+            """
             # TODO E07: implementar `Renta.Linea.__init__`
-            raise NotImplementedError
+            if type(dias) is not int or dias < 1:
+                raise ValueError("Los dias deben ser un entero mayor o igual a 1")
+
+            self.__contenedora = contenedora
+            self.__equipo = equipo
+            self.__dias = dias
+            #raise NotImplementedError
 
         @property
         def contenedora(self) -> "Renta":
-            """Referencia explícita al todo."""
+            """Devuelve la renta propietaria de esta línea.
+
+            Returns:
+                Referencia a la instancia de Renta que contiene la línea.
+            """
             # TODO E07: implementar `Renta.Linea.contenedora`
-            raise NotImplementedError
+            return self.__contenedora
+            #raise NotImplementedError
 
         @property
         def equipo(self) -> Equipo:
+            """Devuelve el equipo audiovisual asociado a la línea.
+
+            Returns:
+                Referencia al equipo que se renta.
+            """
             # TODO E07: implementar `Renta.Linea.equipo`
-            raise NotImplementedError
+            return self.__equipo
+            #raise NotImplementedError
 
         @property
         def dias(self) -> int:
+            """Devuelve la cantidad de días de renta de la línea.
+
+            Returns:
+                Número entero de días, mayor o igual a uno.
+            """
             # TODO E07: implementar `Renta.Linea.dias`
-            raise NotImplementedError
+            return self.__dias
+            #raise NotImplementedError
 
         def importe(self) -> float:
             """Importe de la línea = cotización polimórfica del equipo."""
@@ -62,58 +105,173 @@ class Renta:
         estado: str = "ABIERTA",
         alertada: bool = False,
     ) -> None:
+        """Inicializa una renta nueva o recuperada de persistencia.
+
+        Args:
+            productora: Productora asociada a la renta.
+            fecha: Fecha de apertura.
+            clave: Clave existente o None para generar una nueva.
+            estado: Estado inicial o recuperado de la renta.
+            alertada: Indica si el monitor ya emitió una alerta.
+
+        Raises:
+            ValueError: Si la clave o el estado son inválidos.
+        """
+
         # TODO E07: implementar `Renta.__init__`
-        raise NotImplementedError
+        if estado not in self.TRANSICIONES:
+            raise ValueError("Estado de renta no valido")
+
+        if clave is None:
+            self.__clave = Clave.siguiente(self.PREFIJO)
+        else:
+            if not Clave.es_valida(clave) or clave[:3] != self.PREFIJO:
+                raise ValueError("Clave de renta no valido")
+
+            Clave.registrar(clave)
+            self.__clave = clave
+        self.__productora = productora
+        self.__fecha = fecha
+        self.__estado = estado
+        self.__lineas: list[Renta.Linea] = []
+        self._candado = threading.Lock()
+        self.alertada = alertada
+        #raise NotImplementedError
 
     @property
     def clave(self) -> str:
+        """Devuelve la clave identificadora de la renta.
+
+        Returns:
+            Clave de la renta con prefijo REN.
+        """
         # TODO E07: implementar `Renta.clave`
-        raise NotImplementedError
+        return self.__clave
+        #raise NotImplementedError
 
     @property
     def productora(self) -> Productora:
+        """Devuelve la productora asociada a la renta.
+
+        Returns:
+            Referencia a la instancia de Productora asociada.
+        """
         # TODO E07: implementar `Renta.productora`
-        raise NotImplementedError
+        return self.__productora
+        #raise NotImplementedError
 
     @property
     def fecha(self) -> date:
+        """Devuelve la fecha de apertura de la renta.
+
+        Returns:
+            Objeto date que representa la fecha de apertura.
+        """
         # TODO E07: implementar `Renta.fecha`
-        raise NotImplementedError
+        return self.__fecha
+        #raise NotImplementedError
 
     @property
     def estado(self) -> str:
+        """Devuelve el estado actual de la renta.
+
+        Returns:
+            Estado actual: ABIERTA, EN_CURSO, CERRADA o CANCELADA.
+        """
         # TODO E07: implementar `Renta.estado`
-        raise NotImplementedError
+        return self.__estado
+        #raise NotImplementedError
 
     @property
     def lineas(self) -> tuple["Renta.Linea", ...]:
-        """Vista inmutable de las líneas."""
+        """Devuelve una vista inmutable de las líneas de la renta.
+
+        Returns:
+            Tupla con las líneas que pertenecen a la renta.
+        """
         # TODO E07: implementar `Renta.lineas`
-        raise NotImplementedError
+        return tuple(self.__lineas)
+        #raise NotImplementedError
 
     def agregar(self, equipo: Equipo, dias: int) -> "Renta.Linea":
-        """Crea y posee una línea; sólo en estado ABIERTA. Sección crítica."""
-        # TODO E07: implementar `Renta.agregar`
-        raise NotImplementedError
+        """Crea y agrega una línea a la renta de forma sincronizada.
 
-    def _restaurar_linea(self, equipo: Equipo, dias: int) -> None:
-        """Uso exclusivo de persistencia: agrega sin validar el estado."""
-        # TODO E07: implementar `Renta._restaurar_linea`
-        raise NotImplementedError
+        Args:
+            equipo: Equipo audiovisual que se desea rentar.
+            dias: Cantidad de días de renta.
 
-    def cambiar_estado(self, nuevo: str) -> None:
-        """Aplica una transición válida de TRANSICIONES.
+        Returns:
+            Línea creada y asociada a esta renta.
 
         Raises:
-            ValueError: transición no permitida o EN_CURSO sin líneas.
+            ValueError: Si la renta no está abierta o los días
+                no son un entero mayor o igual a uno.
+        """
+        # TODO E07: implementar `Renta.agregar`
+        with self._candado:
+            if self.__estado != self.ABIERTA:
+                raise ValueError("La renta debe estar abierta")
+            linea = self.Linea(self, equipo, dias)
+            self.__lineas.append(linea)
+            return linea
+        #raise NotImplementedError
+
+    def _restaurar_linea(self, equipo: Equipo, dias: int) -> None:
+        """Reconstruye una línea durante la recuperación de una renta.
+
+        Agrega la línea sin validar el estado de la renta.
+        Su uso está destinado exclusivamente a la persistencia.
+
+        Args:
+            equipo: Equipo audiovisual asociado a la línea.
+            dias: Cantidad de días de renta.
+
+        Raises:
+            ValueError: Si los días no son un entero mayor
+                o igual a uno.
+        """
+        # TODO E07: implementar `Renta._restaurar_linea`
+        with self._candado:
+            linea = self.Linea(self, equipo, dias)
+            self.__lineas.append(linea)
+        #raise NotImplementedError
+
+    def cambiar_estado(self, nuevo: str) -> None:
+        """Cambia el estado de la renta de forma sincronizada.
+
+        Valida la transición mediante la tabla TRANSICIONES
+        y exige al menos una línea para pasar a EN_CURSO.
+
+        Args:
+           nuevo: Estado de destino de la renta.
+
+        Raises:
+            ValueError: Si la transición no está permitida
+                o se intenta pasar a EN_CURSO sin líneas.
         """
         # TODO E07: implementar `Renta.cambiar_estado`
-        raise NotImplementedError
+        with self._candado:
+            if nuevo not in self.TRANSICIONES[self.__estado]:
+                raise ValueError("Transicion de estado no permitida")
+
+            if nuevo == self.EN_CURSO and not self.__lineas:
+                raise ValueError("La renta debe tener al menos una linea")
+
+            self.__estado = nuevo
+        #raise NotImplementedError
 
     def antiguedad(self, hoy: date) -> int:
-        """Días transcurridos desde la apertura."""
+        """Calcula los días transcurridos desde la apertura.
+
+        Args:
+            hoy: Fecha de referencia para calcular la antigüedad.
+
+        Returns:
+            Número de días entre la apertura y la fecha de referencia.
+        """
         # TODO E07: implementar `Renta.antiguedad`
-        raise NotImplementedError
+        return (hoy - self.__fecha).days
+        #raise NotImplementedError
 
     def subtotal(self) -> float:
         """Suma de importes de las líneas."""
@@ -141,5 +299,19 @@ class Renta:
         raise NotImplementedError
 
     def __str__(self) -> str:
+        """Devuelve una representación textual de la renta.
+
+        Returns:
+            Cadena con la clave, productora, fecha, estado
+            y cantidad de líneas de la renta.
+        """
         # TODO E07: implementar `Renta.__str__`
-        raise NotImplementedError
+        return (
+            f"{self.clave} | "
+            f"{self.clave} | "
+            f"{self.productora.nombre} | "
+            f"{self.fecha} | "
+            f"{self.estado} | "
+            f"Líneas: {len(self.lineas)}"
+        )
+        #raise NotImplementedError
