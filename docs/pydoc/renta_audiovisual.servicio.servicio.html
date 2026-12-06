@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.servicio.servicio</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.servicio.html" class="white">servicio</a>.servicio</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/servicio/servicio.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\servicio\servicio.py</a></td></tr></table>
+    <p><span class="code">E15–E16&nbsp;y&nbsp;E12.&nbsp;Fachada&nbsp;única&nbsp;del&nbsp;dominio&nbsp;Renta&nbsp;de&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;<br>
+Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerarquia13.py<br>
+(clase&nbsp;anidada&nbsp;``Monitor``),&nbsp;thread07.py&nbsp;(hilo&nbsp;como&nbsp;clase),&nbsp;construccion09.py.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="renta_audiovisual.persistencia.respaldo.html">renta_audiovisual.persistencia.respaldo</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.servicio.servicio.html#ServicioRentas">ServicioRentas</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ServicioRentas">class <strong>ServicioRentas</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE8499C5B0&amp;gt;<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ServicioRentas-__enter__"><strong>__enter__</strong></a>(self) -&gt; 'ServicioRentas'</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;ciclo&nbsp;de&nbsp;vida</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-__exit__"><strong>__exit__</strong></a>(
+    self,
+    tipo: type[BaseException] | None,
+    valor: BaseException | None,
+    traza: traceback | None
+) -&gt; None</dt></dl>
+
+<dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
+    self,
+    ruta_bd: str = ':memory:',
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE8499C5B0&gt;
+) -&gt; None</dt><dd><span class="code">``reloj``&nbsp;inyectable&nbsp;para&nbsp;pruebas&nbsp;deterministas.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-abrir"><strong>abrir</strong></a>(self, clave_productora: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Abre&nbsp;una&nbsp;renta&nbsp;con&nbsp;la&nbsp;fecha&nbsp;del&nbsp;reloj&nbsp;inyectado.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-agregar_linea"><strong>agregar_linea</strong></a>(self, clave_renta: str, clave_equipo: str, dias: int) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt></dl>
+
+<dl><dt><a name="ServicioRentas-cambiar_estado"><strong>cambiar_estado</strong></a>(self, clave_renta: str, nuevo: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt></dl>
+
+<dl><dt><a name="ServicioRentas-conteo_por_estado"><strong>conteo_por_estado</strong></a>(self) -&gt; dict[str, int]</dt><dd><span class="code">Número&nbsp;de&nbsp;rentas&nbsp;por&nbsp;estado&nbsp;(los&nbsp;4&nbsp;estados&nbsp;siempre&nbsp;presentes).</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-detener_monitor"><strong>detener_monitor</strong></a>(self) -&gt; None</dt><dd><span class="code">Detiene&nbsp;cooperativamente&nbsp;el&nbsp;monitor&nbsp;activo.<br>
+&nbsp;<br>
+Espera&nbsp;su&nbsp;finalización&nbsp;sin&nbsp;mantener&nbsp;adquirido&nbsp;el&nbsp;candado<br>
+del&nbsp;servicio&nbsp;y&nbsp;libera&nbsp;la&nbsp;referencia&nbsp;al&nbsp;hilo&nbsp;terminado.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-ingresos_por_tipo"><strong>ingresos_por_tipo</strong></a>(self) -&gt; dict[str, float]</dt><dd><span class="code">Suma&nbsp;de&nbsp;importes&nbsp;de&nbsp;rentas&nbsp;CERRADAS&nbsp;agrupada&nbsp;por&nbsp;tipo&nbsp;de&nbsp;equipo.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-iniciar_monitor"><strong>iniciar_monitor</strong></a>(self, periodo: float = 60.0) -&gt; None</dt><dd><span class="code">Inicia&nbsp;el&nbsp;monitor&nbsp;si&nbsp;no&nbsp;existe&nbsp;otro&nbsp;en&nbsp;ejecución.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;periodo:&nbsp;Intervalo&nbsp;en&nbsp;segundos&nbsp;entre&nbsp;revisiones.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-productoras"><strong>productoras</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt></dl>
+
+<dl><dt><a name="ServicioRentas-registrar_equipo"><strong>registrar_equipo</strong></a>(self, equipo: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;casos&nbsp;de&nbsp;uso</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-registrar_productora"><strong>registrar_productora</strong></a>(
+    self,
+    productora: renta_audiovisual.modelo.actor.Productora
+) -&gt; None</dt></dl>
+
+<dl><dt><a name="ServicioRentas-rentas"><strong>rentas</strong></a>(self, estado: str | None = None) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Todas&nbsp;o&nbsp;sólo&nbsp;las&nbsp;del&nbsp;estado&nbsp;indicado.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-respaldar"><strong>respaldar</strong></a>(self, ruta: str | pathlib._local.Path) -&gt; int</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;respaldo</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-revisar"><strong>revisar</strong></a>(self) -&gt; tuple[int, int]</dt><dd><span class="code">Revisa&nbsp;las&nbsp;rentas&nbsp;y&nbsp;aplica&nbsp;las&nbsp;reglas&nbsp;del&nbsp;monitor.<br>
+&nbsp;<br>
+Cancela&nbsp;las&nbsp;rentas&nbsp;abiertas&nbsp;sin&nbsp;líneas&nbsp;con&nbsp;antigüedad<br>
+mayor&nbsp;o&nbsp;igual&nbsp;a&nbsp;un&nbsp;día.&nbsp;Emite&nbsp;una&nbsp;única&nbsp;alerta&nbsp;para<br>
+las&nbsp;rentas&nbsp;en&nbsp;curso&nbsp;que&nbsp;superan&nbsp;el&nbsp;plazo&nbsp;establecido.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Tupla&nbsp;con&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;rentas&nbsp;canceladas&nbsp;y<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alertas&nbsp;emitidas,&nbsp;respectivamente.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-suscribir"><strong>suscribir</strong></a>(self, oyente: renta_audiovisual.eventos.oyentes.Oyente) -&gt; None</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;eventos</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-ticket_promedio"><strong>ticket_promedio</strong></a>(self) -&gt; float</dt><dd><span class="code">Promedio&nbsp;del&nbsp;total&nbsp;de&nbsp;las&nbsp;rentas&nbsp;CERRADAS&nbsp;(0.0&nbsp;si&nbsp;no&nbsp;hay).</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-top_equipos"><strong>top_equipos</strong></a>(self, n: int = 3) -&gt; list[tuple[str, int]]</dt><dd><span class="code">Los&nbsp;``n``&nbsp;equipos&nbsp;más&nbsp;usados&nbsp;(clave,&nbsp;días&nbsp;acumulados),&nbsp;descendente.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>monitor</strong></dt>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>Monitor</strong> = &lt;class 'renta_audiovisual.servicio.servicio.ServicioRentas.Monitor'&gt;<dd><span class="code">Hilo&nbsp;vigilante:&nbsp;clase&nbsp;anidada&nbsp;con&nbsp;referencia&nbsp;explícita&nbsp;a&nbsp;su&nbsp;servicio.</span></dl>
+
+<dl><dt><strong>PLAZO</strong> = 3</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'PLAZO': typing.ClassVar[int]}</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ClassVar</strong> = typing.ClassVar</td></tr></table>
+</body></html>

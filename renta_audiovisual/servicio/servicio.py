@@ -36,12 +36,22 @@ class ServicioRentas:
         """Hilo vigilante: clase anidada con referencia explícita a su servicio."""
 
         def __init__(self, servicio: "ServicioRentas", periodo: float) -> None:
+            """Inicializa el monitor con una referencia a su servicio.
+
+            Args:
+                servicio: Fachada responsable de revisar las rentas.
+                periodo: Intervalo en segundos entre revisiones.
+            """
             # TODO E12: implementar `ServicioRentas.Monitor.__init__`
-            raise NotImplementedError
+            super().__init__(periodo, nombre="MonitorRentas")
+            self._servicio: ServicioRentas = servicio
+            #raise NotImplementedError
 
         def ejecutar(self) -> None:
+            """Delega la revisión periódica de las rentas al servicio."""
             # TODO E12: implementar `ServicioRentas.Monitor.ejecutar`
-            raise NotImplementedError
+            self._servicio.revisar()
+            #raise NotImplementedError
 
     def __init__(
         self,
@@ -116,22 +126,85 @@ class ServicioRentas:
 
     # ---------------------------------------------------------------- monitor
     def revisar(self) -> tuple[int, int]:
-        """Reglas del monitor; devuelve (canceladas, alertas emitidas).
+        """Revisa las rentas y aplica las reglas del monitor.
 
-        1. ABIERTA sin líneas con antigüedad >= 1 día → CANCELADA.
-        2. EN_CURSO con antigüedad > PLAZO y sin alerta previa → alerta ÚNICA
-           (el indicador ``alertada`` se persiste).
+        Cancela las rentas abiertas sin líneas con antigüedad
+        mayor o igual a un día. Emite una única alerta para
+        las rentas en curso que superan el plazo establecido.
+
+        Returns:
+            Tupla con la cantidad de rentas canceladas y
+            alertas emitidas, respectivamente.
         """
         # TODO E12: implementar `ServicioRentas.revisar`
-        raise NotImplementedError
+        canceladas = 0
+        alertas = 0
+        eventos: list[tuple[str,str]] = []
+
+        with self._candado:
+            hoy = self._reloj()
+
+            for renta in self.rentas():
+                antiguedad = renta.antiguedad(hoy)
+
+                if (
+                    renta.estado == Renta.ABIERTA
+                    and not renta.lineas
+                    and antiguedad >= 1
+                ):
+                    renta.cambiar_estado(Renta.CANCELADA)
+                    canceladas += 1
+                    eventos.append(("CANCELACION", renta.clave))
+
+                elif (
+                    renta.estado == Renta.EN_CURSO
+                    and antiguedad > self.PLAZO
+                    and not renta.alertada
+                ):
+                    renta.alertada = True
+                    alertas += 1
+                    eventos.append(("ALERTA", renta.clave))
+
+        for evento, detalle in eventos:
+            self._emitir(evento, detalle)
+
+        return canceladas, alertas
+        #raise NotImplementedError
 
     def iniciar_monitor(self, periodo: float = 60.0) -> None:
+        """Inicia el monitor si no existe otro en ejecución.
+
+        Args:
+            periodo: Intervalo en segundos entre revisiones.
+        """
         # TODO E12: implementar `ServicioRentas.iniciar_monitor`
-        raise NotImplementedError
+        with self._candado:
+            if self._monitor is not None and self._monitor.is_alive():
+                return
+
+            self._monitor = self.Monitor(self, periodo)
+            self._monitor.start()
+        #raise NotImplementedError
 
     def detener_monitor(self) -> None:
+        """Detiene cooperativamente el monitor activo.
+
+        Espera su finalización sin mantener adquirido el candado
+        del servicio y libera la referencia al hilo terminado.
+        """
         # TODO E12: implementar `ServicioRentas.detener_monitor`
-        raise NotImplementedError
+        with self._candado:
+            monitor = self._monitor
+
+        if monitor is None:
+            return
+
+        monitor.detener()
+
+        with self._candado:
+            if self._monitor is monitor and not monitor.is_alive():
+                self._monitor = None
+        #raise NotImplementedError
 
     @property
     def monitor(self) -> "ServicioRentas.Monitor | None":
