@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.funcional.reglas</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.funcional.html" class="white">funcional</a>.reglas</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/funcional/reglas.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\funcional\reglas.py</a></td></tr></table>
+    <p><span class="code">E11.&nbsp;Programación&nbsp;funcional:&nbsp;reglas&nbsp;invocables&nbsp;y&nbsp;combinables.<br>
+&nbsp;<br>
+Referencias:&nbsp;construccion15.py&nbsp;(objetos&nbsp;invocables&nbsp;con&nbsp;``__call__``),<br>
+jerarquia10b.py&nbsp;(funciones&nbsp;como&nbsp;valores),&nbsp;uso&nbsp;de&nbsp;``lambda``&nbsp;en&nbsp;los&nbsp;ejemplos.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.funcional.reglas.html#Regla">Regla</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Regla">class <strong>Regla</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Regla">Regla</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;predicado:&nbsp;collections.abc.Callable[[renta_audiovisual.modelo.elemento.Equipo],&nbsp;bool],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;str&nbsp;=&nbsp;'regla'<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Predicado&nbsp;con&nbsp;nombre;&nbsp;se&nbsp;usa&nbsp;como&nbsp;función:&nbsp;``regla(equipo)``.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Regla-__call__"><strong>__call__</strong></a>(self, equipo: renta_audiovisual.modelo.elemento.Equipo) -&gt; bool</dt><dd><span class="code">Evalúa&nbsp;el&nbsp;predicado&nbsp;almacenado&nbsp;sobre&nbsp;el&nbsp;equipo&nbsp;recibido.<br>
+&nbsp;<br>
+Devuelve&nbsp;True&nbsp;si&nbsp;el&nbsp;equipo&nbsp;cumple&nbsp;la&nbsp;regla&nbsp;o&nbsp;False<br>
+en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+
+<dl><dt><a name="Regla-__init__"><strong>__init__</strong></a>(
+    self,
+    predicado: collections.abc.Callable[[renta_audiovisual.modelo.elemento.Equipo], bool],
+    nombre: str = 'regla'
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;regla&nbsp;con&nbsp;un&nbsp;predicado&nbsp;y&nbsp;un&nbsp;nombre&nbsp;descriptivo.<br>
+&nbsp;<br>
+Almacena&nbsp;el&nbsp;objeto&nbsp;invocable&nbsp;que&nbsp;evaluará&nbsp;los&nbsp;equipos<br>
+y&nbsp;el&nbsp;nombre&nbsp;que&nbsp;identifica&nbsp;la&nbsp;regla.</span></dd></dl>
+
+<dl><dt><a name="Regla-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;nombre&nbsp;descriptivo&nbsp;de&nbsp;la&nbsp;regla.</span></dd></dl>
+
+<dl><dt><a name="Regla-negar"><strong>negar</strong></a>(self) -&gt; 'Regla'</dt><dd><span class="code">Construye&nbsp;una&nbsp;nueva&nbsp;regla&nbsp;que&nbsp;niega&nbsp;la&nbsp;regla&nbsp;actual.<br>
+&nbsp;<br>
+Devuelve&nbsp;una&nbsp;regla&nbsp;cuyo&nbsp;resultado&nbsp;es&nbsp;el&nbsp;valor&nbsp;lógico<br>
+contrario&nbsp;al&nbsp;obtenido&nbsp;por&nbsp;la&nbsp;regla&nbsp;original.</span></dd></dl>
+
+<dl><dt><a name="Regla-o"><strong>o</strong></a>(self, otra: 'Regla') -&gt; 'Regla'</dt><dd><span class="code">Combina&nbsp;dos&nbsp;reglas&nbsp;mediante&nbsp;una&nbsp;disyunción&nbsp;lógica.<br>
+&nbsp;<br>
+Devuelve&nbsp;una&nbsp;nueva&nbsp;regla&nbsp;que&nbsp;se&nbsp;cumple&nbsp;cuando&nbsp;al&nbsp;menos<br>
+una&nbsp;de&nbsp;las&nbsp;dos&nbsp;reglas&nbsp;es&nbsp;verdadera&nbsp;para&nbsp;el&nbsp;equipo.</span></dd></dl>
+
+<dl><dt><a name="Regla-y"><strong>y</strong></a>(self, otra: 'Regla') -&gt; 'Regla'</dt><dd><span class="code">Combina&nbsp;dos&nbsp;reglas&nbsp;mediante&nbsp;una&nbsp;conjunción&nbsp;lógica.<br>
+&nbsp;<br>
+Devuelve&nbsp;una&nbsp;nueva&nbsp;regla&nbsp;que&nbsp;se&nbsp;cumple&nbsp;únicamente<br>
+cuando&nbsp;ambas&nbsp;reglas&nbsp;son&nbsp;verdaderas&nbsp;para&nbsp;el&nbsp;equipo.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-aplicar"><strong>aplicar</strong></a>(
+    equipos: collections.abc.Iterable[renta_audiovisual.modelo.elemento.Equipo],
+    funcion: collections.abc.Callable[[renta_audiovisual.modelo.elemento.Equipo], float]
+) -&gt; list[float]</dt><dd><span class="code">Transforma&nbsp;cada&nbsp;equipo&nbsp;mediante&nbsp;la&nbsp;función&nbsp;recibida.<br>
+&nbsp;<br>
+Devuelve&nbsp;una&nbsp;nueva&nbsp;lista&nbsp;con&nbsp;los&nbsp;valores&nbsp;numéricos<br>
+obtenidos&nbsp;al&nbsp;aplicar&nbsp;la&nbsp;función&nbsp;a&nbsp;cada&nbsp;equipo,<br>
+conservando&nbsp;el&nbsp;orden&nbsp;original.</span></dd></dl>
+ <dl><dt><a name="-de_tipo"><strong>de_tipo</strong></a>(prefijo: str) -&gt; renta_audiovisual.funcional.reglas.Regla</dt><dd><span class="code">Crea&nbsp;una&nbsp;regla&nbsp;que&nbsp;selecciona&nbsp;equipos&nbsp;por&nbsp;su&nbsp;tipo.<br>
+&nbsp;<br>
+La&nbsp;lambda&nbsp;captura&nbsp;el&nbsp;prefijo&nbsp;recibido&nbsp;y&nbsp;devuelve&nbsp;True<br>
+cuando&nbsp;coincide&nbsp;con&nbsp;el&nbsp;tipo&nbsp;del&nbsp;equipo&nbsp;evaluado.</span></dd></dl>
+ <dl><dt><a name="-filtrar"><strong>filtrar</strong></a>(
+    equipos: collections.abc.Iterable[renta_audiovisual.modelo.elemento.Equipo],
+    regla: collections.abc.Callable[[renta_audiovisual.modelo.elemento.Equipo], bool]
+) -&gt; list[renta_audiovisual.modelo.elemento.Equipo]</dt><dd><span class="code">Selecciona&nbsp;los&nbsp;equipos&nbsp;que&nbsp;cumplen&nbsp;la&nbsp;regla&nbsp;recibida.<br>
+&nbsp;<br>
+Recibe&nbsp;un&nbsp;iterable&nbsp;de&nbsp;equipos&nbsp;y&nbsp;un&nbsp;predicado&nbsp;invocable.<br>
+Devuelve&nbsp;una&nbsp;nueva&nbsp;lista&nbsp;con&nbsp;los&nbsp;equipos&nbsp;que&nbsp;cumplen<br>
+la&nbsp;condición,&nbsp;conservando&nbsp;su&nbsp;orden&nbsp;original.</span></dd></dl>
+ <dl><dt><a name="-precio_maximo"><strong>precio_maximo</strong></a>(limite: float) -&gt; renta_audiovisual.funcional.reglas.Regla</dt><dd><span class="code">Crea&nbsp;una&nbsp;regla&nbsp;que&nbsp;limita&nbsp;el&nbsp;precio&nbsp;base&nbsp;de&nbsp;un&nbsp;equipo.<br>
+&nbsp;<br>
+La&nbsp;lambda&nbsp;captura&nbsp;el&nbsp;límite&nbsp;recibido&nbsp;y&nbsp;devuelve&nbsp;True<br>
+cuando&nbsp;el&nbsp;precio&nbsp;base&nbsp;es&nbsp;menor&nbsp;o&nbsp;igual&nbsp;a&nbsp;dicho&nbsp;límite.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>Predicado</strong> = collections.abc.Callable[[renta_audiovisual.modelo.elemento.Equipo], bool]</td></tr></table>
+</body></html>

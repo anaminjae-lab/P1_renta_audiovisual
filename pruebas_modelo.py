@@ -198,6 +198,11 @@ def test_10_tipos_anidados_y_copia() -> None:
 
 
 def test_11_reglas_funcionales() -> None:
+    """Verifica las reglas funcionales y las funciones de orden superior.
+
+    Comprueba la composición de reglas, los objetos invocables,
+    el filtrado mediante predicados y la transformación de equipos.
+    """
     a, b, c = _trio()
     barata = precio_maximo(250)
     regla = barata.y(de_tipo("CAM").negar()).o(de_tipo("AUD"))
