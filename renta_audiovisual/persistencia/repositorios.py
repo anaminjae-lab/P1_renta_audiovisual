@@ -18,6 +18,11 @@ class Repositorio[T](ABC):
     """Contrato genérico de repositorio (la anotación ``[T]`` es sólo de tipos)."""
 
     def __init__(self, con: sqlite3.Connection) -> None:
+        """Inicializa el repositorio con una conexión a SQLite.
+
+        Args:
+            con: Conexión activa a la base de datos.
+        """
         self._con = con
 
     @abstractmethod
@@ -49,49 +54,198 @@ class RepositorioEquipo(Repositorio[Equipo]):
 
     @staticmethod
     def _parametros(e: Equipo) -> tuple[str, str, str, float, int]:
+        """Obtiene los valores necesarios para persistir un equipo.
+
+        Args:
+            e: Equipo del que se extraen los atributos.
+
+        Returns:
+            Tupla con clave, tipo, nombre, precio base y atributo.
+        """
         return (e.clave, e.tipo, e.nombre, e.precio_base, e.valor_atributo())
 
     def guardar(self, objeto: Equipo) -> None:
+        """Inserta o actualiza un equipo en SQLite.
+
+        Args:
+            objeto: Equipo que se desea persistir.
+
+        Raises:
+            sqlite3.Error: Si falla la operación de persistencia.
+        """
         # TODO E13: implementar `RepositorioEquipo.guardar`
-        raise NotImplementedError
+        with transaccion(self._con) as con:
+            con.execute(self._UPSERT, self._parametros(objeto))
+        #raise NotImplementedError
 
     def guardar_varios(self, objetos: list[Equipo]) -> None:
-        """Inserción masiva con ``executemany``."""
+        """Inserta o actualiza varios equipos en una sola transacción.
+
+        Args:
+            objetos: Lista de equipos que se desean persistir.
+
+        Raises:
+            sqlite3.Error: Si falla alguna operación de persistencia.
+        """
         # TODO E13: implementar `RepositorioEquipo.guardar_varios`
-        raise NotImplementedError
+        with transaccion(self._con) as con:
+            con.executemany(
+                self._UPSERT,
+                [self._parametros(e) for e in objetos],
+            )
+        #raise NotImplementedError
 
     def obtener(self, clave: str) -> Equipo | None:
+        """Recupera un equipo de SQLite mediante su clave.
+
+        Args:
+            clave: Identificador único del equipo.
+
+        Returns:
+            Equipo reconstruido o None si no existe.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioEquipo.obtener`
-        raise NotImplementedError
+        fila = self._con.execute(
+            "SELECT * FROM equipos WHERE clave = ?",
+            (clave,),
+        ).fetchone()
+
+        return self._mapear(fila) if fila is not None else None
+        #raise NotImplementedError
 
     def todos(self) -> list[Equipo]:
+        """Recupera todos los equipos almacenados en SQLite.
+
+        Returns:
+            Lista de equipos reconstruidos y ordenados por clave.
+            Lista vacía si no existen registros.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioEquipo.todos`
-        raise NotImplementedError
+        filas = self._con.execute(
+            "SELECT * FROM equipos ORDER BY clave"
+        ).fetchall()
+
+        return [self._mapear(fila) for fila in filas]
+        #raise NotImplementedError
 
     def _mapear(self, fila: sqlite3.Row) -> Equipo:
-        """Reconstrucción polimórfica por la columna ``tipo``."""
+        """Reconstruye polimórficamente un equipo desde SQLite.
+
+        Args:
+            fila: Registro de SQLite con los atributos del equipo.
+
+        Returns:
+            Instancia del subtipo correspondiente al tipo almacenado.
+
+        Raises:
+            ValueError: Si el tipo o los atributos no son válidos.
+        """
         # TODO E13: implementar `RepositorioEquipo._mapear`
-        raise NotImplementedError
+        return Equipo.crear(
+            prefijo=fila["tipo"],
+            nombre=fila["nombre"],
+            precio_base=fila["precio_base"],
+            valor=fila["atributo"],
+            clave=fila["clave"],
+        )
+        #raise NotImplementedError
 
 
 class RepositorioProductora(Repositorio[Productora]):
     """Persistencia de productoras."""
 
     def guardar(self, objeto: Productora) -> None:
+        """Inserta o actualiza una productora en SQLite.
+
+        Args:
+            objeto: Productora que se desea persistir.
+
+        Raises:
+            sqlite3.Error: Si falla la operación de persistencia.
+        """
         # TODO E13: implementar `RepositorioProductora.guardar`
-        raise NotImplementedError
+        with transaccion(self._con) as con:
+            con.execute(
+                "INSERT INTO productoras (clave, nombre, correo, nivel) "
+                "VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(clave) DO UPDATE SET "
+                "nombre = excluded.nombre, "
+                "correo = excluded.correo, "
+                "nivel = excluded.nivel",
+                (
+                    objeto.clave,
+                    objeto.nombre,
+                    objeto.correo,
+                    str(objeto.nivel),
+                ),
+            )
+        #raise NotImplementedError
 
     def obtener(self, clave: str) -> Productora | None:
+        """Recupera una productora de SQLite mediante su clave.
+
+        Args:
+            clave: Identificador único de la productora.
+
+        Returns:
+            Productora reconstruida o None si no existe.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioProductora.obtener`
-        raise NotImplementedError
+        fila = self._con.execute(
+            "SELECT * FROM productoras WHERE clave = ?",
+            (clave,),
+        ).fetchone()
+
+        return self._mapear(fila) if fila is not None else None
+        #raise NotImplementedError
 
     def todos(self) -> list[Productora]:
+        """Recupera todas las productoras almacenadas en SQLite.
+
+        Returns:
+            Lista de productoras reconstruidas y ordenadas por clave.
+            Lista vacía si no existen registros.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioProductora.todos`
-        raise NotImplementedError
+        filas = self._con.execute(
+            "SELECT * FROM productoras ORDER BY clave"
+        ).fetchall()
+
+        return [self._mapear(fila) for fila in filas]
+        #raise NotImplementedError
 
     def _mapear(self, fila: sqlite3.Row) -> Productora:
+        """Reconstruye una productora desde un registro de SQLite.
+
+        Args:
+            fila: Registro con los atributos de la productora.
+
+        Returns:
+            Productora con su clave original y nivel Singleton.
+
+        Raises:
+            ValueError: Si los datos almacenados no son válidos.
+        """
         # TODO E13: implementar `RepositorioProductora._mapear`
-        raise NotImplementedError
+        return Productora(
+            nombre=fila["nombre"],
+            correo=fila["correo"],
+            nivel=Nivel.desde_nombre(fila["nivel"]),
+            clave=fila["clave"],
+        )
+        #raise NotImplementedError
 
 
 class RepositorioRenta(Repositorio[Renta]):
@@ -103,24 +257,139 @@ class RepositorioRenta(Repositorio[Renta]):
         repo_equipos: RepositorioEquipo,
         repo_productoras: RepositorioProductora,
     ) -> None:
+        """Inicializa el repositorio de rentas.
+
+        Args:
+            con: Conexión activa a la base de datos SQLite.
+            repo_equipos: Repositorio para recuperar los equipos.
+            repo_productoras: Repositorio para recuperar las productoras.
+        """
         super().__init__(con)
         self._repo_equipos = repo_equipos
         self._repo_productoras = repo_productoras
 
     def guardar(self, objeto: Renta) -> None:
-        """Upsert de la transacción y reemplazo de sus líneas en UNA transacción."""
+        """Persiste una renta y reemplaza sus líneas de forma atómica.
+
+        Args:
+            objeto: Renta que se desea almacenar o actualizar.
+
+        Raises:
+            sqlite3.Error: Si falla alguna operación de persistencia.
+        """
         # TODO E13: implementar `RepositorioRenta.guardar`
-        raise NotImplementedError
+        with transaccion(self._con) as con:
+            con.execute(
+                "INSERT INTO rentas "
+                "(clave, productora, fecha, estado, alertada) "
+                "VALUES (?, ?, ?, ?, ?) "
+                "ON CONFLICT(clave) DO UPDATE SET "
+                "productora = excluded.productora, "
+                "fecha = excluded.fecha, "
+                "estado = excluded.estado, "
+                "alertada = excluded.alertada",
+                (
+                    objeto.clave,
+                    objeto.productora.clave,
+                    objeto.fecha.isoformat(),
+                    objeto.estado,
+                    int(objeto.alertada),
+                ),
+            )
+
+            con.execute(
+                "DELETE FROM lineas WHERE renta = ?",
+                (objeto.clave,),
+            )
+
+            con.executemany(
+                "INSERT INTO lineas (renta, equipo, dias) "
+                "VALUES (?, ?, ?)",
+                [
+                    (objeto.clave, linea.equipo.clave, linea.dias)
+                    for linea in objeto.lineas
+                ],
+            )
+        #raise NotImplementedError
 
     def obtener(self, clave: str) -> Renta | None:
+        """Recupera una renta de SQLite mediante su clave.
+
+        Args:
+            clave: Identificador único de la renta.
+
+        Returns:
+            Renta reconstruida con sus líneas o None si no existe.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioRenta.obtener`
-        raise NotImplementedError
+        fila = self._con.execute(
+            "SELECT * FROM rentas WHERE clave = ?",
+            (clave,),
+        ).fetchone()
+
+        return self._mapear(fila) if fila is not None else None
+        #raise NotImplementedError
 
     def todos(self) -> list[Renta]:
+        """Recupera todas las rentas almacenadas en SQLite.
+
+        Returns:
+            Lista de rentas reconstruidas con sus líneas,
+            ordenadas por clave. Lista vacía si no existen registros.
+        Raises:
+        sqlite3.Error: Si falla la consulta.
+        """
         # TODO E13: implementar `RepositorioRenta.todos`
-        raise NotImplementedError
+        filas = self._con.execute(
+            "SELECT * FROM rentas ORDER BY clave"
+        ).fetchall()
+        return [self._mapear(fila) for fila in filas]
+        #raise NotImplementedError
 
     def _mapear(self, fila: sqlite3.Row) -> Renta:
-        """Reconstruye la transacción, su productora y sus líneas."""
+        """Reconstruye una renta y su composición desde SQLite.
+
+        Args:
+            fila: Registro de la renta almacenada.
+
+        Returns:
+            Renta reconstruida con su productora, estado,
+            fecha, indicador de alerta y líneas originales.
+
+        Raises:
+            ValueError: Si alguna referencia del dominio no existe.
+            sqlite3.Error: Si falla alguna consulta.
+        """
         # TODO E13: implementar `RepositorioRenta._mapear`
-        raise NotImplementedError
+        productora = self._repo_productoras.obtener(fila["productora"])
+
+        if productora is None:
+            raise ValueError("Productora de la renta inexistente")
+
+        renta = Renta(
+            productora=productora,
+            fecha=date.fromisoformat(fila["fecha"]),
+            clave=fila["clave"],
+            estado=fila["estado"],
+            alertada=bool(fila["alertada"]),
+        )
+
+        lineas = self._con.execute(
+            "SELECT equipo, dias FROM lineas "
+            "WHERE renta = ? ORDER BY id",
+            (renta.clave,),
+        ).fetchall()
+
+        for linea in lineas:
+            equipo = self._repo_equipos.obtener(linea["equipo"])
+
+            if equipo is None:
+                raise ValueError("Equipo de la linea inexistente")
+
+            renta._restaurar_linea(equipo, linea["dias"])
+
+        return renta
+        #raise NotImplementedError

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.persistencia.repositorios</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.persistencia.html" class="white">persistencia</a>.repositorios</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/persistencia/repositorios.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\persistencia\repositorios.py</a></td></tr></table>
+    <p><span class="code">E13.&nbsp;Repositorios&nbsp;SQLite&nbsp;con&nbsp;SQL&nbsp;explícito&nbsp;y&nbsp;mapeo&nbsp;de&nbsp;filas.<br>
+&nbsp;<br>
+Referencias:&nbsp;jerarquia06.py&nbsp;(contrato&nbsp;abstracto),&nbsp;elemento.py<br>
+(reconstrucción&nbsp;polimórfica&nbsp;con&nbsp;``Equipo.crear``).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>(<a href="abc.html#ABC">abc.ABC</a>, <a href="typing.html#Generic">typing.Generic</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioEquipo">RepositorioEquipo</a>
+</dt><dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioProductora">RepositorioProductora</a>
+</dt><dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioRenta">RepositorioRenta</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+<dt class="heading-text"><a href="typing.html#Generic">typing.Generic</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>(<a href="abc.html#ABC">abc.ABC</a>, <a href="typing.html#Generic">typing.Generic</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioEquipo">RepositorioEquipo</a>
+</dt><dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioProductora">RepositorioProductora</a>
+</dt><dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioRenta">RepositorioRenta</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Repositorio">class <strong>Repositorio</strong></a>(<a href="abc.html#ABC">abc.ABC</a>, <a href="typing.html#Generic">typing.Generic</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Repositorio">Repositorio</a>(con:&nbsp;sqlite3.Connection)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Contrato&nbsp;genérico&nbsp;de&nbsp;repositorio&nbsp;(la&nbsp;anotación&nbsp;``[T]``&nbsp;es&nbsp;sólo&nbsp;de&nbsp;tipos).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="typing.html#Generic">typing.Generic</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Repositorio-__init__"><strong>__init__</strong></a>(self, con: sqlite3.Connection) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;repositorio&nbsp;con&nbsp;una&nbsp;conexión&nbsp;a&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;Conexión&nbsp;activa&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos.</span></dd></dl>
+
+<dl><dt><a name="Repositorio-guardar"><strong>guardar</strong></a>(self, objeto: T) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;(upsert).</span></dd></dl>
+
+<dl><dt><a name="Repositorio-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; Optional[T]</dt><dd><span class="code">Busca&nbsp;por&nbsp;clave.</span></dd></dl>
+
+<dl><dt><a name="Repositorio-todos"><strong>todos</strong></a>(self) -&gt; list[T]</dt><dd><span class="code">Recupera&nbsp;todos.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'_mapear', 'guardar', 'obtener', 'todos'})</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (&lt;class 'abc.ABC'&gt;, typing.Generic[T])</dl>
+
+<dl><dt><strong>__parameters__</strong> = (T,)</dl>
+
+<dl><dt><strong>__type_params__</strong> = (T,)</dl>
+
+<hr>
+Class methods inherited from <a href="typing.html#Generic">typing.Generic</a>:<br>
+<dl><dt><a name="Repositorio-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">Parameterizes&nbsp;a&nbsp;generic&nbsp;class.<br>
+&nbsp;<br>
+At&nbsp;least,&nbsp;parameterizing&nbsp;a&nbsp;generic&nbsp;class&nbsp;is&nbsp;the&nbsp;*main*&nbsp;thing&nbsp;this<br>
+method&nbsp;does.&nbsp;&nbsp;For&nbsp;example,&nbsp;for&nbsp;some&nbsp;generic&nbsp;class&nbsp;`Foo`,&nbsp;this&nbsp;is<br>
+called&nbsp;when&nbsp;we&nbsp;do&nbsp;`Foo[int]`&nbsp;-&nbsp;there,&nbsp;with&nbsp;`cls=Foo`&nbsp;and<br>
+`params=int`.<br>
+&nbsp;<br>
+However,&nbsp;note&nbsp;that&nbsp;this&nbsp;method&nbsp;is&nbsp;also&nbsp;called&nbsp;when&nbsp;defining&nbsp;generic<br>
+classes&nbsp;in&nbsp;the&nbsp;first&nbsp;place&nbsp;with&nbsp;`class&nbsp;Foo[T]:&nbsp;...`.</span></dd></dl>
+
+<dl><dt><a name="Repositorio-__init_subclass__"><strong>__init_subclass__</strong></a>(...)</dt><dd><span class="code">Function&nbsp;to&nbsp;initialize&nbsp;subclasses.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="RepositorioEquipo">class <strong>RepositorioEquipo</strong></a>(<a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#RepositorioEquipo">RepositorioEquipo</a>(con:&nbsp;sqlite3.Connection)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Persistencia&nbsp;de&nbsp;equipos&nbsp;(los&nbsp;tres&nbsp;subtipos&nbsp;en&nbsp;una&nbsp;tabla).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioEquipo">RepositorioEquipo</a></dd>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="typing.html#Generic">typing.Generic</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="RepositorioEquipo-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;un&nbsp;equipo&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;objeto:&nbsp;Equipo&nbsp;que&nbsp;se&nbsp;desea&nbsp;persistir.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;operación&nbsp;de&nbsp;persistencia.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEquipo-guardar_varios"><strong>guardar_varios</strong></a>(self, objetos: list[renta_audiovisual.modelo.elemento.Equipo]) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;varios&nbsp;equipos&nbsp;en&nbsp;una&nbsp;sola&nbsp;transacción.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;objetos:&nbsp;Lista&nbsp;de&nbsp;equipos&nbsp;que&nbsp;se&nbsp;desean&nbsp;persistir.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;alguna&nbsp;operación&nbsp;de&nbsp;persistencia.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEquipo-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.elemento.Equipo | None</dt><dd><span class="code">Recupera&nbsp;un&nbsp;equipo&nbsp;de&nbsp;SQLite&nbsp;mediante&nbsp;su&nbsp;clave.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;único&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Equipo&nbsp;reconstruido&nbsp;o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEquipo-todos"><strong>todos</strong></a>(self) -&gt; list[renta_audiovisual.modelo.elemento.Equipo]</dt><dd><span class="code">Recupera&nbsp;todos&nbsp;los&nbsp;equipos&nbsp;almacenados&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;equipos&nbsp;reconstruidos&nbsp;y&nbsp;ordenados&nbsp;por&nbsp;clave.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;vacía&nbsp;si&nbsp;no&nbsp;existen&nbsp;registros.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (renta_audiovisual.persistencia.repositorios.Repositorio[renta_audiovisual.modelo.elemento.Equipo],)</dl>
+
+<dl><dt><strong>__parameters__</strong> = ()</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><a name="RepositorioEquipo-__init__"><strong>__init__</strong></a>(self, con: sqlite3.Connection) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;repositorio&nbsp;con&nbsp;una&nbsp;conexión&nbsp;a&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;Conexión&nbsp;activa&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__type_params__</strong> = ()</dl>
+
+<hr>
+Class methods inherited from <a href="typing.html#Generic">typing.Generic</a>:<br>
+<dl><dt><a name="RepositorioEquipo-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">Parameterizes&nbsp;a&nbsp;generic&nbsp;class.<br>
+&nbsp;<br>
+At&nbsp;least,&nbsp;parameterizing&nbsp;a&nbsp;generic&nbsp;class&nbsp;is&nbsp;the&nbsp;*main*&nbsp;thing&nbsp;this<br>
+method&nbsp;does.&nbsp;&nbsp;For&nbsp;example,&nbsp;for&nbsp;some&nbsp;generic&nbsp;class&nbsp;`Foo`,&nbsp;this&nbsp;is<br>
+called&nbsp;when&nbsp;we&nbsp;do&nbsp;`Foo[int]`&nbsp;-&nbsp;there,&nbsp;with&nbsp;`cls=Foo`&nbsp;and<br>
+`params=int`.<br>
+&nbsp;<br>
+However,&nbsp;note&nbsp;that&nbsp;this&nbsp;method&nbsp;is&nbsp;also&nbsp;called&nbsp;when&nbsp;defining&nbsp;generic<br>
+classes&nbsp;in&nbsp;the&nbsp;first&nbsp;place&nbsp;with&nbsp;`class&nbsp;Foo[T]:&nbsp;...`.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEquipo-__init_subclass__"><strong>__init_subclass__</strong></a>(...)</dt><dd><span class="code">Function&nbsp;to&nbsp;initialize&nbsp;subclasses.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="RepositorioProductora">class <strong>RepositorioProductora</strong></a>(<a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#RepositorioProductora">RepositorioProductora</a>(con:&nbsp;sqlite3.Connection)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Persistencia&nbsp;de&nbsp;productoras.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioProductora">RepositorioProductora</a></dd>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="typing.html#Generic">typing.Generic</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="RepositorioProductora-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.actor.Productora) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;una&nbsp;productora&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;objeto:&nbsp;Productora&nbsp;que&nbsp;se&nbsp;desea&nbsp;persistir.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;operación&nbsp;de&nbsp;persistencia.</span></dd></dl>
+
+<dl><dt><a name="RepositorioProductora-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.actor.Productora | None</dt><dd><span class="code">Recupera&nbsp;una&nbsp;productora&nbsp;de&nbsp;SQLite&nbsp;mediante&nbsp;su&nbsp;clave.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;único&nbsp;de&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Productora&nbsp;reconstruida&nbsp;o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<dl><dt><a name="RepositorioProductora-todos"><strong>todos</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt><dd><span class="code">Recupera&nbsp;todas&nbsp;las&nbsp;productoras&nbsp;almacenadas&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;productoras&nbsp;reconstruidas&nbsp;y&nbsp;ordenadas&nbsp;por&nbsp;clave.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;vacía&nbsp;si&nbsp;no&nbsp;existen&nbsp;registros.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (renta_audiovisual.persistencia.repositorios.Repositorio[renta_audiovisual.modelo.actor.Productora],)</dl>
+
+<dl><dt><strong>__parameters__</strong> = ()</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><a name="RepositorioProductora-__init__"><strong>__init__</strong></a>(self, con: sqlite3.Connection) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;repositorio&nbsp;con&nbsp;una&nbsp;conexión&nbsp;a&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;Conexión&nbsp;activa&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__type_params__</strong> = ()</dl>
+
+<hr>
+Class methods inherited from <a href="typing.html#Generic">typing.Generic</a>:<br>
+<dl><dt><a name="RepositorioProductora-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">Parameterizes&nbsp;a&nbsp;generic&nbsp;class.<br>
+&nbsp;<br>
+At&nbsp;least,&nbsp;parameterizing&nbsp;a&nbsp;generic&nbsp;class&nbsp;is&nbsp;the&nbsp;*main*&nbsp;thing&nbsp;this<br>
+method&nbsp;does.&nbsp;&nbsp;For&nbsp;example,&nbsp;for&nbsp;some&nbsp;generic&nbsp;class&nbsp;`Foo`,&nbsp;this&nbsp;is<br>
+called&nbsp;when&nbsp;we&nbsp;do&nbsp;`Foo[int]`&nbsp;-&nbsp;there,&nbsp;with&nbsp;`cls=Foo`&nbsp;and<br>
+`params=int`.<br>
+&nbsp;<br>
+However,&nbsp;note&nbsp;that&nbsp;this&nbsp;method&nbsp;is&nbsp;also&nbsp;called&nbsp;when&nbsp;defining&nbsp;generic<br>
+classes&nbsp;in&nbsp;the&nbsp;first&nbsp;place&nbsp;with&nbsp;`class&nbsp;Foo[T]:&nbsp;...`.</span></dd></dl>
+
+<dl><dt><a name="RepositorioProductora-__init_subclass__"><strong>__init_subclass__</strong></a>(...)</dt><dd><span class="code">Function&nbsp;to&nbsp;initialize&nbsp;subclasses.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="RepositorioRenta">class <strong>RepositorioRenta</strong></a>(<a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#RepositorioRenta">RepositorioRenta</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;sqlite3.Connection,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;repo_equipos:&nbsp;renta_audiovisual.persistencia.repositorios.<a href="#RepositorioEquipo">RepositorioEquipo</a>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;repo_productoras:&nbsp;renta_audiovisual.persistencia.repositorios.<a href="#RepositorioProductora">RepositorioProductora</a><br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Persistencia&nbsp;de&nbsp;rentas&nbsp;y&nbsp;sus&nbsp;líneas&nbsp;(composición).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioRenta">RepositorioRenta</a></dd>
+<dd><a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="typing.html#Generic">typing.Generic</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="RepositorioRenta-__init__"><strong>__init__</strong></a>(
+    self,
+    con: sqlite3.Connection,
+    repo_equipos: renta_audiovisual.persistencia.repositorios.RepositorioEquipo,
+    repo_productoras: renta_audiovisual.persistencia.repositorios.RepositorioProductora
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;repositorio&nbsp;de&nbsp;rentas.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;Conexión&nbsp;activa&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos&nbsp;SQLite.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;repo_equipos:&nbsp;<a href="#Repositorio">Repositorio</a>&nbsp;para&nbsp;recuperar&nbsp;los&nbsp;equipos.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;repo_productoras:&nbsp;<a href="#Repositorio">Repositorio</a>&nbsp;para&nbsp;recuperar&nbsp;las&nbsp;productoras.</span></dd></dl>
+
+<dl><dt><a name="RepositorioRenta-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.transaccion.Renta) -&gt; None</dt><dd><span class="code">Persiste&nbsp;una&nbsp;renta&nbsp;y&nbsp;reemplaza&nbsp;sus&nbsp;líneas&nbsp;de&nbsp;forma&nbsp;atómica.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;objeto:&nbsp;Renta&nbsp;que&nbsp;se&nbsp;desea&nbsp;almacenar&nbsp;o&nbsp;actualizar.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;alguna&nbsp;operación&nbsp;de&nbsp;persistencia.</span></dd></dl>
+
+<dl><dt><a name="RepositorioRenta-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.transaccion.Renta | None</dt><dd><span class="code">Recupera&nbsp;una&nbsp;renta&nbsp;de&nbsp;SQLite&nbsp;mediante&nbsp;su&nbsp;clave.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;único&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Renta&nbsp;reconstruida&nbsp;con&nbsp;sus&nbsp;líneas&nbsp;o&nbsp;None&nbsp;si&nbsp;no&nbsp;existe.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<dl><dt><a name="RepositorioRenta-todos"><strong>todos</strong></a>(self) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Recupera&nbsp;todas&nbsp;las&nbsp;rentas&nbsp;almacenadas&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;rentas&nbsp;reconstruidas&nbsp;con&nbsp;sus&nbsp;líneas,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ordenadas&nbsp;por&nbsp;clave.&nbsp;Lista&nbsp;vacía&nbsp;si&nbsp;no&nbsp;existen&nbsp;registros.<br>
+Raises:<br>
+sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (renta_audiovisual.persistencia.repositorios.Repositorio[renta_audiovisual.modelo.transaccion.Renta],)</dl>
+
+<dl><dt><strong>__parameters__</strong> = ()</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.persistencia.repositorios.html#Repositorio">Repositorio</a>:<br>
+<dl><dt><strong>__type_params__</strong> = ()</dl>
+
+<hr>
+Class methods inherited from <a href="typing.html#Generic">typing.Generic</a>:<br>
+<dl><dt><a name="RepositorioRenta-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">Parameterizes&nbsp;a&nbsp;generic&nbsp;class.<br>
+&nbsp;<br>
+At&nbsp;least,&nbsp;parameterizing&nbsp;a&nbsp;generic&nbsp;class&nbsp;is&nbsp;the&nbsp;*main*&nbsp;thing&nbsp;this<br>
+method&nbsp;does.&nbsp;&nbsp;For&nbsp;example,&nbsp;for&nbsp;some&nbsp;generic&nbsp;class&nbsp;`Foo`,&nbsp;this&nbsp;is<br>
+called&nbsp;when&nbsp;we&nbsp;do&nbsp;`Foo[int]`&nbsp;-&nbsp;there,&nbsp;with&nbsp;`cls=Foo`&nbsp;and<br>
+`params=int`.<br>
+&nbsp;<br>
+However,&nbsp;note&nbsp;that&nbsp;this&nbsp;method&nbsp;is&nbsp;also&nbsp;called&nbsp;when&nbsp;defining&nbsp;generic<br>
+classes&nbsp;in&nbsp;the&nbsp;first&nbsp;place&nbsp;with&nbsp;`class&nbsp;Foo[T]:&nbsp;...`.</span></dd></dl>
+
+<dl><dt><a name="RepositorioRenta-__init_subclass__"><strong>__init_subclass__</strong></a>(...)</dt><dd><span class="code">Function&nbsp;to&nbsp;initialize&nbsp;subclasses.</span></dd></dl>
+
+</td></tr></table></td></tr></table>
+</body></html>

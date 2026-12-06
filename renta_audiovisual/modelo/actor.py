@@ -189,7 +189,7 @@ class Productora:
             ):
                 raise ValueError("Clave invalida")
             Clave.registrar(clave)
-            self._clave = clave
+            self.__clave = clave
         #raise NotImplementedError
 
     @classmethod

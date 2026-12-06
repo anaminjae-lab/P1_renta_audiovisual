@@ -34,17 +34,65 @@ CREATE TABLE IF NOT EXISTS rentas (
 );
 -- TODO E13: diseña la tabla lineas (composición): llave, llaves foráneas,
 -- política de borrado y restricciones. Justifícala en el README (§7).
+CREATE TABLE IF NOT EXISTS lineas (
+    id      INTEGER PRIMARY KEY,
+    renta   TEXT NOT NULL REFERENCES rentas(clave)
+            ON DELETE CASCADE,
+    equipo  TEXT NOT NULL REFERENCES equipos(clave)
+            ON DELETE RESTRICT,
+    dias    INTEGER NOT NULL
+            CHECK (typeof(dias) = 'integer' AND dias >= 1)
+);
 """
 
 
+
+
 def abrir(ruta: str) -> sqlite3.Connection:
-    """Abre la base, activa llaves foráneas, configura ``row_factory`` y crea el esquema."""
+    """Abre y configura una conexión a SQLite.
+
+    Args:
+        ruta: Ruta del archivo de base de datos.
+
+    Returns:
+        Conexión configurada con el esquema del dominio.
+
+    Raises:
+        sqlite3.Error: Si falla la apertura o configuración.
+    """
     # TODO E13: implementar `abrir`
-    raise NotImplementedError
+    con = sqlite3.connect(ruta)
+
+    try:
+        con.execute("PRAGMA foreign_keys = ON")
+        con.row_factory = sqlite3.Row
+        con.executescript(DDL)
+        con.commit()
+    except sqlite3.Error:
+        con.close()
+        raise
+    return con
+    #raise NotImplementedError
 
 
 @contextmanager
 def transaccion(con: sqlite3.Connection) -> Iterator[sqlite3.Connection]:
-    """Unidad de trabajo: ``commit`` al salir bien, ``rollback`` ante excepción."""
+    """Gestiona una unidad de trabajo sobre SQLite.
+
+    Args:
+        con: Conexión activa a la base de datos.
+
+    Yields:
+        Conexión utilizada durante la transacción.
+
+    Raises:
+        BaseException: Propaga el error después de revertir los cambios.
+    """
     # TODO E13: implementar `transaccion`
-    raise NotImplementedError
+    try:
+        yield con
+        con.commit()
+    except BaseException:
+        con.rollback()
+        raise
+    #raise NotImplementedError
