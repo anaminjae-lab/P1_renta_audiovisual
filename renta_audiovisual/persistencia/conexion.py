@@ -61,7 +61,7 @@ def abrir(ruta: str) -> sqlite3.Connection:
         sqlite3.Error: Si falla la apertura o configuración.
     """
     # TODO E13: implementar `abrir`
-    con = sqlite3.connect(ruta)
+    con = sqlite3.connect(ruta, check_same_thread=False)
 
     try:
         con.execute("PRAGMA foreign_keys = ON")

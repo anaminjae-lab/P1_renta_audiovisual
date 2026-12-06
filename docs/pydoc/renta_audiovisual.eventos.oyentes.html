@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.eventos.oyentes</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.eventos.html" class="white">eventos</a>.oyentes</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/eventos/oyentes.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\eventos\oyentes.py</a></td></tr></table>
+    <p><span class="code">E15.&nbsp;Oyentes&nbsp;de&nbsp;eventos&nbsp;(Observer)&nbsp;para&nbsp;desacoplar&nbsp;servicio&nbsp;y&nbsp;UI.<br>
+&nbsp;<br>
+Referencias:&nbsp;jerarquia07.py&nbsp;(interfaz&nbsp;común&nbsp;vía&nbsp;<a href="abc.html#ABC">ABC</a>).&nbsp;``queue.Queue``&nbsp;es&nbsp;la<br>
+única&nbsp;biblioteca&nbsp;adicional&nbsp;(estándar)&nbsp;para&nbsp;pasar&nbsp;eventos&nbsp;entre&nbsp;hilos.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="queue.html">queue</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.eventos.oyentes.html#OyenteCola">OyenteCola</a>
+</dt><dt class="heading-text"><a href="renta_audiovisual.eventos.oyentes.html#OyenteMemoria">OyenteMemoria</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Oyente">class <strong>Oyente</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Interfaz&nbsp;de&nbsp;quien&nbsp;desea&nbsp;ser&nbsp;notificado.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Oyente-notificar"><strong>notificar</strong></a>(self, evento: str, detalle: str) -&gt; None</dt><dd><span class="code">Recibe&nbsp;un&nbsp;evento&nbsp;(``ALTA``,&nbsp;``ESTADO``,&nbsp;``CANCELACION``,&nbsp;``ALERTA``...).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'notificar'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="OyenteCola">class <strong>OyenteCola</strong></a>(<a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#OyenteCola">OyenteCola</a>()&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Deposita&nbsp;eventos&nbsp;en&nbsp;una&nbsp;cola&nbsp;segura;&nbsp;el&nbsp;hilo&nbsp;de&nbsp;la&nbsp;UI&nbsp;la&nbsp;vacía.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.eventos.oyentes.html#OyenteCola">OyenteCola</a></dd>
+<dd><a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="OyenteCola-__init__"><strong>__init__</strong></a>(self) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;cola&nbsp;segura&nbsp;para&nbsp;comunicar&nbsp;eventos&nbsp;entre&nbsp;hilos.</span></dd></dl>
+
+<dl><dt><a name="OyenteCola-notificar"><strong>notificar</strong></a>(self, evento: str, detalle: str) -&gt; None</dt><dd><span class="code">Deposita&nbsp;el&nbsp;evento&nbsp;y&nbsp;su&nbsp;detalle&nbsp;en&nbsp;la&nbsp;cola&nbsp;segura&nbsp;entre&nbsp;hilos.</span></dd></dl>
+
+<dl><dt><a name="OyenteCola-pendientes"><strong>pendientes</strong></a>(self) -&gt; list[tuple[str, str]]</dt><dd><span class="code">Extrae&nbsp;sin&nbsp;bloquear&nbsp;todos&nbsp;los&nbsp;eventos&nbsp;pendientes.<br>
+&nbsp;<br>
+Devuelve&nbsp;los&nbsp;eventos&nbsp;en&nbsp;orden&nbsp;de&nbsp;llegada&nbsp;y&nbsp;los&nbsp;elimina<br>
+de&nbsp;la&nbsp;cola.&nbsp;Si&nbsp;no&nbsp;existen&nbsp;eventos,&nbsp;devuelve&nbsp;una&nbsp;lista&nbsp;vacía.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="OyenteMemoria">class <strong>OyenteMemoria</strong></a>(<a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#OyenteMemoria">OyenteMemoria</a>()&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Guarda&nbsp;los&nbsp;eventos&nbsp;en&nbsp;una&nbsp;lista&nbsp;(pruebas&nbsp;y&nbsp;bitácora).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.eventos.oyentes.html#OyenteMemoria">OyenteMemoria</a></dd>
+<dd><a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="OyenteMemoria-__init__"><strong>__init__</strong></a>(self) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;lista&nbsp;vacía&nbsp;para&nbsp;almacenar&nbsp;los&nbsp;eventos&nbsp;recibidos.</span></dd></dl>
+
+<dl><dt><a name="OyenteMemoria-notificar"><strong>notificar</strong></a>(self, evento: str, detalle: str) -&gt; None</dt><dd><span class="code">Almacena&nbsp;el&nbsp;evento&nbsp;y&nbsp;su&nbsp;detalle&nbsp;en&nbsp;la&nbsp;lista&nbsp;de&nbsp;notificaciones.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.eventos.oyentes.html#Oyente">Oyente</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

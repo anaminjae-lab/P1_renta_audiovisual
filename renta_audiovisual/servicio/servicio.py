@@ -58,7 +58,16 @@ class ServicioRentas:
         ruta_bd: str = ":memory:",
         reloj: Callable[[], date] = date.today,
     ) -> None:
-        """``reloj`` inyectable para pruebas deterministas."""
+        """Inicializa la fachada del dominio y sus recursos en memoria.
+
+        Args:
+            ruta_bd: Ruta de la base de datos SQLite.
+            reloj: Función que proporciona la fecha actual y permite
+                realizar pruebas deterministas.
+
+        La conexión y los repositorios se inicializan al entrar
+        en el gestor de contexto.
+        """
         self._ruta_bd = ruta_bd
         self._reloj = reloj
         self._oyentes: list[Oyente] = []
@@ -68,8 +77,38 @@ class ServicioRentas:
 
     # ---------------------------------------------------------------- ciclo de vida
     def __enter__(self) -> "ServicioRentas":
+        """Abre la conexión e inicializa los repositorios del servicio.
+
+        Recupera los equipos persistidos y reconstruye el inventario.
+
+        Returns:
+            La instancia activa del servicio.
+
+        Raises:
+            BaseException: Si falla la inicialización, después
+                de cerrar la conexión.
+        """
         # TODO E15: implementar `ServicioRentas.__enter__`
-        raise NotImplementedError
+        self._con = abrir(self._ruta_bd)
+
+        try:
+            self._repo_equipos = RepositorioEquipo(self._con)
+            self._repo_productoras = RepositorioProductora(self._con)
+            self._repo_rentas = RepositorioRenta(
+                self._con,
+                self._repo_equipos,
+                self._repo_productoras,
+            )
+
+            self.catalogo = Inventario()
+            self.catalogo.agregar(*self._repo_equipos.todos())
+
+        except BaseException:
+            self._con.close()
+            raise
+
+        return self
+        #raise NotImplementedError
 
     def __exit__(
         self,
@@ -77,52 +116,261 @@ class ServicioRentas:
         valor: BaseException | None,
         traza: TracebackType | None,
     ) -> None:
+        """Detiene el monitor y cierra la conexión SQLite.
+
+        Args:
+            tipo: Tipo de excepción producida, si existe.
+            valor: Instancia de la excepción.
+            traza: Traza de ejecución de la excepción.
+
+        Las excepciones del bloque with no se suprimen.
+
+        Raises:
+            RuntimeError: Si el monitor continúa en ejecución.
+        """
         # TODO E15: implementar `ServicioRentas.__exit__`
-        raise NotImplementedError
+        self.detener_monitor()
+
+        if self._monitor is not None and self._monitor.is_alive():
+            raise RuntimeError("No se pudo detener el monitor.")
+
+        self._con.close()
+        #raise NotImplementedError
 
     # ---------------------------------------------------------------- eventos
     def suscribir(self, oyente: Oyente) -> None:
+        """Registra un oyente para recibir los eventos del servicio.
+
+        Args:
+            oyente: Objeto que implementa el contrato Oyente.
+
+        El registro se protege mediante el candado del servicio.
+        """
         # TODO E15: implementar `ServicioRentas.suscribir`
-        raise NotImplementedError
+        with self._candado:
+            self._oyentes.append(oyente)
+        #raise NotImplementedError
 
     def _emitir(self, evento: str, detalle: str) -> None:
+        """Distribuye un evento entre los oyentes registrados.
+
+        Args:
+            evento: Tipo de evento generado por el servicio.
+            detalle: Información asociada al evento.
+
+        Obtiene una copia de los oyentes bajo sincronización
+        y realiza las notificaciones fuera de la sección crítica.
+        """
         # TODO E15: implementar `ServicioRentas._emitir`
-        raise NotImplementedError
+        with self._candado:
+            oyentes = tuple(self._oyentes)
+
+        for oyente in oyentes:
+            oyente.notificar(evento, detalle)
+        #raise NotImplementedError
 
     # ---------------------------------------------------------------- casos de uso
     def registrar_equipo(self, equipo: Equipo) -> None:
+        """Registra un equipo en el inventario y en SQLite.
+
+        Args:
+            equipo: Equipo que se desea incorporar al servicio.
+
+        Raises:
+            ValueError: Si la clave ya existe en el inventario.
+
+        Emite un evento ALTA después de completar el registro.
+        """
         # TODO E15: implementar `ServicioRentas.registrar_equipo`
-        raise NotImplementedError
+        with self._candado:
+            self.catalogo.agregar(equipo)
+
+            try:
+                self._repo_equipos.guardar(equipo)
+            except Exception:
+                self.catalogo.quitar(equipo.clave)
+                raise
+
+        self._emitir("ALTA", equipo.clave)
+        #raise NotImplementedError
 
     def registrar_productora(self, productora: Productora) -> None:
+        """Registra una productora mediante el repositorio SQLite.
+
+        Args:
+            productora: Productora que se desea persistir.
+
+        Raises:
+            sqlite3.Error: Si falla la operación de persistencia.
+
+        Protege la operación mediante el candado del servicio
+        y emite un evento ALTA tras completar el registro.
+        """
         # TODO E15: implementar `ServicioRentas.registrar_productora`
-        raise NotImplementedError
+        with self._candado:
+            self._repo_productoras.guardar(productora)
+        self._emitir("ALTA", productora.clave)
+        #raise NotImplementedError
 
     def productoras(self) -> list[Productora]:
+        """Recupera todas las productoras registradas en SQLite.
+
+        Returns:
+            Lista de productoras ordenadas por clave.
+            Lista vacía si no existen registros.
+
+        Raises:
+            sqlite3.Error: Si falla la consulta a la base de datos.
+
+        Protege la consulta mediante el candado del servicio.
+        """
         # TODO E15: implementar `ServicioRentas.productoras`
-        raise NotImplementedError
+        with self._candado:
+            return self._repo_productoras.todos()
+        #raise NotImplementedError
 
     def abrir(self, clave_productora: str) -> Renta:
-        """Abre una renta con la fecha del reloj inyectado."""
+        """Abre y persiste una renta con la fecha del reloj inyectado.
+
+        Args:
+            clave_productora: Clave de la productora registrada.
+
+        Returns:
+            Renta creada en estado ABIERTA.
+
+        Raises:
+            ValueError: Si la productora no existe.
+            qlite3.Error: Si falla la persistencia.
+
+        Emite un evento ALTA después de guardar la renta.
+        """
         # TODO E15: implementar `ServicioRentas.abrir`
-        raise NotImplementedError
+        with self._candado:
+            productora = self._repo_productoras.obtener(
+                clave_productora
+            )
+
+            if productora is None:
+                raise ValueError("Productora inexistente")
+
+            renta = Renta(productora, self._reloj())
+            self._repo_rentas.guardar(renta)
+
+        self._emitir("ALTA", renta.clave)
+        return renta
+        #raise NotImplementedError
 
     def agregar_linea(self, clave_renta: str, clave_equipo: str, dias: int) -> Renta:
+        """Agrega una línea a una renta abierta y persiste los cambios.
+
+        Args:
+            clave_renta: Identificador de la renta.
+            clave_equipo: Identificador del equipo audiovisual.
+            dias: Cantidad de días de renta.
+
+        Returns:
+            Renta actualizada con la nueva línea.
+
+        Raises:
+            ValueError: Si la renta no existe, no está abierta
+            o la cantidad de días no es válida.
+            KeyError: Si el equipo no existe en el inventario.
+            sqlite3.Error: Si falla la persistencia.
+
+        Protege la operación mediante el candado del servicio
+        y notifica a los oyentes después de persistir los cambios.
+        """
         # TODO E15: implementar `ServicioRentas.agregar_linea`
-        raise NotImplementedError
+        with self._candado:
+            renta = self._requerir(clave_renta)
+            equipo = self.catalogo.obtener(clave_equipo)
+
+            renta.agregar(equipo, dias)
+            self._repo_rentas.guardar(renta)
+
+        self._emitir("LINEA", renta.clave)
+        return renta
+        #raise NotImplementedError
 
     def cambiar_estado(self, clave_renta: str, nuevo: str) -> Renta:
+        """Cambia el estado de una renta y persiste la modificación.
+
+        Args:
+            clave_renta: Identificador de la renta.
+            nuevo: Estado de destino.
+
+        Returns:
+            Renta con el estado actualizado.
+
+        Raises:
+            ValueError: Si la renta no existe, la transición
+                no está permitida o faltan líneas para pasar
+                al estado EN_CURSO.
+            sqlite3.Error: Si falla la persistencia.
+
+        Protege la operación mediante el candado del servicio
+        y notifica a los oyentes después de persistir el cambio.
+        """
         # TODO E15: implementar `ServicioRentas.cambiar_estado`
-        raise NotImplementedError
+        with self._candado:
+            renta = self._requerir(clave_renta)
+            renta.cambiar_estado(nuevo)
+            self._repo_rentas.guardar(renta)
+
+        self._emitir("ESTADO", renta.clave)
+        return renta
+        #raise NotImplementedError
 
     def rentas(self, estado: str | None = None) -> list[Renta]:
-        """Todas o sólo las del estado indicado."""
+        """Recupera las rentas almacenadas en SQLite.
+
+        Args:
+            estado: Estado por el cual se desea filtrar.
+                Si es None, recupera todas las rentas.
+
+        Returns:
+            Lista de rentas ordenadas por clave.
+            Lista vacía si no existen coincidencias.
+
+        Protege la consulta mediante el candado del servicio.
+        """
         # TODO E15: implementar `ServicioRentas.rentas`
-        raise NotImplementedError
+        with self._candado:
+            rentas = self._repo_rentas.todos()
+
+            if estado is None:
+                return rentas
+
+            return [
+                renta for renta in rentas
+                if renta.estado == estado
+            ]
+        #raise NotImplementedError
 
     def _requerir(self, clave: str) -> Renta:
+        """Recupera una renta existente mediante su clave.
+
+        Args:
+            clave: Identificador único de la renta.
+
+        Returns:
+            Renta reconstruida desde SQLite.
+
+        Raises:
+            ValueError: Si la renta no existe.
+            sqlite3.Error: Si falla la consulta.
+
+        El método que lo invoca debe mantener adquirido
+        el candado del servicio.
+        """
         # TODO E15: implementar `ServicioRentas._requerir`
-        raise NotImplementedError
+        renta = self._repo_rentas.obtener(clave)
+
+        if renta is None:
+            raise ValueError("Renta inexistente")
+
+        return renta
+        #raise NotImplementedError
 
     # ---------------------------------------------------------------- monitor
     def revisar(self) -> tuple[int, int]:
@@ -144,7 +392,7 @@ class ServicioRentas:
         with self._candado:
             hoy = self._reloj()
 
-            for renta in self.rentas():
+            for renta in self._repo_rentas.todos():
                 antiguedad = renta.antiguedad(hoy)
 
                 if (
@@ -153,6 +401,7 @@ class ServicioRentas:
                     and antiguedad >= 1
                 ):
                     renta.cambiar_estado(Renta.CANCELADA)
+                    self._repo_rentas.guardar(renta)
                     canceladas += 1
                     eventos.append(("CANCELACION", renta.clave))
 
@@ -162,6 +411,7 @@ class ServicioRentas:
                     and not renta.alertada
                 ):
                     renta.alertada = True
+                    self._repo_rentas.guardar(renta)
                     alertas += 1
                     eventos.append(("ALERTA", renta.clave))
 
@@ -208,6 +458,7 @@ class ServicioRentas:
 
     @property
     def monitor(self) -> "ServicioRentas.Monitor | None":
+        """Devuelve el monitor asociado al servicio, si existe."""
         return self._monitor
 
     # ---------------------------------------------------------------- respaldo

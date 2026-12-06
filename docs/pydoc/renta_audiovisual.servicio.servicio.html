@@ -43,32 +43,104 @@ Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerar
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
 <td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
-&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE6F46C5B0&amp;gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE7257C5B0&amp;gt;<br>
 )&nbsp;-&amp;gt;&nbsp;None<br>
 &nbsp;<br>
 Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
 <tr><td>&nbsp;</td>
 <td class="singlecolumn">Methods defined here:<br>
-<dl><dt><a name="ServicioRentas-__enter__"><strong>__enter__</strong></a>(self) -&gt; 'ServicioRentas'</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;ciclo&nbsp;de&nbsp;vida</span></dd></dl>
+<dl><dt><a name="ServicioRentas-__enter__"><strong>__enter__</strong></a>(self) -&gt; 'ServicioRentas'</dt><dd><span class="code">Abre&nbsp;la&nbsp;conexión&nbsp;e&nbsp;inicializa&nbsp;los&nbsp;repositorios&nbsp;del&nbsp;servicio.<br>
+&nbsp;<br>
+Recupera&nbsp;los&nbsp;equipos&nbsp;persistidos&nbsp;y&nbsp;reconstruye&nbsp;el&nbsp;inventario.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;La&nbsp;instancia&nbsp;activa&nbsp;del&nbsp;servicio.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;BaseException:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;inicialización,&nbsp;después<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;cerrar&nbsp;la&nbsp;conexión.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-__exit__"><strong>__exit__</strong></a>(
     self,
     tipo: type[BaseException] | None,
     valor: BaseException | None,
     traza: traceback | None
-) -&gt; None</dt></dl>
+) -&gt; None</dt><dd><span class="code">Detiene&nbsp;el&nbsp;monitor&nbsp;y&nbsp;cierra&nbsp;la&nbsp;conexión&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tipo:&nbsp;Tipo&nbsp;de&nbsp;excepción&nbsp;producida,&nbsp;si&nbsp;existe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Instancia&nbsp;de&nbsp;la&nbsp;excepción.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;traza:&nbsp;Traza&nbsp;de&nbsp;ejecución&nbsp;de&nbsp;la&nbsp;excepción.<br>
+&nbsp;<br>
+Las&nbsp;excepciones&nbsp;del&nbsp;bloque&nbsp;with&nbsp;no&nbsp;se&nbsp;suprimen.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;RuntimeError:&nbsp;Si&nbsp;el&nbsp;monitor&nbsp;continúa&nbsp;en&nbsp;ejecución.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
     self,
     ruta_bd: str = ':memory:',
-    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE6F46C5B0&gt;
-) -&gt; None</dt><dd><span class="code">``reloj``&nbsp;inyectable&nbsp;para&nbsp;pruebas&nbsp;deterministas.</span></dd></dl>
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE7257C5B0&gt;
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;la&nbsp;fachada&nbsp;del&nbsp;dominio&nbsp;y&nbsp;sus&nbsp;recursos&nbsp;en&nbsp;memoria.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;Ruta&nbsp;de&nbsp;la&nbsp;base&nbsp;de&nbsp;datos&nbsp;SQLite.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;Función&nbsp;que&nbsp;proporciona&nbsp;la&nbsp;fecha&nbsp;actual&nbsp;y&nbsp;permite<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;realizar&nbsp;pruebas&nbsp;deterministas.<br>
+&nbsp;<br>
+La&nbsp;conexión&nbsp;y&nbsp;los&nbsp;repositorios&nbsp;se&nbsp;inicializan&nbsp;al&nbsp;entrar<br>
+en&nbsp;el&nbsp;gestor&nbsp;de&nbsp;contexto.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-abrir"><strong>abrir</strong></a>(self, clave_productora: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Abre&nbsp;una&nbsp;renta&nbsp;con&nbsp;la&nbsp;fecha&nbsp;del&nbsp;reloj&nbsp;inyectado.</span></dd></dl>
+<dl><dt><a name="ServicioRentas-abrir"><strong>abrir</strong></a>(self, clave_productora: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Abre&nbsp;y&nbsp;persiste&nbsp;una&nbsp;renta&nbsp;con&nbsp;la&nbsp;fecha&nbsp;del&nbsp;reloj&nbsp;inyectado.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_productora:&nbsp;Clave&nbsp;de&nbsp;la&nbsp;productora&nbsp;registrada.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Renta&nbsp;creada&nbsp;en&nbsp;estado&nbsp;ABIERTA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;productora&nbsp;no&nbsp;existe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;qlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;persistencia.<br>
+&nbsp;<br>
+Emite&nbsp;un&nbsp;evento&nbsp;ALTA&nbsp;después&nbsp;de&nbsp;guardar&nbsp;la&nbsp;renta.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-agregar_linea"><strong>agregar_linea</strong></a>(self, clave_renta: str, clave_equipo: str, dias: int) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt></dl>
+<dl><dt><a name="ServicioRentas-agregar_linea"><strong>agregar_linea</strong></a>(self, clave_renta: str, clave_equipo: str, dias: int) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Agrega&nbsp;una&nbsp;línea&nbsp;a&nbsp;una&nbsp;renta&nbsp;abierta&nbsp;y&nbsp;persiste&nbsp;los&nbsp;cambios.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_renta:&nbsp;Identificador&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_equipo:&nbsp;Identificador&nbsp;del&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Renta&nbsp;actualizada&nbsp;con&nbsp;la&nbsp;nueva&nbsp;línea.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;existe,&nbsp;no&nbsp;está&nbsp;abierta<br>
+&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;no&nbsp;es&nbsp;válida.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;el&nbsp;equipo&nbsp;no&nbsp;existe&nbsp;en&nbsp;el&nbsp;inventario.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;persistencia.<br>
+&nbsp;<br>
+Protege&nbsp;la&nbsp;operación&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio<br>
+y&nbsp;notifica&nbsp;a&nbsp;los&nbsp;oyentes&nbsp;después&nbsp;de&nbsp;persistir&nbsp;los&nbsp;cambios.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-cambiar_estado"><strong>cambiar_estado</strong></a>(self, clave_renta: str, nuevo: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt></dl>
+<dl><dt><a name="ServicioRentas-cambiar_estado"><strong>cambiar_estado</strong></a>(self, clave_renta: str, nuevo: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Cambia&nbsp;el&nbsp;estado&nbsp;de&nbsp;una&nbsp;renta&nbsp;y&nbsp;persiste&nbsp;la&nbsp;modificación.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_renta:&nbsp;Identificador&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nuevo:&nbsp;Estado&nbsp;de&nbsp;destino.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Renta&nbsp;con&nbsp;el&nbsp;estado&nbsp;actualizado.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;existe,&nbsp;la&nbsp;transición<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;está&nbsp;permitida&nbsp;o&nbsp;faltan&nbsp;líneas&nbsp;para&nbsp;pasar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;al&nbsp;estado&nbsp;EN_CURSO.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;persistencia.<br>
+&nbsp;<br>
+Protege&nbsp;la&nbsp;operación&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio<br>
+y&nbsp;notifica&nbsp;a&nbsp;los&nbsp;oyentes&nbsp;después&nbsp;de&nbsp;persistir&nbsp;el&nbsp;cambio.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-conteo_por_estado"><strong>conteo_por_estado</strong></a>(self) -&gt; dict[str, int]</dt><dd><span class="code">Número&nbsp;de&nbsp;rentas&nbsp;por&nbsp;estado&nbsp;(los&nbsp;4&nbsp;estados&nbsp;siempre&nbsp;presentes).</span></dd></dl>
 
@@ -84,16 +156,52 @@ del&nbsp;servicio&nbsp;y&nbsp;libera&nbsp;la&nbsp;referencia&nbsp;al&nbsp;hilo&n
 Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;periodo:&nbsp;Intervalo&nbsp;en&nbsp;segundos&nbsp;entre&nbsp;revisiones.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-productoras"><strong>productoras</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt></dl>
+<dl><dt><a name="ServicioRentas-productoras"><strong>productoras</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt><dd><span class="code">Recupera&nbsp;todas&nbsp;las&nbsp;productoras&nbsp;registradas&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;productoras&nbsp;ordenadas&nbsp;por&nbsp;clave.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;vacía&nbsp;si&nbsp;no&nbsp;existen&nbsp;registros.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos.<br>
+&nbsp;<br>
+Protege&nbsp;la&nbsp;consulta&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-registrar_equipo"><strong>registrar_equipo</strong></a>(self, equipo: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;casos&nbsp;de&nbsp;uso</span></dd></dl>
+<dl><dt><a name="ServicioRentas-registrar_equipo"><strong>registrar_equipo</strong></a>(self, equipo: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">Registra&nbsp;un&nbsp;equipo&nbsp;en&nbsp;el&nbsp;inventario&nbsp;y&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipo:&nbsp;Equipo&nbsp;que&nbsp;se&nbsp;desea&nbsp;incorporar&nbsp;al&nbsp;servicio.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;ya&nbsp;existe&nbsp;en&nbsp;el&nbsp;inventario.<br>
+&nbsp;<br>
+Emite&nbsp;un&nbsp;evento&nbsp;ALTA&nbsp;después&nbsp;de&nbsp;completar&nbsp;el&nbsp;registro.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-registrar_productora"><strong>registrar_productora</strong></a>(
     self,
     productora: renta_audiovisual.modelo.actor.Productora
-) -&gt; None</dt></dl>
+) -&gt; None</dt><dd><span class="code">Registra&nbsp;una&nbsp;productora&nbsp;mediante&nbsp;el&nbsp;repositorio&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;productora:&nbsp;Productora&nbsp;que&nbsp;se&nbsp;desea&nbsp;persistir.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;operación&nbsp;de&nbsp;persistencia.<br>
+&nbsp;<br>
+Protege&nbsp;la&nbsp;operación&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio<br>
+y&nbsp;emite&nbsp;un&nbsp;evento&nbsp;ALTA&nbsp;tras&nbsp;completar&nbsp;el&nbsp;registro.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-rentas"><strong>rentas</strong></a>(self, estado: str | None = None) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Todas&nbsp;o&nbsp;sólo&nbsp;las&nbsp;del&nbsp;estado&nbsp;indicado.</span></dd></dl>
+<dl><dt><a name="ServicioRentas-rentas"><strong>rentas</strong></a>(self, estado: str | None = None) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Recupera&nbsp;las&nbsp;rentas&nbsp;almacenadas&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;Estado&nbsp;por&nbsp;el&nbsp;cual&nbsp;se&nbsp;desea&nbsp;filtrar.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Si&nbsp;es&nbsp;None,&nbsp;recupera&nbsp;todas&nbsp;las&nbsp;rentas.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;rentas&nbsp;ordenadas&nbsp;por&nbsp;clave.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;vacía&nbsp;si&nbsp;no&nbsp;existen&nbsp;coincidencias.<br>
+&nbsp;<br>
+Protege&nbsp;la&nbsp;consulta&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-respaldar"><strong>respaldar</strong></a>(self, ruta: str | pathlib._local.Path) -&gt; int</dt><dd><span class="code">Genera&nbsp;un&nbsp;respaldo&nbsp;de&nbsp;todas&nbsp;las&nbsp;rentas&nbsp;del&nbsp;servicio.<br>
 &nbsp;<br>
@@ -118,7 +226,12 @@ Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Tupla&nbsp;con&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;rentas&nbsp;canceladas&nbsp;y<br>
 &nbsp;&nbsp;&nbsp;&nbsp;alertas&nbsp;emitidas,&nbsp;respectivamente.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-suscribir"><strong>suscribir</strong></a>(self, oyente: renta_audiovisual.eventos.oyentes.Oyente) -&gt; None</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;eventos</span></dd></dl>
+<dl><dt><a name="ServicioRentas-suscribir"><strong>suscribir</strong></a>(self, oyente: renta_audiovisual.eventos.oyentes.Oyente) -&gt; None</dt><dd><span class="code">Registra&nbsp;un&nbsp;oyente&nbsp;para&nbsp;recibir&nbsp;los&nbsp;eventos&nbsp;del&nbsp;servicio.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;oyente:&nbsp;Objeto&nbsp;que&nbsp;implementa&nbsp;el&nbsp;contrato&nbsp;Oyente.<br>
+&nbsp;<br>
+El&nbsp;registro&nbsp;se&nbsp;protege&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-ticket_promedio"><strong>ticket_promedio</strong></a>(self) -&gt; float</dt><dd><span class="code">Promedio&nbsp;del&nbsp;total&nbsp;de&nbsp;las&nbsp;rentas&nbsp;CERRADAS&nbsp;(0.0&nbsp;si&nbsp;no&nbsp;hay).</span></dd></dl>
 
@@ -127,6 +240,7 @@ Returns:<br>
 <hr>
 Readonly properties defined here:<br>
 <dl><dt><strong>monitor</strong></dt>
+<dd><span class="code">Devuelve&nbsp;el&nbsp;monitor&nbsp;asociado&nbsp;al&nbsp;servicio,&nbsp;si&nbsp;existe.</span></dd>
 </dl>
 <hr>
 Data descriptors defined here:<br>
