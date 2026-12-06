@@ -43,7 +43,7 @@ Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerar
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
 <td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
-&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE8499C5B0&amp;gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE6F46C5B0&amp;gt;<br>
 )&nbsp;-&amp;gt;&nbsp;None<br>
 &nbsp;<br>
 Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
@@ -61,7 +61,7 @@ Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;rep
 <dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
     self,
     ruta_bd: str = ':memory:',
-    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE8499C5B0&gt;
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE6F46C5B0&gt;
 ) -&gt; None</dt><dd><span class="code">``reloj``&nbsp;inyectable&nbsp;para&nbsp;pruebas&nbsp;deterministas.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-abrir"><strong>abrir</strong></a>(self, clave_productora: str) -&gt; renta_audiovisual.modelo.transaccion.Renta</dt><dd><span class="code">Abre&nbsp;una&nbsp;renta&nbsp;con&nbsp;la&nbsp;fecha&nbsp;del&nbsp;reloj&nbsp;inyectado.</span></dd></dl>
@@ -95,7 +95,18 @@ Args:<br>
 
 <dl><dt><a name="ServicioRentas-rentas"><strong>rentas</strong></a>(self, estado: str | None = None) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Todas&nbsp;o&nbsp;sólo&nbsp;las&nbsp;del&nbsp;estado&nbsp;indicado.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-respaldar"><strong>respaldar</strong></a>(self, ruta: str | pathlib._local.Path) -&gt; int</dt><dd><span class="code">#&nbsp;----------------------------------------------------------------&nbsp;respaldo</span></dd></dl>
+<dl><dt><a name="ServicioRentas-respaldar"><strong>respaldar</strong></a>(self, ruta: str | pathlib._local.Path) -&gt; int</dt><dd><span class="code">Genera&nbsp;un&nbsp;respaldo&nbsp;de&nbsp;todas&nbsp;las&nbsp;rentas&nbsp;del&nbsp;servicio.<br>
+&nbsp;<br>
+Delega&nbsp;la&nbsp;serialización&nbsp;al&nbsp;módulo&nbsp;de&nbsp;persistencia.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta:&nbsp;Ubicación&nbsp;del&nbsp;archivo&nbsp;de&nbsp;respaldo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Número&nbsp;de&nbsp;rentas&nbsp;respaldadas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OSError:&nbsp;Si&nbsp;no&nbsp;es&nbsp;posible&nbsp;escribir&nbsp;el&nbsp;archivo.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-revisar"><strong>revisar</strong></a>(self) -&gt; tuple[int, int]</dt><dd><span class="code">Revisa&nbsp;las&nbsp;rentas&nbsp;y&nbsp;aplica&nbsp;las&nbsp;reglas&nbsp;del&nbsp;monitor.<br>
 &nbsp;<br>

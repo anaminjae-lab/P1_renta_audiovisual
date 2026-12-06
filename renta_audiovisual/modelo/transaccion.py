@@ -329,14 +329,38 @@ class Renta:
         #raise NotImplementedError
 
     def __getstate__(self) -> dict[str, object]:
-        """Excluye el candado (no serializable), equivalente a ``transient``."""
+        """Obtiene el estado serializable de la renta.
+
+        Excluye el candado de concurrencia porque no puede
+        serializarse mediante pickle. Conserva los demás
+        atributos sin modificar la instancia original.
+
+        Returns:
+            Diccionario con los atributos serializables
+            de la renta.
+        """
         # TODO E14: implementar `Renta.__getstate__`
-        raise NotImplementedError
+        with self._candado:
+            estado: dict[str, object] = self.__dict__.copy()
+            estado.pop("_candado")
+        return estado
+        #raise NotImplementedError
 
     def __setstate__(self, estado: dict[str, object]) -> None:
-        """Restaura atributos y crea un candado nuevo."""
+        """Restaura el estado de una renta deserializada.
+
+        Recupera los atributos almacenados mediante pickle
+        y crea un nuevo candado para proteger las operaciones
+        concurrentes de la instancia reconstruida.
+
+        Args:
+            estado: Diccionario con los atributos serializados
+                de la renta.
+        """
         # TODO E14: implementar `Renta.__setstate__`
-        raise NotImplementedError
+        self.__dict__.update(estado)
+        self._candado = threading.Lock()
+        #raise NotImplementedError
 
     def __str__(self) -> str:
         """Devuelve una representación textual de la renta.

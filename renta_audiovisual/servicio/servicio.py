@@ -212,8 +212,22 @@ class ServicioRentas:
 
     # ---------------------------------------------------------------- respaldo
     def respaldar(self, ruta: str | Path) -> int:
+        """Genera un respaldo de todas las rentas del servicio.
+
+        Delega la serialización al módulo de persistencia.
+
+        Args:
+            ruta: Ubicación del archivo de respaldo.
+
+        Returns:
+             Número de rentas respaldadas.
+
+        Raises:
+            OSError: Si no es posible escribir el archivo.
+        """
         # TODO E14: implementar `ServicioRentas.respaldar`
-        raise NotImplementedError
+        return respaldo.respaldar(ruta, self.rentas())
+        #raise NotImplementedError
 
     # ---------------------------------------------------------------- reportes
     def conteo_por_estado(self) -> dict[str, int]:

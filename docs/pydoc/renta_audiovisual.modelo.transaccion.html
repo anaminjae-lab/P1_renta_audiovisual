@@ -52,7 +52,15 @@ Referencias:&nbsp;demo.py&nbsp;y&nbsp;jerarquia13.py&nbsp;(clase&nbsp;anidada),&
 Transacción&nbsp;del&nbsp;dominio:&nbsp;renta&nbsp;de&nbsp;uno&nbsp;o&nbsp;más&nbsp;equipos.<br>&nbsp;</span></td></tr>
 <tr><td>&nbsp;</td>
 <td class="singlecolumn">Methods defined here:<br>
-<dl><dt><a name="Renta-__getstate__"><strong>__getstate__</strong></a>(self) -&gt; dict[str, object]</dt><dd><span class="code">Excluye&nbsp;el&nbsp;candado&nbsp;(no&nbsp;serializable),&nbsp;equivalente&nbsp;a&nbsp;``transient``.</span></dd></dl>
+<dl><dt><a name="Renta-__getstate__"><strong>__getstate__</strong></a>(self) -&gt; dict[str, object]</dt><dd><span class="code">Obtiene&nbsp;el&nbsp;estado&nbsp;serializable&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Excluye&nbsp;el&nbsp;candado&nbsp;de&nbsp;concurrencia&nbsp;porque&nbsp;no&nbsp;puede<br>
+serializarse&nbsp;mediante&nbsp;pickle.&nbsp;Conserva&nbsp;los&nbsp;demás<br>
+atributos&nbsp;sin&nbsp;modificar&nbsp;la&nbsp;instancia&nbsp;original.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;los&nbsp;atributos&nbsp;serializables<br>
+&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;la&nbsp;renta.</span></dd></dl>
 
 <dl><dt><a name="Renta-__init__"><strong>__init__</strong></a>(
     self,
@@ -73,7 +81,15 @@ Args:<br>
 Raises:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;o&nbsp;el&nbsp;estado&nbsp;son&nbsp;inválidos.</span></dd></dl>
 
-<dl><dt><a name="Renta-__setstate__"><strong>__setstate__</strong></a>(self, estado: dict[str, object]) -&gt; None</dt><dd><span class="code">Restaura&nbsp;atributos&nbsp;y&nbsp;crea&nbsp;un&nbsp;candado&nbsp;nuevo.</span></dd></dl>
+<dl><dt><a name="Renta-__setstate__"><strong>__setstate__</strong></a>(self, estado: dict[str, object]) -&gt; None</dt><dd><span class="code">Restaura&nbsp;el&nbsp;estado&nbsp;de&nbsp;una&nbsp;renta&nbsp;deserializada.<br>
+&nbsp;<br>
+Recupera&nbsp;los&nbsp;atributos&nbsp;almacenados&nbsp;mediante&nbsp;pickle<br>
+y&nbsp;crea&nbsp;un&nbsp;nuevo&nbsp;candado&nbsp;para&nbsp;proteger&nbsp;las&nbsp;operaciones<br>
+concurrentes&nbsp;de&nbsp;la&nbsp;instancia&nbsp;reconstruida.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;Diccionario&nbsp;con&nbsp;los&nbsp;atributos&nbsp;serializados<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;la&nbsp;renta.</span></dd></dl>
 
 <dl><dt><a name="Renta-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Devuelve&nbsp;una&nbsp;representación&nbsp;textual&nbsp;de&nbsp;la&nbsp;renta.<br>
 &nbsp;<br>

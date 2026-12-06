@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.persistencia.respaldo</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.persistencia.html" class="white">persistencia</a>.respaldo</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/persistencia/respaldo.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\persistencia\respaldo.py</a></td></tr></table>
+    <p><span class="code">E14.&nbsp;Respaldo&nbsp;complementario&nbsp;con&nbsp;``pickle``.<br>
+&nbsp;<br>
+Referencias:&nbsp;persistencia02.py&nbsp;y&nbsp;persistencia03.py.&nbsp;Investigación&nbsp;del<br>
+estudiante:&nbsp;``__getstate__``/``__setstate__``&nbsp;(necesarios&nbsp;porque&nbsp;un<br>
+``threading.Lock``&nbsp;no&nbsp;es&nbsp;serializable).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="pickle.html">pickle</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-respaldar"><strong>respaldar</strong></a>(
+    ruta: str | pathlib._local.Path,
+    rentas: list[renta_audiovisual.modelo.transaccion.Renta]
+) -&gt; int</dt><dd><span class="code">Serializa&nbsp;una&nbsp;lista&nbsp;de&nbsp;rentas&nbsp;en&nbsp;un&nbsp;archivo&nbsp;binario.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta:&nbsp;Ubicación&nbsp;del&nbsp;archivo&nbsp;de&nbsp;respaldo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rentas:&nbsp;Lista&nbsp;de&nbsp;rentas&nbsp;que&nbsp;se&nbsp;desea&nbsp;respaldar.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Número&nbsp;de&nbsp;rentas&nbsp;almacenadas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OSError:&nbsp;Si&nbsp;no&nbsp;es&nbsp;posible&nbsp;escribir&nbsp;el&nbsp;archivo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pickle.PicklingError:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;serialización.</span></dd></dl>
+ <dl><dt><a name="-restaurar"><strong>restaurar</strong></a>(ruta: str | pathlib._local.Path) -&gt; list[renta_audiovisual.modelo.transaccion.Renta]</dt><dd><span class="code">Recupera&nbsp;una&nbsp;lista&nbsp;de&nbsp;rentas&nbsp;desde&nbsp;un&nbsp;respaldo.<br>
+&nbsp;<br>
+Solo&nbsp;deben&nbsp;utilizarse&nbsp;archivos&nbsp;de&nbsp;confianza.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta:&nbsp;Ubicación&nbsp;del&nbsp;archivo&nbsp;de&nbsp;respaldo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;rentas&nbsp;reconstruidas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TypeError:&nbsp;Si&nbsp;el&nbsp;contenido&nbsp;no&nbsp;es&nbsp;una&nbsp;lista&nbsp;de&nbsp;Renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OSError:&nbsp;Si&nbsp;no&nbsp;es&nbsp;posible&nbsp;abrir&nbsp;el&nbsp;archivo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pickle.UnpicklingError:&nbsp;Si&nbsp;el&nbsp;respaldo&nbsp;es&nbsp;inválido.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;EOFError:&nbsp;Si&nbsp;el&nbsp;archivo&nbsp;está&nbsp;vacío&nbsp;o&nbsp;incompleto.</span></dd></dl>
+</td></tr></table>
+</body></html>
