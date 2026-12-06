@@ -482,21 +482,91 @@ class ServicioRentas:
 
     # ---------------------------------------------------------------- reportes
     def conteo_por_estado(self) -> dict[str, int]:
-        """Número de rentas por estado (los 4 estados siempre presentes)."""
+        """Contabiliza las rentas agrupadas por estado.
+
+        Returns:
+            Diccionario con los cuatro estados posibles y
+            la cantidad de rentas correspondiente a cada uno,
+            incluyendo los estados sin rentas registradas.
+        """
         # TODO E16: implementar `ServicioRentas.conteo_por_estado`
-        raise NotImplementedError
+        conteo = {
+            Renta.ABIERTA: 0,
+            Renta.EN_CURSO: 0,
+            Renta.CERRADA: 0,
+            Renta.CANCELADA: 0,
+        }
+
+        for renta in self.rentas():
+            conteo[renta.estado] += 1
+
+        return conteo
+        #raise NotImplementedError
 
     def ingresos_por_tipo(self) -> dict[str, float]:
-        """Suma de importes de rentas CERRADAS agrupada por tipo de equipo."""
+        """Calcula los ingresos de rentas cerradas por tipo de equipo.
+
+        Aplica proporcionalmente el descuento correspondiente
+        al nivel de la productora sobre el importe de cada línea.
+
+         Returns:
+             Diccionario con los tipos de equipo y sus ingresos
+             acumulados en MXN, después del descuento y sin IVA.
+        """
         # TODO E16: implementar `ServicioRentas.ingresos_por_tipo`
-        raise NotImplementedError
+        ingresos: dict[str, float] = {}
+
+        for renta in self.rentas(Renta.CERRADA):
+            factor = 1.0 - renta.productora.descuento()
+
+            for linea in renta.lineas:
+                tipo = linea.equipo.tipo
+                importe = linea.importe() * factor
+                ingresos[tipo] = ingresos.get(tipo, 0.0) + importe
+
+        return ingresos
+        #raise NotImplementedError
 
     def top_equipos(self, n: int = 3) -> list[tuple[str, int]]:
-        """Los ``n`` equipos más usados (clave, días acumulados), descendente."""
+        """Obtiene los equipos con mayor cantidad de días acumulados.
+
+        Args:
+            n: Cantidad máxima de equipos que se desea obtener.
+
+        Returns:
+            Lista de tuplas con la clave del equipo y sus días
+            acumulados, ordenada de mayor a menor utilización.
+        """
         # TODO E16: implementar `ServicioRentas.top_equipos`
-        raise NotImplementedError
+        usos: dict[str, int] = {}
+
+        for renta in self.rentas():
+            for linea in renta.lineas:
+                clave = linea.equipo.clave
+                usos[clave] = usos.get(clave, 0) + linea.dias
+
+        return sorted(
+            usos.items(),
+            key=lambda elemento: elemento[1],
+            reverse=True,
+        )[:n]
+        #raise NotImplementedError
 
     def ticket_promedio(self) -> float:
-        """Promedio del total de las rentas CERRADAS (0.0 si no hay)."""
+        """Calcula el importe promedio de las rentas cerradas.
+
+        Considera el total de cada renta después de aplicar
+        el descuento correspondiente a la productora.
+
+        Returns:
+            Importe promedio en MXN, sin IVA.
+            Devuelve 0.0 si no existen rentas cerradas.
+        """
         # TODO E16: implementar `ServicioRentas.ticket_promedio`
-        raise NotImplementedError
+        cerradas = self.rentas(Renta.CERRADA)
+
+        if not cerradas:
+            return 0.0
+
+        return sum(renta.total() for renta in cerradas) / len(cerradas)
+        #raise NotImplementedError

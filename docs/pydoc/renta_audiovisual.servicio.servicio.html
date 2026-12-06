@@ -43,7 +43,7 @@ Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerar
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
 <td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
-&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE7257C5B0&amp;gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE90D1C5B0&amp;gt;<br>
 )&nbsp;-&amp;gt;&nbsp;None<br>
 &nbsp;<br>
 Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
@@ -80,7 +80,7 @@ Raises:<br>
 <dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
     self,
     ruta_bd: str = ':memory:',
-    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE7257C5B0&gt;
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE90D1C5B0&gt;
 ) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;la&nbsp;fachada&nbsp;del&nbsp;dominio&nbsp;y&nbsp;sus&nbsp;recursos&nbsp;en&nbsp;memoria.<br>
 &nbsp;<br>
 Args:<br>
@@ -142,14 +142,26 @@ Raises:<br>
 Protege&nbsp;la&nbsp;operación&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio<br>
 y&nbsp;notifica&nbsp;a&nbsp;los&nbsp;oyentes&nbsp;después&nbsp;de&nbsp;persistir&nbsp;el&nbsp;cambio.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-conteo_por_estado"><strong>conteo_por_estado</strong></a>(self) -&gt; dict[str, int]</dt><dd><span class="code">Número&nbsp;de&nbsp;rentas&nbsp;por&nbsp;estado&nbsp;(los&nbsp;4&nbsp;estados&nbsp;siempre&nbsp;presentes).</span></dd></dl>
+<dl><dt><a name="ServicioRentas-conteo_por_estado"><strong>conteo_por_estado</strong></a>(self) -&gt; dict[str, int]</dt><dd><span class="code">Contabiliza&nbsp;las&nbsp;rentas&nbsp;agrupadas&nbsp;por&nbsp;estado.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;los&nbsp;cuatro&nbsp;estados&nbsp;posibles&nbsp;y<br>
+&nbsp;&nbsp;&nbsp;&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;rentas&nbsp;correspondiente&nbsp;a&nbsp;cada&nbsp;uno,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;incluyendo&nbsp;los&nbsp;estados&nbsp;sin&nbsp;rentas&nbsp;registradas.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-detener_monitor"><strong>detener_monitor</strong></a>(self) -&gt; None</dt><dd><span class="code">Detiene&nbsp;cooperativamente&nbsp;el&nbsp;monitor&nbsp;activo.<br>
 &nbsp;<br>
 Espera&nbsp;su&nbsp;finalización&nbsp;sin&nbsp;mantener&nbsp;adquirido&nbsp;el&nbsp;candado<br>
 del&nbsp;servicio&nbsp;y&nbsp;libera&nbsp;la&nbsp;referencia&nbsp;al&nbsp;hilo&nbsp;terminado.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-ingresos_por_tipo"><strong>ingresos_por_tipo</strong></a>(self) -&gt; dict[str, float]</dt><dd><span class="code">Suma&nbsp;de&nbsp;importes&nbsp;de&nbsp;rentas&nbsp;CERRADAS&nbsp;agrupada&nbsp;por&nbsp;tipo&nbsp;de&nbsp;equipo.</span></dd></dl>
+<dl><dt><a name="ServicioRentas-ingresos_por_tipo"><strong>ingresos_por_tipo</strong></a>(self) -&gt; dict[str, float]</dt><dd><span class="code">Calcula&nbsp;los&nbsp;ingresos&nbsp;de&nbsp;rentas&nbsp;cerradas&nbsp;por&nbsp;tipo&nbsp;de&nbsp;equipo.<br>
+&nbsp;<br>
+Aplica&nbsp;proporcionalmente&nbsp;el&nbsp;descuento&nbsp;correspondiente<br>
+al&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora&nbsp;sobre&nbsp;el&nbsp;importe&nbsp;de&nbsp;cada&nbsp;línea.<br>
+&nbsp;<br>
+&nbsp;Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;los&nbsp;tipos&nbsp;de&nbsp;equipo&nbsp;y&nbsp;sus&nbsp;ingresos<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;acumulados&nbsp;en&nbsp;MXN,&nbsp;después&nbsp;del&nbsp;descuento&nbsp;y&nbsp;sin&nbsp;IVA.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-iniciar_monitor"><strong>iniciar_monitor</strong></a>(self, periodo: float = 60.0) -&gt; None</dt><dd><span class="code">Inicia&nbsp;el&nbsp;monitor&nbsp;si&nbsp;no&nbsp;existe&nbsp;otro&nbsp;en&nbsp;ejecución.<br>
 &nbsp;<br>
@@ -233,9 +245,23 @@ Args:<br>
 &nbsp;<br>
 El&nbsp;registro&nbsp;se&nbsp;protege&nbsp;mediante&nbsp;el&nbsp;candado&nbsp;del&nbsp;servicio.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-ticket_promedio"><strong>ticket_promedio</strong></a>(self) -&gt; float</dt><dd><span class="code">Promedio&nbsp;del&nbsp;total&nbsp;de&nbsp;las&nbsp;rentas&nbsp;CERRADAS&nbsp;(0.0&nbsp;si&nbsp;no&nbsp;hay).</span></dd></dl>
+<dl><dt><a name="ServicioRentas-ticket_promedio"><strong>ticket_promedio</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;importe&nbsp;promedio&nbsp;de&nbsp;las&nbsp;rentas&nbsp;cerradas.<br>
+&nbsp;<br>
+Considera&nbsp;el&nbsp;total&nbsp;de&nbsp;cada&nbsp;renta&nbsp;después&nbsp;de&nbsp;aplicar<br>
+el&nbsp;descuento&nbsp;correspondiente&nbsp;a&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;promedio&nbsp;en&nbsp;MXN,&nbsp;sin&nbsp;IVA.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Devuelve&nbsp;0.0&nbsp;si&nbsp;no&nbsp;existen&nbsp;rentas&nbsp;cerradas.</span></dd></dl>
 
-<dl><dt><a name="ServicioRentas-top_equipos"><strong>top_equipos</strong></a>(self, n: int = 3) -&gt; list[tuple[str, int]]</dt><dd><span class="code">Los&nbsp;``n``&nbsp;equipos&nbsp;más&nbsp;usados&nbsp;(clave,&nbsp;días&nbsp;acumulados),&nbsp;descendente.</span></dd></dl>
+<dl><dt><a name="ServicioRentas-top_equipos"><strong>top_equipos</strong></a>(self, n: int = 3) -&gt; list[tuple[str, int]]</dt><dd><span class="code">Obtiene&nbsp;los&nbsp;equipos&nbsp;con&nbsp;mayor&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;acumulados.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n:&nbsp;Cantidad&nbsp;máxima&nbsp;de&nbsp;equipos&nbsp;que&nbsp;se&nbsp;desea&nbsp;obtener.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;tuplas&nbsp;con&nbsp;la&nbsp;clave&nbsp;del&nbsp;equipo&nbsp;y&nbsp;sus&nbsp;días<br>
+&nbsp;&nbsp;&nbsp;&nbsp;acumulados,&nbsp;ordenada&nbsp;de&nbsp;mayor&nbsp;a&nbsp;menor&nbsp;utilización.</span></dd></dl>
 
 <hr>
 Readonly properties defined here:<br>
