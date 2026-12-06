@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.modelo.catalogo</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.modelo.html" class="white">modelo</a>.catalogo</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/modelo/catalogo.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\modelo\catalogo.py</a></td></tr></table>
+    <p><span class="code">E09–E10.&nbsp;Catálogo&nbsp;(agregación)&nbsp;y&nbsp;tipos&nbsp;anidados/locales.<br>
+&nbsp;<br>
+Referencias:&nbsp;construccion05.py&nbsp;(``*args``&nbsp;y&nbsp;``**kwargs``),&nbsp;demo.py&nbsp;(el&nbsp;todo<br>
+referencia&nbsp;partes&nbsp;que&nbsp;existen&nbsp;por&nbsp;sí&nbsp;mismas),&nbsp;jerarquia13.py&nbsp;(clase&nbsp;anidada),<br>
+p10_match.py&nbsp;(``match``).</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.catalogo.html#Inventario">Inventario</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Inventario">class <strong>Inventario</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Inventario">Inventario</a>(*equipos:&nbsp;renta_audiovisual.modelo.elemento.Equipo)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Agregación&nbsp;de&nbsp;equipos:&nbsp;los&nbsp;contiene,&nbsp;pero&nbsp;no&nbsp;los&nbsp;crea&nbsp;ni&nbsp;los&nbsp;destruye.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Inventario-__init__"><strong>__init__</strong></a>(self, *equipos: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;inventario&nbsp;con&nbsp;equipos&nbsp;existentes.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*equipos:&nbsp;Equipos&nbsp;opcionales&nbsp;que&nbsp;se&nbsp;agregan&nbsp;al&nbsp;inventario.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;existen&nbsp;claves&nbsp;de&nbsp;equipos&nbsp;repetidas.</span></dd></dl>
+
+<dl><dt><a name="Inventario-__len__"><strong>__len__</strong></a>(self) -&gt; int</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;equipos&nbsp;del&nbsp;inventario.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Número&nbsp;de&nbsp;equipos&nbsp;almacenados&nbsp;en&nbsp;el&nbsp;inventario.</span></dd></dl>
+
+<dl><dt><a name="Inventario-agregar"><strong>agregar</strong></a>(self, *equipos: renta_audiovisual.modelo.elemento.Equipo) -&gt; int</dt><dd><span class="code">Agrega&nbsp;uno&nbsp;o&nbsp;varios&nbsp;equipos&nbsp;existentes&nbsp;al&nbsp;inventario.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*equipos:&nbsp;Equipos&nbsp;que&nbsp;se&nbsp;incorporarán&nbsp;al&nbsp;inventario.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cantidad&nbsp;de&nbsp;equipos&nbsp;agregados.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;de&nbsp;un&nbsp;equipo&nbsp;ya&nbsp;existe<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;en&nbsp;el&nbsp;inventario.</span></dd></dl>
+
+<dl><dt><a name="Inventario-buscar"><strong>buscar</strong></a>(self, **criterios: object) -&gt; list[renta_audiovisual.modelo.elemento.Equipo]</dt><dd><span class="code">Filtra&nbsp;los&nbsp;equipos&nbsp;mediante&nbsp;criterios&nbsp;combinables.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**criterios:&nbsp;Criterios&nbsp;de&nbsp;búsqueda&nbsp;por&nbsp;tipo,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;texto&nbsp;en&nbsp;el&nbsp;nombre&nbsp;y&nbsp;precio&nbsp;base&nbsp;máximo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;equipos&nbsp;que&nbsp;cumplen&nbsp;todos&nbsp;los&nbsp;criterios,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conservando&nbsp;el&nbsp;orden&nbsp;de&nbsp;inserción.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;el&nbsp;criterio&nbsp;es&nbsp;desconocido&nbsp;o<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;su&nbsp;valor&nbsp;tiene&nbsp;un&nbsp;tipo&nbsp;incorrecto.</span></dd></dl>
+
+<dl><dt><a name="Inventario-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.elemento.Equipo</dt><dd><span class="code">Recupera&nbsp;un&nbsp;equipo&nbsp;del&nbsp;inventario&nbsp;mediante&nbsp;su&nbsp;clave.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;único&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Referencia&nbsp;al&nbsp;equipo&nbsp;asociado&nbsp;a&nbsp;la&nbsp;clave.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;no&nbsp;existe&nbsp;en&nbsp;el&nbsp;inventario.</span></dd></dl>
+
+<dl><dt><a name="Inventario-ordenados"><strong>ordenados</strong></a>(self, por: str = 'nombre', descendente: bool = False) -&gt; list[renta_audiovisual.modelo.elemento.Equipo]</dt><dd><span class="code">Ordena&nbsp;por&nbsp;``"nombre"``,&nbsp;``"precio"``&nbsp;o&nbsp;``"clave"``&nbsp;usando&nbsp;``key=lambda``.</span></dd></dl>
+
+<dl><dt><a name="Inventario-quitar"><strong>quitar</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.elemento.Equipo</dt><dd><span class="code">Retira&nbsp;un&nbsp;equipo&nbsp;del&nbsp;inventario&nbsp;mediante&nbsp;su&nbsp;clave.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;único&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Referencia&nbsp;al&nbsp;equipo&nbsp;retirado&nbsp;del&nbsp;inventario.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;no&nbsp;existe&nbsp;en&nbsp;el&nbsp;inventario.</span></dd></dl>
+
+<dl><dt><a name="Inventario-resumen_por_tipo"><strong>resumen_por_tipo</strong></a>(self) -&gt; dict[str, int]</dt><dd><span class="code">Cuenta&nbsp;los&nbsp;equipos&nbsp;del&nbsp;inventario&nbsp;mediante&nbsp;una&nbsp;clase&nbsp;local.<br>
+&nbsp;<br>
+Utiliza&nbsp;un&nbsp;acumulador&nbsp;para&nbsp;registrar&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;equipos<br>
+existentes&nbsp;de&nbsp;cada&nbsp;tipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;el&nbsp;tipo&nbsp;de&nbsp;equipo&nbsp;como&nbsp;clave&nbsp;y&nbsp;su<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cantidad&nbsp;como&nbsp;valor.&nbsp;Si&nbsp;el&nbsp;inventario&nbsp;está&nbsp;vacío,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;devuelve&nbsp;un&nbsp;diccionario&nbsp;vacío.</span></dd></dl>
+
+<dl><dt><a name="Inventario-todos"><strong>todos</strong></a>(self) -&gt; tuple[renta_audiovisual.modelo.elemento.Equipo, ...]</dt><dd><span class="code">Devuelve&nbsp;los&nbsp;equipos&nbsp;en&nbsp;orden&nbsp;de&nbsp;inserción.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Tupla&nbsp;inmutable&nbsp;con&nbsp;las&nbsp;referencias&nbsp;a&nbsp;todos&nbsp;los<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipos&nbsp;almacenados&nbsp;en&nbsp;el&nbsp;inventario.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

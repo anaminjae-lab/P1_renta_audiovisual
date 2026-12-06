@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.modelo.clave</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.modelo.html" class="white">modelo</a>.clave</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/modelo/clave.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\modelo\clave.py</a></td></tr></table>
+    <p><span class="code">E03.&nbsp;Identidad&nbsp;de&nbsp;los&nbsp;objetos:&nbsp;claves&nbsp;``PPP-0000``.<br>
+&nbsp;<br>
+Referencias:&nbsp;construccion03.py&nbsp;(contador&nbsp;como&nbsp;atributo&nbsp;de&nbsp;clase),<br>
+construccion09.py&nbsp;(@classmethod&nbsp;/&nbsp;@staticmethod),&nbsp;thread07.py&nbsp;(sincronización).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.clave.html#Clave">Clave</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Clave">class <strong>Clave</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Genera&nbsp;y&nbsp;valida&nbsp;claves&nbsp;de&nbsp;identificación&nbsp;de&nbsp;objetos.<br>
+&nbsp;<br>
+Utiliza&nbsp;el&nbsp;formato&nbsp;PPP-0000,&nbsp;compuesto&nbsp;por&nbsp;un&nbsp;prefijo<br>
+de&nbsp;tres&nbsp;letras&nbsp;mayúsculas&nbsp;y&nbsp;cuatro&nbsp;dígitos.<br>
+&nbsp;<br>
+Mantiene&nbsp;contadores&nbsp;independientes&nbsp;por&nbsp;prefijo&nbsp;y&nbsp;utiliza<br>
+un&nbsp;candado&nbsp;para&nbsp;sincronizar&nbsp;su&nbsp;actualización&nbsp;entre&nbsp;hilos.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_contadores:&nbsp;Diccionario&nbsp;de&nbsp;contadores&nbsp;por&nbsp;prefijo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_candado:&nbsp;Mecanismo&nbsp;de&nbsp;exclusión&nbsp;mutua&nbsp;entre&nbsp;hilos.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Class methods defined here:<br>
+<dl><dt><a name="Clave-registrar"><strong>registrar</strong></a>(clave: str) -&gt; None</dt><dd><span class="code">Registra&nbsp;una&nbsp;clave&nbsp;existente&nbsp;para&nbsp;evitar&nbsp;su&nbsp;reutilización.<br>
+&nbsp;<br>
+Actualiza&nbsp;el&nbsp;contador&nbsp;del&nbsp;prefijo&nbsp;con&nbsp;el&nbsp;mayor&nbsp;valor<br>
+entre&nbsp;el&nbsp;contador&nbsp;actual&nbsp;y&nbsp;el&nbsp;número&nbsp;de&nbsp;la&nbsp;clave&nbsp;recibida.<br>
+La&nbsp;actualización&nbsp;se&nbsp;protege&nbsp;mediante&nbsp;un&nbsp;candado.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;<a href="#Clave">Clave</a>&nbsp;existente&nbsp;que&nbsp;se&nbsp;desea&nbsp;registrar.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;no&nbsp;cumple&nbsp;el&nbsp;formato&nbsp;requerido.</span></dd></dl>
+
+<dl><dt><a name="Clave-reiniciar"><strong>reiniciar</strong></a>() -&gt; None</dt><dd><span class="code">Reinicia&nbsp;los&nbsp;contadores&nbsp;de&nbsp;todos&nbsp;los&nbsp;prefijos.<br>
+&nbsp;<br>
+Elimina&nbsp;los&nbsp;contadores&nbsp;almacenados&nbsp;mediante&nbsp;una&nbsp;operación<br>
+protegida&nbsp;por&nbsp;un&nbsp;candado.<br>
+&nbsp;<br>
+Se&nbsp;utiliza&nbsp;principalmente&nbsp;para&nbsp;aislar&nbsp;las&nbsp;pruebas.</span></dd></dl>
+
+<dl><dt><a name="Clave-siguiente"><strong>siguiente</strong></a>(prefijo: str) -&gt; str</dt><dd><span class="code">Genera&nbsp;la&nbsp;siguiente&nbsp;clave&nbsp;correspondiente&nbsp;a&nbsp;un&nbsp;prefijo.<br>
+&nbsp;<br>
+Incrementa&nbsp;el&nbsp;contador&nbsp;compartido&nbsp;dentro&nbsp;de&nbsp;una&nbsp;sección<br>
+crítica&nbsp;protegida&nbsp;mediante&nbsp;un&nbsp;candado.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;prefijo:&nbsp;Tres&nbsp;letras&nbsp;mayúsculas&nbsp;que&nbsp;identifican<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;el&nbsp;tipo&nbsp;de&nbsp;objeto.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Clave">Clave</a>&nbsp;generada&nbsp;a&nbsp;partir&nbsp;del&nbsp;prefijo&nbsp;y&nbsp;su&nbsp;contador.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;el&nbsp;prefijo&nbsp;no&nbsp;contiene&nbsp;exactamente<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tres&nbsp;letras&nbsp;mayúsculas.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Clave-es_valida"><strong>es_valida</strong></a>(texto: str) -&gt; bool</dt><dd><span class="code">Comprueba&nbsp;si&nbsp;una&nbsp;clave&nbsp;cumple&nbsp;el&nbsp;formato&nbsp;PPP-0000.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;texto:&nbsp;Cadena&nbsp;que&nbsp;se&nbsp;desea&nbsp;validar.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;True&nbsp;si&nbsp;contiene&nbsp;tres&nbsp;letras&nbsp;mayúsculas,&nbsp;un&nbsp;guion<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y&nbsp;cuatro&nbsp;dígitos;&nbsp;False&nbsp;en&nbsp;caso&nbsp;contrario.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'_candado': typing.ClassVar[_thread.lock], '_contadores': typing.ClassVar[dict[str, int]]}</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ClassVar</strong> = typing.ClassVar</td></tr></table>
+</body></html>

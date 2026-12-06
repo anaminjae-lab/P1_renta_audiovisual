@@ -46,11 +46,17 @@ def _sello(*valores: float) -> str:
 
 @pytest.fixture(autouse=True)
 def _claves_limpias() -> Iterator[None]:
+    """Reinicia los contadores de claves para aislar las pruebas."""
     Clave.reiniciar()
     yield
 
 
 def _trio() -> tuple[Camara, Iluminacion, Audio]:
+    """Proporciona tres equipos audiovisuales para las pruebas.
+
+    Returns:
+        Equipos de cámara, iluminación y audio.
+    """
     return (
         Camara("Uno", 100.0, 24),
         Iluminacion("Dos", 200.0, 600),
@@ -59,10 +65,15 @@ def _trio() -> tuple[Camara, Iluminacion, Audio]:
 
 
 def _actor(nivel: Nivel | None = None) -> Productora:
+    """Proporciona una productora para las pruebas del modelo."""
     return Productora("Ada Lovelace", "ada@ejemplo.mx", nivel)
 
 
 def test_01_clave_formato_y_secuencia() -> None:
+    """Verifica el formato, la secuencia y el registro de claves.
+
+    Comprueba que los prefijos invalidos generen ValueError.
+    """
     assert Clave.es_valida("ABC-0001") and not Clave.es_valida("AB-0001")
     assert Clave.siguiente("XYZ") == "XYZ-0001"
     assert Clave.siguiente("XYZ") == "XYZ-0002"
@@ -73,6 +84,7 @@ def test_01_clave_formato_y_secuencia() -> None:
 
 
 def test_02_contrato_abstracto_y_plantilla() -> None:
+    """Verifica el contrato abstracto y el metodo plantilla de Tarifable."""
     with pytest.raises(TypeError):
         Equipo("x", 1.0)  # type: ignore[abstract]
     e = Camara("Uno", 100.0, 24)
@@ -83,6 +95,7 @@ def test_02_contrato_abstracto_y_plantilla() -> None:
 
 
 def test_03_encapsulacion_y_validacion() -> None:
+    """Verifica la encapsulacion y validacion de los atributos de Equipo."""
     e = Camara("  Uno  ", 100.0, 24)
     assert e.nombre == "Uno" and e.clave == "CAM-0001"
     with pytest.raises(ValueError):
@@ -98,6 +111,7 @@ def test_03_encapsulacion_y_validacion() -> None:
 
 
 def test_04_tarifas_polimorficas() -> None:
+    """Verifica el calculo polimorfico de tarifas de los equipos."""
     a, b, c = _trio()
     assert _sello(a.cotizar(2)) == "85ebb778891c62eca29c"
     assert _sello(b.cotizar(2)) == "2abf4454d7caac3ae364"
@@ -106,6 +120,7 @@ def test_04_tarifas_polimorficas() -> None:
 
 
 def test_05_herencia_multiple_y_colision() -> None:
+    """Verifica la herencia multiple y la resolucion de colisiones de metodos."""
     c = Audio("Tres", 300.0, 8)
     mro = Audio.__mro__
     assert mro.index(Asegurable) < mro.index(Transportable) < mro.index(Equipo)
@@ -115,6 +130,7 @@ def test_05_herencia_multiple_y_colision() -> None:
 
 
 def test_06_niveles_singleton() -> None:
+    """Verifica el comportamiento Singleton de los niveles de productora."""
     assert Basico() is Basico() and Oro() is Nivel.desde_nombre("oro")
     a = Productora.desde_texto("Grace Hopper;grace@ejemplo.mx;PLATA")
     assert a.nivel is Plata() and a.clave == "PRD-0001"
@@ -127,6 +143,7 @@ def test_06_niveles_singleton() -> None:
 
 
 def test_07_estados_y_transiciones() -> None:
+    """Verifica los estados y las transiciones permitidas de una renta."""
     t = Renta(_actor(), HOY)
     assert t.estado == Renta.ABIERTA
     with pytest.raises(ValueError):
@@ -141,6 +158,7 @@ def test_07_estados_y_transiciones() -> None:
 
 
 def test_08_totales_con_descuento() -> None:
+    """Verifica el calculo de los totales de renta aplicando descuentos."""
     a, b, c = _trio()
     t = Renta(_actor(Oro()), HOY)
     t.agregar(a, 1)
@@ -153,6 +171,7 @@ def test_08_totales_con_descuento() -> None:
 
 
 def test_09_catalogo_agregacion() -> None:
+    """Verifica las operaciones del inventario y la agregacion de equipos."""
     a, b, c = _trio()
     cat = Inventario(a, b)
     assert cat.agregar(c) == 1 and len(cat) == 3
@@ -167,6 +186,7 @@ def test_09_catalogo_agregacion() -> None:
 
 
 def test_10_tipos_anidados_y_copia() -> None:
+    """Verifica los tipos anidados y el comportamiento de las copias."""
     a, _, _ = _trio()
     t = Renta(_actor(), HOY)
     linea = t.agregar(a, 2)

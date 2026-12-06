@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.modelo.elemento</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.modelo.html" class="white">modelo</a>.elemento</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/modelo/elemento.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\modelo\elemento.py</a></td></tr></table>
+    <p><span class="code">E04–E05.&nbsp;Clase&nbsp;base&nbsp;abstracta,&nbsp;capacidades&nbsp;(mixins)&nbsp;y&nbsp;subtipos.<br>
+&nbsp;<br>
+Referencias:&nbsp;jerarquia05.py&nbsp;(especialización),&nbsp;jerarquia06.py&nbsp;(ABC),<br>
+jerarquia11.py&nbsp;y&nbsp;jerarquia12.py&nbsp;(herencia&nbsp;múltiple&nbsp;y&nbsp;colisión&nbsp;de&nbsp;métodos),<br>
+encapsulacion03.py&nbsp;(propiedad&nbsp;calculada),&nbsp;persona03.py&nbsp;(name&nbsp;mangling),<br>
+p10_match.py&nbsp;(``match``).</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Audio">Audio</a>(<a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>, <a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)
+</dt><dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Camara">Camara</a>(<a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Iluminacion">Iluminacion</a>(<a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)
+</dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>(<a href="abc.html#ABC">abc.ABC</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Asegurable">class <strong>Asegurable</strong></a>(<a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Capacidad">Capacidad</a>:&nbsp;incluye&nbsp;póliza&nbsp;contra&nbsp;daño.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Asegurable-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Agrega&nbsp;la&nbsp;etiqueta&nbsp;asegurable&nbsp;y&nbsp;continúa&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;super().</span></dd></dl>
+
+<dl><dt><a name="Asegurable-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;recargo&nbsp;correspondiente&nbsp;al&nbsp;seguro&nbsp;contra&nbsp;daños.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>RECARGO</strong> = 0.1</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'RECARGO': typing.ClassVar[float]}</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Audio">class <strong>Audio</strong></a>(<a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>, <a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Audio">Audio</a>(nombre:&nbsp;str,&nbsp;precio_base:&nbsp;float,&nbsp;canales:&nbsp;int,&nbsp;clave:&nbsp;str&nbsp;|&nbsp;None&nbsp;=&nbsp;None)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Consola&nbsp;o&nbsp;kit&nbsp;de&nbsp;audio.&nbsp;Atributo&nbsp;``canales``&nbsp;(canales)&nbsp;entre&nbsp;1&nbsp;y&nbsp;32.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Audio">Audio</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a></dd>
+<dd><a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Audio-__init__"><strong>__init__</strong></a>(
+    self,
+    nombre: str,
+    precio_base: float,
+    canales: int,
+    clave: str | None = None
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;un&nbsp;equipo&nbsp;de&nbsp;audio&nbsp;con&nbsp;nombre,&nbsp;precio&nbsp;base,&nbsp;canales&nbsp;y&nbsp;clave&nbsp;opcional.</span></dd></dl>
+
+<dl><dt><a name="Audio-factor"><strong>factor</strong></a>(self) -&gt; float</dt><dd><span class="code">Factor&nbsp;propio&nbsp;del&nbsp;subtipo;&nbsp;depende&nbsp;de&nbsp;``canales``&nbsp;y&nbsp;de&nbsp;``ESCALA``.</span></dd></dl>
+
+<dl><dt><a name="Audio-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Combina&nbsp;los&nbsp;recargos&nbsp;de&nbsp;<a href="#Asegurable">Asegurable</a>&nbsp;y&nbsp;<a href="#Transportable">Transportable</a>.<br>
+&nbsp;<br>
+Resuelve&nbsp;explícitamente&nbsp;la&nbsp;colisión&nbsp;de&nbsp;métodos&nbsp;heredados<br>
+mediante&nbsp;la&nbsp;suma&nbsp;de&nbsp;los&nbsp;recargos&nbsp;de&nbsp;ambas&nbsp;capacidades.</span></dd></dl>
+
+<dl><dt><a name="Audio-valor_atributo"><strong>valor_atributo</strong></a>(self) -&gt; int</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;número&nbsp;de&nbsp;canales&nbsp;para&nbsp;la&nbsp;persistencia&nbsp;del&nbsp;equipo.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>canales</strong></dt>
+<dd><span class="code">Devuelve&nbsp;el&nbsp;número&nbsp;de&nbsp;canales&nbsp;del&nbsp;equipo&nbsp;de&nbsp;audio.<br>
+&nbsp;<br>
+La&nbsp;propiedad&nbsp;admite&nbsp;valores&nbsp;entre&nbsp;1&nbsp;y&nbsp;32,&nbsp;inclusive.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;al&nbsp;asignar&nbsp;un&nbsp;valor&nbsp;fuera&nbsp;del&nbsp;rango&nbsp;permitido.</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ESCALA</strong> = 32</dl>
+
+<dl><dt><strong>MAXIMO</strong> = 32</dl>
+
+<dl><dt><strong>MINIMO</strong> = 1</dl>
+
+<dl><dt><strong>PREFIJO</strong> = 'AUD'</dl>
+
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'ESCALA': typing.ClassVar[int], 'MAXIMO': typing.ClassVar[int], 'MINIMO': typing.ClassVar[int], 'PREFIJO': typing.ClassVar[str]}</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>:<br>
+<dl><dt><a name="Audio-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Agrega&nbsp;la&nbsp;etiqueta&nbsp;asegurable&nbsp;y&nbsp;continúa&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;super().</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>:<br>
+<dl><dt><strong>RECARGO</strong> = 0.1</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Audio-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Genera&nbsp;una&nbsp;representación&nbsp;legible&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cadena&nbsp;con&nbsp;la&nbsp;clave,&nbsp;el&nbsp;nombre&nbsp;y&nbsp;el&nbsp;precio&nbsp;base<br>
+&nbsp;&nbsp;&nbsp;&nbsp;por&nbsp;día&nbsp;expresado&nbsp;con&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<dl><dt><a name="Audio-copiar"><strong>copiar</strong></a>(self) -&gt; 'Equipo'</dt><dd><span class="code">Crea&nbsp;un&nbsp;objeto&nbsp;equivalente&nbsp;con&nbsp;clave&nbsp;NUEVA&nbsp;(identidad&nbsp;distinta).</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Audio-crear"><strong>crear</strong></a>(
+    prefijo: str,
+    nombre: str,
+    precio_base: float,
+    valor: int,
+    clave: str | None = None
+) -&gt; 'Equipo'</dt><dd><span class="code">Fábrica&nbsp;polimórfica:&nbsp;reconstruye&nbsp;el&nbsp;subtipo&nbsp;correcto&nbsp;según&nbsp;el&nbsp;prefijo.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;si&nbsp;el&nbsp;prefijo&nbsp;no&nbsp;corresponde&nbsp;a&nbsp;ningún&nbsp;subtipo.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>clave</strong></dt>
+<dd><span class="code">Obtiene&nbsp;la&nbsp;identidad&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Es&nbsp;una&nbsp;propiedad&nbsp;de&nbsp;solo&nbsp;lectura&nbsp;que&nbsp;protege&nbsp;el&nbsp;atributo<br>
+privado&nbsp;__clave&nbsp;mediante&nbsp;name&nbsp;mangling.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;identificadora&nbsp;del&nbsp;equipo.</span></dd>
+</dl>
+<dl><dt><strong>tipo</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;tipo&nbsp;de&nbsp;equipo&nbsp;a&nbsp;partir&nbsp;de&nbsp;su&nbsp;prefijo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Prefijo&nbsp;identificador&nbsp;del&nbsp;subtipo.</span></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nombre&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_nombre.</span></dd>
+</dl>
+<dl><dt><strong>precio_base</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Precio&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_precio_base.</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Audio-cotizar"><strong>cotizar</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;mediante&nbsp;el&nbsp;método&nbsp;plantilla.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;al&nbsp;método<br>
+_calcular(),&nbsp;implementado&nbsp;por&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;sin&nbsp;IVA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<dl><dt><a name="Audio-cotizar_con_iva"><strong>cotizar_con_iva</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;incluyendo&nbsp;el&nbsp;IVA.<br>
+&nbsp;<br>
+Obtiene&nbsp;la&nbsp;cotización&nbsp;base,&nbsp;aplica&nbsp;la&nbsp;tasa&nbsp;de&nbsp;IVA&nbsp;y<br>
+redondea&nbsp;el&nbsp;resultado&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;con&nbsp;IVA&nbsp;incluido.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Audio-moneda"><strong>moneda</strong></a>() -&gt; str</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;moneda&nbsp;declarada&nbsp;en&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Utiliza&nbsp;cls&nbsp;para&nbsp;acceder&nbsp;a&nbsp;la&nbsp;constante&nbsp;de&nbsp;clase&nbsp;MONEDA.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Audio-redondear"><strong>redondear</strong></a>(valor: float) -&gt; float</dt><dd><span class="code">Redondea&nbsp;un&nbsp;valor&nbsp;numérico&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Es&nbsp;un&nbsp;método&nbsp;estático&nbsp;porque&nbsp;no&nbsp;requiere&nbsp;acceder&nbsp;a&nbsp;los<br>
+atributos&nbsp;de&nbsp;una&nbsp;instancia&nbsp;ni&nbsp;de&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Cantidad&nbsp;numérica&nbsp;que&nbsp;se&nbsp;desea&nbsp;redondear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><strong>IVA</strong> = 0.16</dl>
+
+<dl><dt><strong>MONEDA</strong> = 'MXN'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Camara">class <strong>Camara</strong></a>(<a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Camara">Camara</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;str,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;precio_base:&nbsp;float,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;resolucion_mp:&nbsp;int,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;str&nbsp;|&nbsp;None&nbsp;=&nbsp;None<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Cámara&nbsp;de&nbsp;cine&nbsp;o&nbsp;fotografía.&nbsp;Atributo&nbsp;``resolucion_mp``&nbsp;(megapíxeles)&nbsp;entre&nbsp;8&nbsp;y&nbsp;100.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Camara">Camara</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a></dd>
+<dd><a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Camara-__init__"><strong>__init__</strong></a>(
+    self,
+    nombre: str,
+    precio_base: float,
+    resolucion_mp: int,
+    clave: str | None = None
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;cámara&nbsp;con&nbsp;nombre,&nbsp;precio&nbsp;base,&nbsp;resolución&nbsp;y&nbsp;clave&nbsp;opcional.</span></dd></dl>
+
+<dl><dt><a name="Camara-factor"><strong>factor</strong></a>(self) -&gt; float</dt><dd><span class="code">Factor&nbsp;propio&nbsp;del&nbsp;subtipo;&nbsp;depende&nbsp;de&nbsp;``resolucion_mp``&nbsp;y&nbsp;de&nbsp;``ESCALA``.</span></dd></dl>
+
+<dl><dt><a name="Camara-valor_atributo"><strong>valor_atributo</strong></a>(self) -&gt; int</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;resolución&nbsp;en&nbsp;megapíxeles&nbsp;para&nbsp;la&nbsp;persistencia&nbsp;del&nbsp;equipo.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>resolucion_mp</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;resolución&nbsp;de&nbsp;la&nbsp;cámara&nbsp;en&nbsp;megapíxeles.<br>
+&nbsp;<br>
+La&nbsp;propiedad&nbsp;admite&nbsp;valores&nbsp;entre&nbsp;8&nbsp;y&nbsp;100,&nbsp;inclusive.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;al&nbsp;asignar&nbsp;un&nbsp;valor&nbsp;fuera&nbsp;del&nbsp;rango&nbsp;permitido.</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ESCALA</strong> = 100</dl>
+
+<dl><dt><strong>MAXIMO</strong> = 100</dl>
+
+<dl><dt><strong>MINIMO</strong> = 8</dl>
+
+<dl><dt><strong>PREFIJO</strong> = 'CAM'</dl>
+
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'ESCALA': typing.ClassVar[int], 'MAXIMO': typing.ClassVar[int], 'MINIMO': typing.ClassVar[int], 'PREFIJO': typing.ClassVar[str]}</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>:<br>
+<dl><dt><a name="Camara-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Agrega&nbsp;la&nbsp;etiqueta&nbsp;asegurable&nbsp;y&nbsp;continúa&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;super().</span></dd></dl>
+
+<dl><dt><a name="Camara-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;recargo&nbsp;correspondiente&nbsp;al&nbsp;seguro&nbsp;contra&nbsp;daños.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.elemento.html#Asegurable">Asegurable</a>:<br>
+<dl><dt><strong>RECARGO</strong> = 0.1</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Camara-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Genera&nbsp;una&nbsp;representación&nbsp;legible&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cadena&nbsp;con&nbsp;la&nbsp;clave,&nbsp;el&nbsp;nombre&nbsp;y&nbsp;el&nbsp;precio&nbsp;base<br>
+&nbsp;&nbsp;&nbsp;&nbsp;por&nbsp;día&nbsp;expresado&nbsp;con&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<dl><dt><a name="Camara-copiar"><strong>copiar</strong></a>(self) -&gt; 'Equipo'</dt><dd><span class="code">Crea&nbsp;un&nbsp;objeto&nbsp;equivalente&nbsp;con&nbsp;clave&nbsp;NUEVA&nbsp;(identidad&nbsp;distinta).</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Camara-crear"><strong>crear</strong></a>(
+    prefijo: str,
+    nombre: str,
+    precio_base: float,
+    valor: int,
+    clave: str | None = None
+) -&gt; 'Equipo'</dt><dd><span class="code">Fábrica&nbsp;polimórfica:&nbsp;reconstruye&nbsp;el&nbsp;subtipo&nbsp;correcto&nbsp;según&nbsp;el&nbsp;prefijo.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;si&nbsp;el&nbsp;prefijo&nbsp;no&nbsp;corresponde&nbsp;a&nbsp;ningún&nbsp;subtipo.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>clave</strong></dt>
+<dd><span class="code">Obtiene&nbsp;la&nbsp;identidad&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Es&nbsp;una&nbsp;propiedad&nbsp;de&nbsp;solo&nbsp;lectura&nbsp;que&nbsp;protege&nbsp;el&nbsp;atributo<br>
+privado&nbsp;__clave&nbsp;mediante&nbsp;name&nbsp;mangling.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;identificadora&nbsp;del&nbsp;equipo.</span></dd>
+</dl>
+<dl><dt><strong>tipo</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;tipo&nbsp;de&nbsp;equipo&nbsp;a&nbsp;partir&nbsp;de&nbsp;su&nbsp;prefijo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Prefijo&nbsp;identificador&nbsp;del&nbsp;subtipo.</span></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nombre&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_nombre.</span></dd>
+</dl>
+<dl><dt><strong>precio_base</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Precio&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_precio_base.</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Camara-cotizar"><strong>cotizar</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;mediante&nbsp;el&nbsp;método&nbsp;plantilla.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;al&nbsp;método<br>
+_calcular(),&nbsp;implementado&nbsp;por&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;sin&nbsp;IVA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<dl><dt><a name="Camara-cotizar_con_iva"><strong>cotizar_con_iva</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;incluyendo&nbsp;el&nbsp;IVA.<br>
+&nbsp;<br>
+Obtiene&nbsp;la&nbsp;cotización&nbsp;base,&nbsp;aplica&nbsp;la&nbsp;tasa&nbsp;de&nbsp;IVA&nbsp;y<br>
+redondea&nbsp;el&nbsp;resultado&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;con&nbsp;IVA&nbsp;incluido.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Camara-moneda"><strong>moneda</strong></a>() -&gt; str</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;moneda&nbsp;declarada&nbsp;en&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Utiliza&nbsp;cls&nbsp;para&nbsp;acceder&nbsp;a&nbsp;la&nbsp;constante&nbsp;de&nbsp;clase&nbsp;MONEDA.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Camara-redondear"><strong>redondear</strong></a>(valor: float) -&gt; float</dt><dd><span class="code">Redondea&nbsp;un&nbsp;valor&nbsp;numérico&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Es&nbsp;un&nbsp;método&nbsp;estático&nbsp;porque&nbsp;no&nbsp;requiere&nbsp;acceder&nbsp;a&nbsp;los<br>
+atributos&nbsp;de&nbsp;una&nbsp;instancia&nbsp;ni&nbsp;de&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Cantidad&nbsp;numérica&nbsp;que&nbsp;se&nbsp;desea&nbsp;redondear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><strong>IVA</strong> = 0.16</dl>
+
+<dl><dt><strong>MONEDA</strong> = 'MXN'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Capacidad">class <strong>Capacidad</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Raíz&nbsp;de&nbsp;las&nbsp;capacidades:&nbsp;termina&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;``super()``.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Capacidad-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Etiquetas&nbsp;acumuladas&nbsp;por&nbsp;la&nbsp;cadena&nbsp;de&nbsp;``super()``.</span></dd></dl>
+
+<dl><dt><a name="Capacidad-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Recargo&nbsp;neutro.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {}</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Equipo">class <strong>Equipo</strong></a>(<a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Equipo">Equipo</a>(nombre:&nbsp;str,&nbsp;precio_base:&nbsp;float,&nbsp;clave:&nbsp;str&nbsp;|&nbsp;None&nbsp;=&nbsp;None)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Representa&nbsp;la&nbsp;abstracción&nbsp;de&nbsp;un&nbsp;equipo&nbsp;audiovisual&nbsp;rentable.<br>
+&nbsp;<br>
+Hereda&nbsp;el&nbsp;contrato&nbsp;<a href="renta_audiovisual.modelo.contrato.html#Tarifable">Tarifable</a>&nbsp;y&nbsp;establece&nbsp;las&nbsp;propiedades,<br>
+validaciones&nbsp;y&nbsp;operaciones&nbsp;comunes&nbsp;de&nbsp;los&nbsp;equipos.<br>
+&nbsp;<br>
+Delega&nbsp;el&nbsp;factor&nbsp;de&nbsp;cotización&nbsp;y&nbsp;el&nbsp;atributo&nbsp;distintivo<br>
+a&nbsp;sus&nbsp;subtipos&nbsp;mediante&nbsp;métodos&nbsp;abstractos.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PREFIJO:&nbsp;Prefijo&nbsp;identificador&nbsp;del&nbsp;subtipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;__clave:&nbsp;Identidad&nbsp;privada&nbsp;del&nbsp;equipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_nombre:&nbsp;Nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_precio_base:&nbsp;Precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a></dd>
+<dd><a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Equipo-__init__"><strong>__init__</strong></a>(self, nombre: str, precio_base: float, clave: str | None = None) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;los&nbsp;atributos&nbsp;comunes&nbsp;de&nbsp;un&nbsp;equipo.<br>
+&nbsp;<br>
+Valida&nbsp;el&nbsp;nombre&nbsp;y&nbsp;el&nbsp;precio&nbsp;base&nbsp;mediante&nbsp;sus&nbsp;propiedades.<br>
+Genera&nbsp;una&nbsp;clave&nbsp;nueva&nbsp;o&nbsp;registra&nbsp;una&nbsp;clave&nbsp;existente.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;Nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;precio_base:&nbsp;Precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;existente&nbsp;opcional.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;el&nbsp;nombre,&nbsp;el&nbsp;precio&nbsp;base&nbsp;o&nbsp;la&nbsp;clave<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;incumplen&nbsp;las&nbsp;reglas&nbsp;de&nbsp;validación.</span></dd></dl>
+
+<dl><dt><a name="Equipo-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Genera&nbsp;una&nbsp;representación&nbsp;legible&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cadena&nbsp;con&nbsp;la&nbsp;clave,&nbsp;el&nbsp;nombre&nbsp;y&nbsp;el&nbsp;precio&nbsp;base<br>
+&nbsp;&nbsp;&nbsp;&nbsp;por&nbsp;día&nbsp;expresado&nbsp;con&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<dl><dt><a name="Equipo-copiar"><strong>copiar</strong></a>(self) -&gt; 'Equipo'</dt><dd><span class="code">Crea&nbsp;un&nbsp;objeto&nbsp;equivalente&nbsp;con&nbsp;clave&nbsp;NUEVA&nbsp;(identidad&nbsp;distinta).</span></dd></dl>
+
+<dl><dt><a name="Equipo-factor"><strong>factor</strong></a>(self) -&gt; float</dt><dd><span class="code">Define&nbsp;el&nbsp;factor&nbsp;multiplicativo&nbsp;de&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Debe&nbsp;implementarse&nbsp;en&nbsp;las&nbsp;clases&nbsp;concretas&nbsp;de&nbsp;equipos.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Factor&nbsp;utilizado&nbsp;para&nbsp;calcular&nbsp;la&nbsp;tarifa.</span></dd></dl>
+
+<dl><dt><a name="Equipo-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;recargo&nbsp;base&nbsp;de&nbsp;un&nbsp;equipo&nbsp;sin&nbsp;capacidades.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;0.0,&nbsp;correspondiente&nbsp;a&nbsp;la&nbsp;ausencia&nbsp;de&nbsp;recargos.</span></dd></dl>
+
+<dl><dt><a name="Equipo-valor_atributo"><strong>valor_atributo</strong></a>(self) -&gt; int</dt><dd><span class="code">Define&nbsp;el&nbsp;acceso&nbsp;al&nbsp;atributo&nbsp;distintivo&nbsp;del&nbsp;subtipo.<br>
+&nbsp;<br>
+Permite&nbsp;recuperar&nbsp;el&nbsp;valor&nbsp;necesario&nbsp;para&nbsp;reconstruir<br>
+y&nbsp;persistir&nbsp;cada&nbsp;tipo&nbsp;de&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;entero&nbsp;del&nbsp;atributo&nbsp;distintivo.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Equipo-crear"><strong>crear</strong></a>(
+    prefijo: str,
+    nombre: str,
+    precio_base: float,
+    valor: int,
+    clave: str | None = None
+) -&gt; 'Equipo'</dt><dd><span class="code">Fábrica&nbsp;polimórfica:&nbsp;reconstruye&nbsp;el&nbsp;subtipo&nbsp;correcto&nbsp;según&nbsp;el&nbsp;prefijo.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;si&nbsp;el&nbsp;prefijo&nbsp;no&nbsp;corresponde&nbsp;a&nbsp;ningún&nbsp;subtipo.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>clave</strong></dt>
+<dd><span class="code">Obtiene&nbsp;la&nbsp;identidad&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Es&nbsp;una&nbsp;propiedad&nbsp;de&nbsp;solo&nbsp;lectura&nbsp;que&nbsp;protege&nbsp;el&nbsp;atributo<br>
+privado&nbsp;__clave&nbsp;mediante&nbsp;name&nbsp;mangling.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;identificadora&nbsp;del&nbsp;equipo.</span></dd>
+</dl>
+<dl><dt><strong>tipo</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;tipo&nbsp;de&nbsp;equipo&nbsp;a&nbsp;partir&nbsp;de&nbsp;su&nbsp;prefijo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Prefijo&nbsp;identificador&nbsp;del&nbsp;subtipo.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nombre&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_nombre.</span></dd>
+</dl>
+<dl><dt><strong>precio_base</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Precio&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_precio_base.</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>PREFIJO</strong> = ''</dl>
+
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'factor', 'valor_atributo'})</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'PREFIJO': typing.ClassVar[str]}</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Equipo-cotizar"><strong>cotizar</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;mediante&nbsp;el&nbsp;método&nbsp;plantilla.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;al&nbsp;método<br>
+_calcular(),&nbsp;implementado&nbsp;por&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;sin&nbsp;IVA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<dl><dt><a name="Equipo-cotizar_con_iva"><strong>cotizar_con_iva</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;incluyendo&nbsp;el&nbsp;IVA.<br>
+&nbsp;<br>
+Obtiene&nbsp;la&nbsp;cotización&nbsp;base,&nbsp;aplica&nbsp;la&nbsp;tasa&nbsp;de&nbsp;IVA&nbsp;y<br>
+redondea&nbsp;el&nbsp;resultado&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;con&nbsp;IVA&nbsp;incluido.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Equipo-moneda"><strong>moneda</strong></a>() -&gt; str</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;moneda&nbsp;declarada&nbsp;en&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Utiliza&nbsp;cls&nbsp;para&nbsp;acceder&nbsp;a&nbsp;la&nbsp;constante&nbsp;de&nbsp;clase&nbsp;MONEDA.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Equipo-redondear"><strong>redondear</strong></a>(valor: float) -&gt; float</dt><dd><span class="code">Redondea&nbsp;un&nbsp;valor&nbsp;numérico&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Es&nbsp;un&nbsp;método&nbsp;estático&nbsp;porque&nbsp;no&nbsp;requiere&nbsp;acceder&nbsp;a&nbsp;los<br>
+atributos&nbsp;de&nbsp;una&nbsp;instancia&nbsp;ni&nbsp;de&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Cantidad&nbsp;numérica&nbsp;que&nbsp;se&nbsp;desea&nbsp;redondear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><strong>IVA</strong> = 0.16</dl>
+
+<dl><dt><strong>MONEDA</strong> = 'MXN'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Iluminacion">class <strong>Iluminacion</strong></a>(<a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>, <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Iluminacion">Iluminacion</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;str,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;precio_base:&nbsp;float,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;potencia_w:&nbsp;int,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;str&nbsp;|&nbsp;None&nbsp;=&nbsp;None<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Luminaria&nbsp;de&nbsp;estudio.&nbsp;Atributo&nbsp;``potencia_w``&nbsp;(watts)&nbsp;entre&nbsp;50&nbsp;y&nbsp;2000.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Iluminacion">Iluminacion</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a></dd>
+<dd><a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Iluminacion-__init__"><strong>__init__</strong></a>(
+    self,
+    nombre: str,
+    precio_base: float,
+    potencia_w: int,
+    clave: str | None = None
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;luminaria&nbsp;con&nbsp;nombre,&nbsp;precio&nbsp;base,&nbsp;potencia&nbsp;y&nbsp;clave&nbsp;opcional.</span></dd></dl>
+
+<dl><dt><a name="Iluminacion-factor"><strong>factor</strong></a>(self) -&gt; float</dt><dd><span class="code">Factor&nbsp;propio&nbsp;del&nbsp;subtipo;&nbsp;depende&nbsp;de&nbsp;``potencia_w``&nbsp;y&nbsp;de&nbsp;``ESCALA``.</span></dd></dl>
+
+<dl><dt><a name="Iluminacion-valor_atributo"><strong>valor_atributo</strong></a>(self) -&gt; int</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;potencia&nbsp;en&nbsp;watts&nbsp;para&nbsp;la&nbsp;persistencia&nbsp;del&nbsp;equipo.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>potencia_w</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;potencia&nbsp;de&nbsp;la&nbsp;luminaria&nbsp;en&nbsp;watts.<br>
+&nbsp;<br>
+La&nbsp;propiedad&nbsp;admite&nbsp;valores&nbsp;entre&nbsp;50&nbsp;y&nbsp;2000,&nbsp;inclusive.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;al&nbsp;asignar&nbsp;un&nbsp;valor&nbsp;fuera&nbsp;del&nbsp;rango&nbsp;permitido.</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ESCALA</strong> = 2000</dl>
+
+<dl><dt><strong>MAXIMO</strong> = 2000</dl>
+
+<dl><dt><strong>MINIMO</strong> = 50</dl>
+
+<dl><dt><strong>PREFIJO</strong> = 'ILU'</dl>
+
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'ESCALA': typing.ClassVar[int], 'MAXIMO': typing.ClassVar[int], 'MINIMO': typing.ClassVar[int], 'PREFIJO': typing.ClassVar[str]}</dl>
+
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>:<br>
+<dl><dt><a name="Iluminacion-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Agrega&nbsp;la&nbsp;etiqueta&nbsp;transportable&nbsp;y&nbsp;continúa&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;super().</span></dd></dl>
+
+<dl><dt><a name="Iluminacion-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;recargo&nbsp;correspondiente&nbsp;al&nbsp;estuche&nbsp;y&nbsp;traslado.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a>:<br>
+<dl><dt><strong>RECARGO</strong> = 0.05</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Iluminacion-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Genera&nbsp;una&nbsp;representación&nbsp;legible&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cadena&nbsp;con&nbsp;la&nbsp;clave,&nbsp;el&nbsp;nombre&nbsp;y&nbsp;el&nbsp;precio&nbsp;base<br>
+&nbsp;&nbsp;&nbsp;&nbsp;por&nbsp;día&nbsp;expresado&nbsp;con&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<dl><dt><a name="Iluminacion-copiar"><strong>copiar</strong></a>(self) -&gt; 'Equipo'</dt><dd><span class="code">Crea&nbsp;un&nbsp;objeto&nbsp;equivalente&nbsp;con&nbsp;clave&nbsp;NUEVA&nbsp;(identidad&nbsp;distinta).</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><a name="Iluminacion-crear"><strong>crear</strong></a>(
+    prefijo: str,
+    nombre: str,
+    precio_base: float,
+    valor: int,
+    clave: str | None = None
+) -&gt; 'Equipo'</dt><dd><span class="code">Fábrica&nbsp;polimórfica:&nbsp;reconstruye&nbsp;el&nbsp;subtipo&nbsp;correcto&nbsp;según&nbsp;el&nbsp;prefijo.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;si&nbsp;el&nbsp;prefijo&nbsp;no&nbsp;corresponde&nbsp;a&nbsp;ningún&nbsp;subtipo.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>clave</strong></dt>
+<dd><span class="code">Obtiene&nbsp;la&nbsp;identidad&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Es&nbsp;una&nbsp;propiedad&nbsp;de&nbsp;solo&nbsp;lectura&nbsp;que&nbsp;protege&nbsp;el&nbsp;atributo<br>
+privado&nbsp;__clave&nbsp;mediante&nbsp;name&nbsp;mangling.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;identificadora&nbsp;del&nbsp;equipo.</span></dd>
+</dl>
+<dl><dt><strong>tipo</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;tipo&nbsp;de&nbsp;equipo&nbsp;a&nbsp;partir&nbsp;de&nbsp;su&nbsp;prefijo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Prefijo&nbsp;identificador&nbsp;del&nbsp;subtipo.</span></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Equipo">Equipo</a>:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;nombre&nbsp;descriptivo&nbsp;del&nbsp;equipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nombre&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_nombre.</span></dd>
+</dl>
+<dl><dt><strong>precio_base</strong></dt>
+<dd><span class="code">Obtiene&nbsp;el&nbsp;precio&nbsp;base&nbsp;de&nbsp;renta&nbsp;por&nbsp;día.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Precio&nbsp;almacenado&nbsp;en&nbsp;el&nbsp;atributo&nbsp;protegido&nbsp;_precio_base.</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Iluminacion-cotizar"><strong>cotizar</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;mediante&nbsp;el&nbsp;método&nbsp;plantilla.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;al&nbsp;método<br>
+_calcular(),&nbsp;implementado&nbsp;por&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;sin&nbsp;IVA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<dl><dt><a name="Iluminacion-cotizar_con_iva"><strong>cotizar_con_iva</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;incluyendo&nbsp;el&nbsp;IVA.<br>
+&nbsp;<br>
+Obtiene&nbsp;la&nbsp;cotización&nbsp;base,&nbsp;aplica&nbsp;la&nbsp;tasa&nbsp;de&nbsp;IVA&nbsp;y<br>
+redondea&nbsp;el&nbsp;resultado&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;con&nbsp;IVA&nbsp;incluido.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Iluminacion-moneda"><strong>moneda</strong></a>() -&gt; str</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;moneda&nbsp;declarada&nbsp;en&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Utiliza&nbsp;cls&nbsp;para&nbsp;acceder&nbsp;a&nbsp;la&nbsp;constante&nbsp;de&nbsp;clase&nbsp;MONEDA.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><a name="Iluminacion-redondear"><strong>redondear</strong></a>(valor: float) -&gt; float</dt><dd><span class="code">Redondea&nbsp;un&nbsp;valor&nbsp;numérico&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Es&nbsp;un&nbsp;método&nbsp;estático&nbsp;porque&nbsp;no&nbsp;requiere&nbsp;acceder&nbsp;a&nbsp;los<br>
+atributos&nbsp;de&nbsp;una&nbsp;instancia&nbsp;ni&nbsp;de&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Cantidad&nbsp;numérica&nbsp;que&nbsp;se&nbsp;desea&nbsp;redondear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="renta_audiovisual.modelo.contrato.html#Tarifable">renta_audiovisual.modelo.contrato.Tarifable</a>:<br>
+<dl><dt><strong>IVA</strong> = 0.16</dl>
+
+<dl><dt><strong>MONEDA</strong> = 'MXN'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Transportable">class <strong>Transportable</strong></a>(<a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Capacidad">Capacidad</a>:&nbsp;incluye&nbsp;estuche&nbsp;y&nbsp;traslado.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Transportable">Transportable</a></dd>
+<dd><a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Transportable-etiquetas"><strong>etiquetas</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Agrega&nbsp;la&nbsp;etiqueta&nbsp;transportable&nbsp;y&nbsp;continúa&nbsp;la&nbsp;cadena&nbsp;cooperativa&nbsp;de&nbsp;super().</span></dd></dl>
+
+<dl><dt><a name="Transportable-recargo"><strong>recargo</strong></a>(self) -&gt; float</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;recargo&nbsp;correspondiente&nbsp;al&nbsp;estuche&nbsp;y&nbsp;traslado.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>RECARGO</strong> = 0.05</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'RECARGO': typing.ClassVar[float]}</dl>
+
+<hr>
+Data descriptors inherited from <a href="renta_audiovisual.modelo.elemento.html#Capacidad">Capacidad</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-isfinite"><strong>isfinite</strong></a>(x, /)</dt><dd><span class="code">Return&nbsp;True&nbsp;if&nbsp;x&nbsp;is&nbsp;neither&nbsp;an&nbsp;infinity&nbsp;nor&nbsp;a&nbsp;NaN,&nbsp;and&nbsp;False&nbsp;otherwise.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ClassVar</strong> = typing.ClassVar</td></tr></table>
+</body></html>

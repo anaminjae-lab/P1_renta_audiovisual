@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.modelo.contrato</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.modelo.html" class="white">modelo</a>.contrato</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/modelo/contrato.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\modelo\contrato.py</a></td></tr></table>
+    <p><span class="code">E02.&nbsp;Contrato&nbsp;raíz&nbsp;del&nbsp;dominio&nbsp;Renta&nbsp;de&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;<br>
+Abstracción&nbsp;(Booch):&nbsp;define&nbsp;QUÉ&nbsp;se&nbsp;puede&nbsp;pedir&nbsp;a&nbsp;todo&nbsp;objeto&nbsp;cotizable,<br>
+sin&nbsp;decir&nbsp;CÓMO.&nbsp;Referencias:&nbsp;jerarquia06.py&nbsp;(<a href="abc.html#ABC">ABC</a>&nbsp;y&nbsp;@abstractmethod),<br>
+construccion09.py&nbsp;(@classmethod&nbsp;y&nbsp;@staticmethod),&nbsp;construccion01.py<br>
+(atributos&nbsp;de&nbsp;clase).</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.contrato.html#Tarifable">Tarifable</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Tarifable">class <strong>Tarifable</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Contrato&nbsp;raíz&nbsp;de&nbsp;los&nbsp;objetos&nbsp;que&nbsp;pueden&nbsp;cotizarse&nbsp;por&nbsp;días.<br>
+&nbsp;<br>
+Define&nbsp;una&nbsp;clase&nbsp;base&nbsp;abstracta&nbsp;que&nbsp;establece&nbsp;las&nbsp;operaciones<br>
+comunes&nbsp;de&nbsp;cotización&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;a&nbsp;los&nbsp;subtipos<br>
+mediante&nbsp;el&nbsp;método&nbsp;abstracto&nbsp;_calcular().<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;MONEDA:&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;IVA:&nbsp;Tasa&nbsp;del&nbsp;impuesto&nbsp;al&nbsp;valor&nbsp;agregado.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="renta_audiovisual.modelo.contrato.html#Tarifable">Tarifable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Tarifable-cotizar"><strong>cotizar</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;mediante&nbsp;el&nbsp;método&nbsp;plantilla.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;y&nbsp;delega&nbsp;el&nbsp;cálculo&nbsp;al&nbsp;método<br>
+_calcular(),&nbsp;implementado&nbsp;por&nbsp;cada&nbsp;subtipo.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;sin&nbsp;IVA.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<dl><dt><a name="Tarifable-cotizar_con_iva"><strong>cotizar_con_iva</strong></a>(self, dias: int) -&gt; float</dt><dd><span class="code">Calcula&nbsp;la&nbsp;cotización&nbsp;incluyendo&nbsp;el&nbsp;IVA.<br>
+&nbsp;<br>
+Obtiene&nbsp;la&nbsp;cotización&nbsp;base,&nbsp;aplica&nbsp;la&nbsp;tasa&nbsp;de&nbsp;IVA&nbsp;y<br>
+redondea&nbsp;el&nbsp;resultado&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Número&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;cotización&nbsp;con&nbsp;IVA&nbsp;incluido.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;de&nbsp;renta&nbsp;son&nbsp;menores&nbsp;que&nbsp;1.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="Tarifable-moneda"><strong>moneda</strong></a>() -&gt; str</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;moneda&nbsp;declarada&nbsp;en&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Utiliza&nbsp;cls&nbsp;para&nbsp;acceder&nbsp;a&nbsp;la&nbsp;constante&nbsp;de&nbsp;clase&nbsp;MONEDA.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Código&nbsp;de&nbsp;la&nbsp;moneda&nbsp;utilizada&nbsp;en&nbsp;las&nbsp;cotizaciones.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Tarifable-redondear"><strong>redondear</strong></a>(valor: float) -&gt; float</dt><dd><span class="code">Redondea&nbsp;un&nbsp;valor&nbsp;numérico&nbsp;a&nbsp;dos&nbsp;decimales.<br>
+&nbsp;<br>
+Es&nbsp;un&nbsp;método&nbsp;estático&nbsp;porque&nbsp;no&nbsp;requiere&nbsp;acceder&nbsp;a&nbsp;los<br>
+atributos&nbsp;de&nbsp;una&nbsp;instancia&nbsp;ni&nbsp;de&nbsp;la&nbsp;clase.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Cantidad&nbsp;numérica&nbsp;que&nbsp;se&nbsp;desea&nbsp;redondear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Valor&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>IVA</strong> = 0.16</dl>
+
+<dl><dt><strong>MONEDA</strong> = 'MXN'</dl>
+
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'_calcular'})</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'IVA': typing.ClassVar[float], 'MONEDA': typing.ClassVar[str]}</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ClassVar</strong> = typing.ClassVar</td></tr></table>
+</body></html>

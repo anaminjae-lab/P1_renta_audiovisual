@@ -9,14 +9,34 @@ from typing import ClassVar
 
 
 class Clave:
-    """Generador y validador de claves con prefijo de 3 letras y 4 dígitos."""
+    """Genera y valida claves de identificación de objetos.
 
+    Utiliza el formato PPP-0000, compuesto por un prefijo
+    de tres letras mayúsculas y cuatro dígitos.
+
+    Mantiene contadores independientes por prefijo y utiliza
+    un candado para sincronizar su actualización entre hilos.
+
+    Attributes:
+        _contadores: Diccionario de contadores por prefijo.
+        _candado: Mecanismo de exclusión mutua entre hilos.
+    """
+    #: Contadores compartidos por prefijo.
     _contadores: ClassVar[dict[str, int]] = {}
+    #: Candado que protege la actualización de los contadores.
     _candado: ClassVar[threading.Lock] = threading.Lock()
 
     @staticmethod
     def es_valida(texto: str) -> bool:
-        """``True`` si ``texto`` tiene la forma ``ABC-0001``."""
+        """Comprueba si una clave cumple el formato PPP-0000.
+
+        Args:
+            texto: Cadena que se desea validar.
+
+        Returns:
+            True si contiene tres letras mayúsculas, un guion
+            y cuatro dígitos; False en caso contrario.
+        """
         # TODO E03: implementar `Clave.es_valida`
         return (
             len(texto) == 8
@@ -28,10 +48,21 @@ class Clave:
 
     @classmethod
     def siguiente(cls, prefijo: str) -> str:
-        """Devuelve la siguiente clave del prefijo; segura entre hilos.
+        """Genera la siguiente clave correspondiente a un prefijo.
+
+        Incrementa el contador compartido dentro de una sección
+        crítica protegida mediante un candado.
+
+        Args:
+            prefijo: Tres letras mayúsculas que identifican
+                el tipo de objeto.
+
+        Returns:
+            Clave generada a partir del prefijo y su contador.
 
         Raises:
-            ValueError: si el prefijo no son 3 letras mayúsculas.
+            ValueError: Si el prefijo no contiene exactamente
+                tres letras mayúsculas.
         """
         if len(prefijo) != 3 or not all(
             "A" <= letra <= "Z" for letra in prefijo
@@ -48,7 +79,18 @@ class Clave:
 
     @classmethod
     def registrar(cls, clave: str) -> None:
-        """Informa una clave existente (p. ej. leída de SQLite) para no repetirla."""
+        """Registra una clave existente para evitar su reutilización.
+
+        Actualiza el contador del prefijo con el mayor valor
+        entre el contador actual y el número de la clave recibida.
+        La actualización se protege mediante un candado.
+
+        Args:
+            clave: Clave existente que se desea registrar.
+
+        Raises:
+            ValueError: Si la clave no cumple el formato requerido.
+        """
         if not cls.es_valida(clave):
             raise ValueError("Clave no valida")
 
@@ -63,6 +105,12 @@ class Clave:
 
     @classmethod
     def reiniciar(cls) -> None:
-        """Reinicia todos los contadores (uso en pruebas)."""
+        """Reinicia los contadores de todos los prefijos.
+
+        Elimina los contadores almacenados mediante una operación
+        protegida por un candado.
+
+        Se utiliza principalmente para aislar las pruebas.
+        """
         with cls._candado:
             cls._contadores.clear()

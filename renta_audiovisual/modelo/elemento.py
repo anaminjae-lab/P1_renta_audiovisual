@@ -15,8 +15,21 @@ from .contrato import Tarifable
 
 
 class Equipo(Tarifable):
-    """Abstracción central: equipo rentable por día."""
+    """Representa la abstracción de un equipo audiovisual rentable.
 
+    Hereda el contrato Tarifable y establece las propiedades,
+    validaciones y operaciones comunes de los equipos.
+
+    Delega el factor de cotización y el atributo distintivo
+    a sus subtipos mediante métodos abstractos.
+
+    Attributes:
+        PREFIJO: Prefijo identificador del subtipo.
+        __clave: Identidad privada del equipo.
+        _nombre: Nombre descriptivo del equipo.
+        _precio_base: Precio base de renta por día.
+    """
+    #: Prefijo identificador definido por cada subtipo.
     PREFIJO: ClassVar[str] = ""
 
     def __init__(
@@ -25,8 +38,20 @@ class Equipo(Tarifable):
             precio_base: float,
             clave: str | None = None
     ) -> None:
-        """Inicializa nombre, precio base y clave (se genera si es ``None``)."""
+        """Inicializa los atributos comunes de un equipo.
 
+        Valida el nombre y el precio base mediante sus propiedades.
+        Genera una clave nueva o registra una clave existente.
+
+        Args:
+            nombre: Nombre descriptivo del equipo.
+            precio_base: Precio base de renta por día.
+            clave: Identificador existente opcional.
+
+        Raises:
+            ValueError: Si el nombre, el precio base o la clave
+                incumplen las reglas de validación.
+        """
         self.nombre = nombre
         self.precio_base = precio_base
 
@@ -46,24 +71,41 @@ class Equipo(Tarifable):
 
     @property
     def clave(self) -> str:
-        """Identidad inmutable (solo lectura)."""
+        """Obtiene la identidad del equipo.
+
+        Es una propiedad de solo lectura que protege el atributo
+        privado __clave mediante name mangling.
+
+        Returns:
+            Clave identificadora del equipo.
+        """
         return self.__clave
         # TODO E04: implementar `Equipo.clave`
         #raise NotImplementedError
 
     @property
     def nombre(self) -> str:
-        """Nombre descriptivo, no vacío."""
+        """Obtiene el nombre descriptivo del equipo.
+
+        Returns:
+            Nombre almacenado en el atributo protegido _nombre.
+        """
         return self._nombre
         # TODO E04: implementar `Equipo.nombre`
         #raise NotImplementedError
 
     @nombre.setter
     def nombre(self, valor: str) -> None:
-        """Establece y valida el nombre del equipo.
+        """Valida y establece el nombre del equipo.
+
+        Elimina los espacios al inicio y al final del nombre.
+
+        Args:
+            valor: Nuevo nombre del equipo.
 
         Raises:
-            ValueError: si el nombre incumple las reglas de validación.
+            ValueError: Si el nombre queda vacío después
+                de eliminar los espacios.
         """
         nombre_limpio = valor.strip()
 
@@ -76,19 +118,24 @@ class Equipo(Tarifable):
 
     @property
     def precio_base(self) -> float:
-        """Precio base por día, estrictamente positivo."""
+        """Obtiene el precio base de renta por día.
+
+        Returns:
+            Precio almacenado en el atributo protegido _precio_base.
+        """
         return self._precio_base
         # TODO E04: implementar `Equipo.precio_base`
         #raise NotImplementedError
 
     @precio_base.setter
     def precio_base(self, valor: float) -> None:
-        """Establece el precio base del equipo.
+        """Valida y establece el precio base del equipo.
 
-        El precio debe ser positivo y finito.
+        Args:
+            valor: Nuevo precio base de renta por día.
 
         Raises:
-            ValueError: si el precio no es positivo o finito.
+            ValueError: Si el precio no es positivo o finito.
         """
         if not isfinite(valor) or valor <= 0:
             raise ValueError("El precio base debe ser positivo y finito")
@@ -99,20 +146,40 @@ class Equipo(Tarifable):
 
     @property
     def tipo(self) -> str:
-        """Prefijo del subtipo (propiedad calculada)."""
+        """Obtiene el tipo de equipo a partir de su prefijo.
+
+        Returns:
+            Prefijo identificador del subtipo.
+        """
         return self.PREFIJO
 
     def recargo(self) -> float:
-        """Recargo por capacidades; la base no tiene ninguno."""
+        """Devuelve el recargo base de un equipo sin capacidades.
+
+        Returns:
+            0.0, correspondiente a la ausencia de recargos.
+        """
         return 0.0
 
     @abstractmethod
     def factor(self) -> float:
-        """Factor multiplicativo propio del subtipo."""
+        """Define el factor multiplicativo de cada subtipo.
 
+        Debe implementarse en las clases concretas de equipos.
+
+        Returns:
+            Factor utilizado para calcular la tarifa.
+        """
     @abstractmethod
     def valor_atributo(self) -> int:
-        """Valor del atributo distintivo del subtipo (para persistencia)."""
+        """Define el acceso al atributo distintivo del subtipo.
+
+        Permite recuperar el valor necesario para reconstruir
+        y persistir cada tipo de equipo.
+
+        Returns:
+            Valor entero del atributo distintivo.
+        """
 
     def _calcular(self, dias: int) -> float:
         """Calcula la tarifa del equipo para el número de días indicado.
@@ -168,7 +235,12 @@ class Equipo(Tarifable):
         #raise NotImplementedError
 
     def __str__(self) -> str:
-        """Devuelve una representación legible del equipo como cadena."""
+        """Genera una representación legible del equipo.
+
+        Returns:
+            Cadena con la clave, el nombre y el precio base
+            por día expresado con dos decimales.
+        """
         return f"{self.clave} {self.nombre} (${self.precio_base:.2f}/día)"
 
 

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.modelo.transaccion</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.modelo.html" class="white">modelo</a>.transaccion</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/modelo/transaccion.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\modelo\transaccion.py</a></td></tr></table>
+    <p><span class="code">E07–E08&nbsp;y&nbsp;E14.&nbsp;Transacción&nbsp;con&nbsp;estados,&nbsp;composición&nbsp;de&nbsp;líneas&nbsp;y&nbsp;totales.<br>
+&nbsp;<br>
+Referencias:&nbsp;demo.py&nbsp;y&nbsp;jerarquia13.py&nbsp;(clase&nbsp;anidada),&nbsp;construccion13.py<br>
+(la&nbsp;parte&nbsp;la&nbsp;crea&nbsp;el&nbsp;todo),&nbsp;thread07.py&nbsp;(sección&nbsp;crítica),&nbsp;persistencia03.py<br>
+(pickle&nbsp;de&nbsp;objetos).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.modelo.transaccion.html#Renta">Renta</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Renta">class <strong>Renta</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Renta">Renta</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;productora:&nbsp;renta_audiovisual.modelo.actor.Productora,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fecha:&nbsp;datetime.date,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;str&nbsp;|&nbsp;None&nbsp;=&nbsp;None,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;str&nbsp;=&nbsp;'ABIERTA',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alertada:&nbsp;bool&nbsp;=&nbsp;False<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Transacción&nbsp;del&nbsp;dominio:&nbsp;renta&nbsp;de&nbsp;uno&nbsp;o&nbsp;más&nbsp;equipos.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Renta-__getstate__"><strong>__getstate__</strong></a>(self) -&gt; dict[str, object]</dt><dd><span class="code">Excluye&nbsp;el&nbsp;candado&nbsp;(no&nbsp;serializable),&nbsp;equivalente&nbsp;a&nbsp;``transient``.</span></dd></dl>
+
+<dl><dt><a name="Renta-__init__"><strong>__init__</strong></a>(
+    self,
+    productora: renta_audiovisual.modelo.actor.Productora,
+    fecha: datetime.date,
+    clave: str | None = None,
+    estado: str = 'ABIERTA',
+    alertada: bool = False
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;renta&nbsp;nueva&nbsp;o&nbsp;recuperada&nbsp;de&nbsp;persistencia.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;productora:&nbsp;Productora&nbsp;asociada&nbsp;a&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fecha:&nbsp;Fecha&nbsp;de&nbsp;apertura.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Clave&nbsp;existente&nbsp;o&nbsp;None&nbsp;para&nbsp;generar&nbsp;una&nbsp;nueva.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;Estado&nbsp;inicial&nbsp;o&nbsp;recuperado&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alertada:&nbsp;Indica&nbsp;si&nbsp;el&nbsp;monitor&nbsp;ya&nbsp;emitió&nbsp;una&nbsp;alerta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;clave&nbsp;o&nbsp;el&nbsp;estado&nbsp;son&nbsp;inválidos.</span></dd></dl>
+
+<dl><dt><a name="Renta-__setstate__"><strong>__setstate__</strong></a>(self, estado: dict[str, object]) -&gt; None</dt><dd><span class="code">Restaura&nbsp;atributos&nbsp;y&nbsp;crea&nbsp;un&nbsp;candado&nbsp;nuevo.</span></dd></dl>
+
+<dl><dt><a name="Renta-__str__"><strong>__str__</strong></a>(self) -&gt; str</dt><dd><span class="code">Devuelve&nbsp;una&nbsp;representación&nbsp;textual&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Cadena&nbsp;con&nbsp;la&nbsp;clave,&nbsp;productora,&nbsp;fecha,&nbsp;estado<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y&nbsp;cantidad&nbsp;de&nbsp;líneas&nbsp;de&nbsp;la&nbsp;renta.</span></dd></dl>
+
+<dl><dt><a name="Renta-agregar"><strong>agregar</strong></a>(self, equipo: renta_audiovisual.modelo.elemento.Equipo, dias: int) -&gt; 'Renta.Linea'</dt><dd><span class="code">Crea&nbsp;y&nbsp;agrega&nbsp;una&nbsp;línea&nbsp;a&nbsp;la&nbsp;renta&nbsp;de&nbsp;forma&nbsp;sincronizada.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipo:&nbsp;Equipo&nbsp;audiovisual&nbsp;que&nbsp;se&nbsp;desea&nbsp;rentar.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Línea&nbsp;creada&nbsp;y&nbsp;asociada&nbsp;a&nbsp;esta&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;está&nbsp;abierta&nbsp;o&nbsp;los&nbsp;días<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;son&nbsp;un&nbsp;entero&nbsp;mayor&nbsp;o&nbsp;igual&nbsp;a&nbsp;uno.</span></dd></dl>
+
+<dl><dt><a name="Renta-antiguedad"><strong>antiguedad</strong></a>(self, hoy: datetime.date) -&gt; int</dt><dd><span class="code">Calcula&nbsp;los&nbsp;días&nbsp;transcurridos&nbsp;desde&nbsp;la&nbsp;apertura.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;hoy:&nbsp;Fecha&nbsp;de&nbsp;referencia&nbsp;para&nbsp;calcular&nbsp;la&nbsp;antigüedad.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Número&nbsp;de&nbsp;días&nbsp;entre&nbsp;la&nbsp;apertura&nbsp;y&nbsp;la&nbsp;fecha&nbsp;de&nbsp;referencia.</span></dd></dl>
+
+<dl><dt><a name="Renta-cambiar_estado"><strong>cambiar_estado</strong></a>(self, nuevo: str) -&gt; None</dt><dd><span class="code">Cambia&nbsp;el&nbsp;estado&nbsp;de&nbsp;la&nbsp;renta&nbsp;de&nbsp;forma&nbsp;sincronizada.<br>
+&nbsp;<br>
+Valida&nbsp;la&nbsp;transición&nbsp;mediante&nbsp;la&nbsp;tabla&nbsp;TRANSICIONES<br>
+y&nbsp;exige&nbsp;al&nbsp;menos&nbsp;una&nbsp;línea&nbsp;para&nbsp;pasar&nbsp;a&nbsp;EN_CURSO.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;nuevo:&nbsp;Estado&nbsp;de&nbsp;destino&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;transición&nbsp;no&nbsp;está&nbsp;permitida<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;se&nbsp;intenta&nbsp;pasar&nbsp;a&nbsp;EN_CURSO&nbsp;sin&nbsp;líneas.</span></dd></dl>
+
+<dl><dt><a name="Renta-descuento"><strong>descuento</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;monto&nbsp;del&nbsp;descuento&nbsp;de&nbsp;la&nbsp;renta&nbsp;según<br>
+el&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Obtiene&nbsp;el&nbsp;subtotal&nbsp;y&nbsp;aplica&nbsp;la&nbsp;fracción&nbsp;de&nbsp;descuento<br>
+correspondiente&nbsp;al&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Monto&nbsp;del&nbsp;descuento&nbsp;en&nbsp;MXN,&nbsp;redondeado&nbsp;a&nbsp;dos<br>
+&nbsp;&nbsp;&nbsp;&nbsp;decimales.&nbsp;Si&nbsp;no&nbsp;existen&nbsp;líneas&nbsp;o&nbsp;el&nbsp;nivel&nbsp;no<br>
+&nbsp;&nbsp;&nbsp;&nbsp;aplica&nbsp;descuento,&nbsp;devuelve&nbsp;0.0.</span></dd></dl>
+
+<dl><dt><a name="Renta-subtotal"><strong>subtotal</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;subtotal&nbsp;de&nbsp;los&nbsp;importes&nbsp;de&nbsp;las&nbsp;líneas<br>
+que&nbsp;pertenecen&nbsp;a&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Subtotal&nbsp;en&nbsp;MXN&nbsp;redondeado&nbsp;a&nbsp;dos&nbsp;decimales,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sin&nbsp;IVA&nbsp;y&nbsp;antes&nbsp;de&nbsp;aplicar&nbsp;el&nbsp;descuento.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Si&nbsp;no&nbsp;existen&nbsp;líneas,&nbsp;devuelve&nbsp;0.0.</span></dd></dl>
+
+<dl><dt><a name="Renta-total"><strong>total</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;importe&nbsp;final&nbsp;de&nbsp;la&nbsp;renta&nbsp;después&nbsp;de<br>
+aplicar&nbsp;el&nbsp;descuento&nbsp;correspondiente&nbsp;a&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Total&nbsp;de&nbsp;la&nbsp;renta&nbsp;en&nbsp;MXN,&nbsp;redondeado&nbsp;a&nbsp;dos<br>
+&nbsp;&nbsp;&nbsp;&nbsp;decimales&nbsp;y&nbsp;sin&nbsp;IVA.&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;contiene<br>
+&nbsp;&nbsp;&nbsp;&nbsp;líneas,&nbsp;devuelve&nbsp;0.0.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>clave</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;clave&nbsp;identificadora&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;de&nbsp;la&nbsp;renta&nbsp;con&nbsp;prefijo&nbsp;REN.</span></dd>
+</dl>
+<dl><dt><strong>estado</strong></dt>
+<dd><span class="code">Devuelve&nbsp;el&nbsp;estado&nbsp;actual&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;actual:&nbsp;ABIERTA,&nbsp;EN_CURSO,&nbsp;CERRADA&nbsp;o&nbsp;CANCELADA.</span></dd>
+</dl>
+<dl><dt><strong>fecha</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;fecha&nbsp;de&nbsp;apertura&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Objeto&nbsp;date&nbsp;que&nbsp;representa&nbsp;la&nbsp;fecha&nbsp;de&nbsp;apertura.</span></dd>
+</dl>
+<dl><dt><strong>lineas</strong></dt>
+<dd><span class="code">Devuelve&nbsp;una&nbsp;vista&nbsp;inmutable&nbsp;de&nbsp;las&nbsp;líneas&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Tupla&nbsp;con&nbsp;las&nbsp;líneas&nbsp;que&nbsp;pertenecen&nbsp;a&nbsp;la&nbsp;renta.</span></dd>
+</dl>
+<dl><dt><strong>productora</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;productora&nbsp;asociada&nbsp;a&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Referencia&nbsp;a&nbsp;la&nbsp;instancia&nbsp;de&nbsp;Productora&nbsp;asociada.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ABIERTA</strong> = 'ABIERTA'</dl>
+
+<dl><dt><strong>CANCELADA</strong> = 'CANCELADA'</dl>
+
+<dl><dt><strong>CERRADA</strong> = 'CERRADA'</dl>
+
+<dl><dt><strong>EN_CURSO</strong> = 'EN_CURSO'</dl>
+
+<dl><dt><strong>Linea</strong> = &lt;class 'renta_audiovisual.modelo.transaccion.Renta.Linea'&gt;<dd><span class="code">Parte&nbsp;de&nbsp;la&nbsp;composición:&nbsp;sólo&nbsp;existe&nbsp;dentro&nbsp;de&nbsp;su&nbsp;transacción.</span></dl>
+
+<dl><dt><strong>PREFIJO</strong> = 'REN'</dl>
+
+<dl><dt><strong>TRANSICIONES</strong> = {'ABIERTA': ('EN_CURSO', 'CANCELADA'), 'CANCELADA': (), 'CERRADA': (), 'EN_CURSO': ('CERRADA', 'CANCELADA')}</dl>
+
+<dl><dt><strong>__annotations__</strong> = {'ABIERTA': typing.ClassVar[str], 'CANCELADA': typing.ClassVar[str], 'CERRADA': typing.ClassVar[str], 'EN_CURSO': typing.ClassVar[str], 'PREFIJO': typing.ClassVar[str], 'TRANSICIONES': typing.ClassVar[dict[str, tuple[str, ...]]]}</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ClassVar</strong> = typing.ClassVar</td></tr></table>
+</body></html>

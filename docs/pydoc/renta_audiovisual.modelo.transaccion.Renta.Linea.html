@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: class Linea</title>
+</head><body>
+<p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong>renta_audiovisual.modelo.transaccion.Renta.Linea</strong> = <a name="renta_audiovisual.modelo.transaccion.Renta.Linea">class Linea</a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">renta_audiovisual.modelo.transaccion.Renta.Linea(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;contenedora:&nbsp;'Renta',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipo:&nbsp;renta_audiovisual.modelo.elemento.Equipo,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;int<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Parte&nbsp;de&nbsp;la&nbsp;composición:&nbsp;sólo&nbsp;existe&nbsp;dentro&nbsp;de&nbsp;su&nbsp;transacción.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Linea-__init__"><strong>__init__</strong></a>(
+    self,
+    contenedora: 'Renta',
+    equipo: renta_audiovisual.modelo.elemento.Equipo,
+    dias: int
+) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;una&nbsp;línea&nbsp;asociada&nbsp;a&nbsp;su&nbsp;renta&nbsp;contenedora.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;contenedora:&nbsp;Renta&nbsp;propietaria&nbsp;de&nbsp;la&nbsp;línea.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipo:&nbsp;Equipo&nbsp;audiovisual&nbsp;que&nbsp;se&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;los&nbsp;días&nbsp;no&nbsp;son&nbsp;un&nbsp;entero&nbsp;mayor&nbsp;o&nbsp;igual&nbsp;a&nbsp;uno.</span></dd></dl>
+
+<dl><dt><a name="Linea-importe"><strong>importe</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;importe&nbsp;de&nbsp;la&nbsp;línea&nbsp;mediante&nbsp;la&nbsp;cotización<br>
+&nbsp;&nbsp;&nbsp;&nbsp;polimórfica&nbsp;del&nbsp;equipo&nbsp;por&nbsp;los&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Importe&nbsp;de&nbsp;la&nbsp;línea&nbsp;en&nbsp;MXN,&nbsp;sin&nbsp;IVA&nbsp;y&nbsp;antes&nbsp;de&nbsp;aplicar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;el&nbsp;descuento&nbsp;de&nbsp;la&nbsp;productora.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>contenedora</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;renta&nbsp;propietaria&nbsp;de&nbsp;esta&nbsp;línea.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Referencia&nbsp;a&nbsp;la&nbsp;instancia&nbsp;de&nbsp;Renta&nbsp;que&nbsp;contiene&nbsp;la&nbsp;línea.</span></dd>
+</dl>
+<dl><dt><strong>dias</strong></dt>
+<dd><span class="code">Devuelve&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;renta&nbsp;de&nbsp;la&nbsp;línea.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Número&nbsp;entero&nbsp;de&nbsp;días,&nbsp;mayor&nbsp;o&nbsp;igual&nbsp;a&nbsp;uno.</span></dd>
+</dl>
+<dl><dt><strong>equipo</strong></dt>
+<dd><span class="code">Devuelve&nbsp;el&nbsp;equipo&nbsp;audiovisual&nbsp;asociado&nbsp;a&nbsp;la&nbsp;línea.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Referencia&nbsp;al&nbsp;equipo&nbsp;que&nbsp;se&nbsp;renta.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table>
+</body></html>
