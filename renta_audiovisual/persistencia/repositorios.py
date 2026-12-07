@@ -156,6 +156,37 @@ class RepositorioEquipo(Repositorio[Equipo]):
         )
         #raise NotImplementedError
 
+    # EXT.02: consulta de referencias del equipo.
+    def tiene_rentas(self, clave: str) -> bool:
+        """Indica si el equipo está asociado a líneas de renta."""
+        fila = self._con.execute(
+            "SELECT 1 FROM lineas WHERE equipo = ? LIMIT 1",
+            (clave,),
+        ).fetchone()
+
+        return fila is not None
+
+    # EXT.02: eliminación de equipos.
+    def eliminar(self, clave: str) -> None:
+        """Elimina un equipo que no tiene rentas asociadas.
+
+        Raises:
+            ValueError: Si el equipo está asociado a una renta.
+            KeyError: Si el equipo no existe.
+        """
+        with transaccion(self._con) as con:
+            if self.tiene_rentas(clave):
+                raise ValueError(
+                    "No se puede eliminar un equipo asociado a rentas"
+                )
+
+            cursor = con.execute(
+                "DELETE FROM equipos WHERE clave = ?",
+                (clave,),
+            )
+
+            if cursor.rowcount == 0:
+                raise KeyError(clave)
 
 class RepositorioProductora(Repositorio[Productora]):
     """Persistencia de productoras."""
@@ -167,25 +198,37 @@ class RepositorioProductora(Repositorio[Productora]):
             objeto: Productora que se desea persistir.
 
         Raises:
+            ValueError: Si el correo pertenece a otra productora.
             sqlite3.Error: Si falla la operación de persistencia.
         """
         # TODO E13: implementar `RepositorioProductora.guardar`
-        with transaccion(self._con) as con:
-            con.execute(
-                "INSERT INTO productoras (clave, nombre, correo, nivel) "
-                "VALUES (?, ?, ?, ?) "
-                "ON CONFLICT(clave) DO UPDATE SET "
-                "nombre = excluded.nombre, "
-                "correo = excluded.correo, "
-                "nivel = excluded.nivel",
-                (
-                    objeto.clave,
-                    objeto.nombre,
-                    objeto.correo,
-                    str(objeto.nivel),
-                ),
-            )
-        #raise NotImplementedError
+        # EXT.06: control de correos duplicados.
+        try:
+            with transaccion(self._con) as con:
+                con.execute(
+                    "INSERT INTO productoras (clave, nombre, correo, nivel) "
+                    "VALUES (?, ?, ?, ?) "
+                    "ON CONFLICT(clave) DO UPDATE SET "
+                    "nombre = excluded.nombre, "
+                    "correo = excluded.correo, "
+                    "nivel = excluded.nivel",
+                    (
+                        objeto.clave,
+                        objeto.nombre,
+                        objeto.correo,
+                        str(objeto.nivel),
+                    ),
+                )
+        except sqlite3.IntegrityError as error:
+            if (
+                    error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE
+                    and "productoras.correo" in str(error)
+            ):
+                raise ValueError(
+                    "El correo ya pertenece a otra productora"
+                ) from error
+            raise
+        # raise NotImplementedError
 
     def obtener(self, clave: str) -> Productora | None:
         """Recupera una productora de SQLite mediante su clave.
@@ -247,6 +290,38 @@ class RepositorioProductora(Repositorio[Productora]):
         )
         #raise NotImplementedError
 
+    # EXT.03: consulta de referencias de la productora.
+    def tiene_rentas(self, clave: str) -> bool:
+        """Indica si la productora tiene rentas asociadas."""
+        fila = self._con.execute(
+            "SELECT 1 FROM rentas WHERE productora = ? LIMIT 1",
+            (clave,),
+        ).fetchone()
+
+        return fila is not None
+
+    # EXT.03: eliminación de productoras.
+    def eliminar(self, clave: str) -> None:
+        """Elimina una productora sin rentas asociadas.
+
+        Raises:
+            ValueError: Si existen rentas asociadas.
+            KeyError: Si la productora no existe.
+        """
+        with transaccion(self._con) as con:
+            if self.tiene_rentas(clave):
+                raise ValueError(
+                    "No se puede eliminar una productora "
+                    "con rentas asociadas"
+                )
+
+            cursor = con.execute(
+                "DELETE FROM productoras WHERE clave = ?",
+                (clave,),
+            )
+
+            if cursor.rowcount == 0:
+                raise KeyError(clave)
 
 class RepositorioRenta(Repositorio[Renta]):
     """Persistencia de rentas y sus líneas (composición)."""
@@ -311,6 +386,38 @@ class RepositorioRenta(Repositorio[Renta]):
                 ],
             )
         #raise NotImplementedError
+
+    # EXT.04: eliminación controlada de rentas.
+    def eliminar(self, clave: str) -> None:
+        """Elimina una renta abierta que no contiene líneas.
+
+        Args:
+            clave: Identificador de la renta.
+
+        Raises:
+            KeyError: Si la renta no existe.
+            ValueError: Si la renta no está abierta o tiene líneas.
+        """
+        with transaccion(self._con) as con:
+            renta = self.obtener(clave)
+
+            if renta is None:
+                raise KeyError(clave)
+
+            if renta.estado != Renta.ABIERTA:
+                raise ValueError(
+                    "Solo se pueden eliminar rentas abiertas"
+                )
+
+            if renta.lineas:
+                raise ValueError(
+                    "No se puede eliminar una renta con lineas"
+                )
+
+            con.execute(
+                "DELETE FROM rentas WHERE clave = ?",
+                (clave,),
+            )
 
     def obtener(self, clave: str) -> Renta | None:
         """Recupera una renta de SQLite mediante su clave.

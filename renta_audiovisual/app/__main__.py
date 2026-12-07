@@ -7,6 +7,7 @@ from .controlador import Controlador, poblar_demo
 
 
 def main() -> None:
+    """Ejecuta el punto de entrada de la aplicación."""
     ruta = sys.argv[1] if len(sys.argv) > 1 else "datos.db"
     with ServicioRentas(ruta) as servicio:
         poblar_demo(servicio)

@@ -130,6 +130,14 @@ Raises:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;transición&nbsp;no&nbsp;está&nbsp;permitida<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;se&nbsp;intenta&nbsp;pasar&nbsp;a&nbsp;EN_CURSO&nbsp;sin&nbsp;líneas.</span></dd></dl>
 
+<dl><dt><a name="Renta-cambiar_productora"><strong>cambiar_productora</strong></a>(self, productora: renta_audiovisual.modelo.actor.Productora) -&gt; None</dt><dd><span class="code">Cambia&nbsp;la&nbsp;productora&nbsp;de&nbsp;una&nbsp;renta&nbsp;abierta.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;productora:&nbsp;Nueva&nbsp;productora&nbsp;asociada&nbsp;a&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;está&nbsp;abierta.</span></dd></dl>
+
 <dl><dt><a name="Renta-descuento"><strong>descuento</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;monto&nbsp;del&nbsp;descuento&nbsp;de&nbsp;la&nbsp;renta&nbsp;según<br>
 el&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora.<br>
 &nbsp;<br>
@@ -140,6 +148,31 @@ Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Monto&nbsp;del&nbsp;descuento&nbsp;en&nbsp;MXN,&nbsp;redondeado&nbsp;a&nbsp;dos<br>
 &nbsp;&nbsp;&nbsp;&nbsp;decimales.&nbsp;Si&nbsp;no&nbsp;existen&nbsp;líneas&nbsp;o&nbsp;el&nbsp;nivel&nbsp;no<br>
 &nbsp;&nbsp;&nbsp;&nbsp;aplica&nbsp;descuento,&nbsp;devuelve&nbsp;0.0.</span></dd></dl>
+
+<dl><dt><a name="Renta-eliminar_linea"><strong>eliminar_linea</strong></a>(self, indice: int) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;línea&nbsp;perteneciente&nbsp;a&nbsp;una&nbsp;renta&nbsp;abierta.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;indice:&nbsp;Posición&nbsp;de&nbsp;la&nbsp;línea&nbsp;que&nbsp;se&nbsp;desea&nbsp;eliminar.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;está&nbsp;abierta&nbsp;o&nbsp;el<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;índice&nbsp;de&nbsp;la&nbsp;línea&nbsp;es&nbsp;inválido.</span></dd></dl>
+
+<dl><dt><a name="Renta-modificar_linea"><strong>modificar_linea</strong></a>(
+    self,
+    indice: int,
+    equipo: renta_audiovisual.modelo.elemento.Equipo,
+    dias: int
+) -&gt; None</dt><dd><span class="code">Modifica&nbsp;una&nbsp;línea&nbsp;perteneciente&nbsp;a&nbsp;una&nbsp;renta&nbsp;abierta.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;indice:&nbsp;Posición&nbsp;de&nbsp;la&nbsp;línea&nbsp;dentro&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;equipo:&nbsp;Nuevo&nbsp;equipo&nbsp;asociado&nbsp;a&nbsp;la&nbsp;línea.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Nueva&nbsp;cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;está&nbsp;abierta,&nbsp;el&nbsp;índice<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es&nbsp;inválido&nbsp;o&nbsp;los&nbsp;días&nbsp;no&nbsp;son&nbsp;válidos.</span></dd></dl>
 
 <dl><dt><a name="Renta-subtotal"><strong>subtotal</strong></a>(self) -&gt; float</dt><dd><span class="code">Calcula&nbsp;el&nbsp;subtotal&nbsp;de&nbsp;los&nbsp;importes&nbsp;de&nbsp;las&nbsp;líneas<br>
 que&nbsp;pertenecen&nbsp;a&nbsp;la&nbsp;renta.<br>

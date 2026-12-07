@@ -13,7 +13,7 @@ from typing import ClassVar
 
 from ..concurrencia.tarea import TareaPeriodica
 from ..eventos.oyentes import Oyente
-from ..modelo.actor import Productora
+from ..modelo.actor import Nivel, Productora
 from ..modelo.catalogo import Inventario
 from ..modelo.elemento import Equipo
 from ..modelo.transaccion import Renta
@@ -210,6 +210,56 @@ class ServicioRentas:
         self._emitir("ALTA", equipo.clave)
         #raise NotImplementedError
 
+    # EXT.02: modificación de equipos.
+    def modificar_equipo(
+        self,
+        clave: str,
+        nombre: str,
+        precio: float,
+        valor: int,
+    ) -> None:
+        """Modifica un equipo conservando su clave y subtipo.
+
+        Protege las tarifas de los equipos asociados a rentas
+        y reutiliza las validaciones del modelo.
+        """
+        with self._candado:
+            anterior = self.catalogo.obtener(clave)
+
+            if self._repo_equipos.tiene_rentas(clave):
+                if (
+                    precio != anterior.precio_base
+                    or valor != anterior.valor_atributo()
+                ):
+                    raise ValueError(
+                        "No se puede modificar la tarifa "
+                        "de un equipo asociado a rentas"
+                    )
+
+            nuevo = Equipo.crear(
+                anterior.tipo,
+                nombre,
+                precio,
+                valor,
+                clave,
+            )
+
+            self._repo_equipos.guardar(nuevo)
+            self.catalogo.quitar(clave)
+            self.catalogo.agregar(nuevo)
+
+        self._emitir("MODIFICACION", clave)
+
+    # EXT.02: eliminación de equipos.
+    def eliminar_equipo(self, clave: str) -> None:
+        """Elimina un equipo sin rentas asociadas del sistema."""
+        with self._candado:
+            self.catalogo.obtener(clave)
+            self._repo_equipos.eliminar(clave)
+            self.catalogo.quitar(clave)
+
+        self._emitir("ELIMINACION", clave)
+
     def registrar_productora(self, productora: Productora) -> None:
         """Registra una productora mediante el repositorio SQLite.
 
@@ -227,6 +277,51 @@ class ServicioRentas:
             self._repo_productoras.guardar(productora)
         self._emitir("ALTA", productora.clave)
         #raise NotImplementedError
+
+    # EXT.03: modificación de productoras.
+    def modificar_productora(
+        self,
+        clave: str,
+        nombre: str,
+        correo: str,
+        nivel: Nivel,
+    ) -> None:
+        """Modifica una productora conservando su identidad.
+
+        Protege los descuentos de las rentas existentes y
+        reutiliza las validaciones originales del modelo.
+        """
+        with self._candado:
+            anterior = self._repo_productoras.obtener(clave)
+
+            if anterior is None:
+                raise KeyError(clave)
+
+            if self._repo_productoras.tiene_rentas(clave):
+                if type(nivel) is not type(anterior.nivel):
+                    raise ValueError(
+                        "No se puede modificar el nivel de "
+                        "una productora con rentas asociadas"
+                    )
+
+            nueva = Productora(
+                nombre,
+                correo,
+                nivel,
+                clave=clave,
+            )
+
+            self._repo_productoras.guardar(nueva)
+
+        self._emitir("MODIFICACION", clave)
+
+    # EXT.03: eliminación de productoras.
+    def eliminar_productora(self, clave: str) -> None:
+        """Elimina una productora sin rentas asociadas."""
+        with self._candado:
+            self._repo_productoras.eliminar(clave)
+
+        self._emitir("ELIMINACION", clave)
 
     def productoras(self) -> list[Productora]:
         """Recupera todas las productoras registradas en SQLite.
@@ -276,6 +371,39 @@ class ServicioRentas:
         return renta
         #raise NotImplementedError
 
+    # EXT.04: modificación de rentas.
+    def modificar_renta(
+        self,
+        clave: str,
+        clave_productora: str,
+    ) -> None:
+        """Modifica la productora asociada a una renta abierta.
+
+        Conserva la identidad, fecha, estado y líneas de la renta.
+        """
+        with self._candado:
+            renta = self._requerir(clave)
+
+            productora = self._repo_productoras.obtener(
+                clave_productora
+            )
+
+            if productora is None:
+                raise KeyError(clave_productora)
+
+            renta.cambiar_productora(productora)
+            self._repo_rentas.guardar(renta)
+
+        self._emitir("MODIFICACION", clave)
+
+    # EXT.04: eliminación de rentas.
+    def eliminar_renta(self, clave: str) -> None:
+        """Elimina una renta abierta que no contiene líneas."""
+        with self._candado:
+            self._repo_rentas.eliminar(clave)
+
+        self._emitir("ELIMINACION", clave)
+
     def agregar_linea(self, clave_renta: str, clave_equipo: str, dias: int) -> Renta:
         """Agrega una línea a una renta abierta y persiste los cambios.
 
@@ -307,6 +435,52 @@ class ServicioRentas:
         self._emitir("LINEA", renta.clave)
         return renta
         #raise NotImplementedError
+
+    # EXT.05: consulta de las líneas de una renta.
+    def lineas_renta(self, clave: str) -> tuple[Renta.Linea, ...]:
+        """Devuelve las líneas pertenecientes a una renta."""
+        with self._candado:
+            renta = self._requerir(clave)
+            return renta.lineas
+
+    # EXT.05: modificación de líneas.
+    def modificar_linea(
+        self,
+        clave_renta: str,
+        indice: int,
+        clave_equipo: str,
+        dias: int,
+    ) -> None:
+        """Modifica una línea de una renta abierta."""
+        with self._candado:
+            renta = self._requerir(clave_renta)
+            equipo = self.catalogo.obtener(clave_equipo)
+
+            renta.modificar_linea(indice, equipo, dias)
+            self._repo_rentas.guardar(renta)
+
+        self._emitir(
+            "MODIFICACION",
+            f"{clave_renta} - Linea {indice + 1}",
+        )
+
+    # EXT.05: eliminación de líneas.
+    def eliminar_linea(
+        self,
+        clave_renta: str,
+        indice: int,
+    ) -> None:
+        """Elimina una línea de una renta abierta."""
+        with self._candado:
+            renta = self._requerir(clave_renta)
+
+            renta.eliminar_linea(indice)
+            self._repo_rentas.guardar(renta)
+
+        self._emitir(
+            "ELIMINACION",
+            f"{clave_renta} - Linea {indice + 1}",
+        )
 
     def cambiar_estado(self, clave_renta: str, nuevo: str) -> Renta:
         """Cambia el estado de una renta y persiste la modificación.

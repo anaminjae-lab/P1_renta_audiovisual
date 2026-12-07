@@ -82,6 +82,14 @@ Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;clave_renta:&nbsp;Clave&nbsp;de&nbsp;la&nbsp;renta.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;Nuevo&nbsp;estado&nbsp;solicitado.</span></dd></dl>
 
+<dl><dt><a name="Controlador-eliminar_equipo"><strong>eliminar_equipo</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;eliminación&nbsp;de&nbsp;un&nbsp;equipo&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-eliminar_linea"><strong>eliminar_linea</strong></a>(self, clave_renta: str, indice: int) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;eliminación&nbsp;de&nbsp;una&nbsp;línea&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-eliminar_productora"><strong>eliminar_productora</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;eliminación&nbsp;de&nbsp;una&nbsp;productora&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-eliminar_renta"><strong>eliminar_renta</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;eliminación&nbsp;de&nbsp;una&nbsp;renta&nbsp;al&nbsp;servicio.</span></dd></dl>
+
 <dl><dt><a name="Controlador-equipos"><strong>equipos</strong></a>(self) -&gt; list[dict[str, str]]</dt><dd><span class="code">Consulta&nbsp;los&nbsp;equipos&nbsp;registrados&nbsp;en&nbsp;el&nbsp;catálogo.<br>
 &nbsp;<br>
 Returns:<br>
@@ -92,6 +100,22 @@ Returns:<br>
 &nbsp;<br>
 Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;diccionarios&nbsp;con&nbsp;fecha,&nbsp;evento&nbsp;y&nbsp;detalle.</span></dd></dl>
+
+<dl><dt><a name="Controlador-lineas"><strong>lineas</strong></a>(self, clave_renta: str) -&gt; list[dict[str, str]]</dt><dd><span class="code">Devuelve&nbsp;las&nbsp;líneas&nbsp;de&nbsp;una&nbsp;renta&nbsp;en&nbsp;formato&nbsp;tabular.</span></dd></dl>
+
+<dl><dt><a name="Controlador-modificar_equipo"><strong>modificar_equipo</strong></a>(self, clave: str, nombre: str, precio: float, valor: int) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;modificación&nbsp;de&nbsp;un&nbsp;equipo&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-modificar_linea"><strong>modificar_linea</strong></a>(
+    self,
+    clave_renta: str,
+    indice: int,
+    clave_equipo: str,
+    dias: int
+) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;modificación&nbsp;de&nbsp;una&nbsp;línea&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-modificar_productora"><strong>modificar_productora</strong></a>(self, clave: str, nombre: str, correo: str, nivel: str) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;modificación&nbsp;de&nbsp;una&nbsp;productora&nbsp;al&nbsp;servicio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-modificar_renta"><strong>modificar_renta</strong></a>(self, clave: str, clave_productora: str) -&gt; None</dt><dd><span class="code">Delega&nbsp;la&nbsp;modificación&nbsp;de&nbsp;una&nbsp;renta&nbsp;al&nbsp;servicio.</span></dd></dl>
 
 <dl><dt><a name="Controlador-pendientes"><strong>pendientes</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Eventos&nbsp;acumulados&nbsp;por&nbsp;otros&nbsp;hilos&nbsp;(se&nbsp;consumen&nbsp;en&nbsp;el&nbsp;hilo&nbsp;de&nbsp;la&nbsp;UI).</span></dd></dl>
 

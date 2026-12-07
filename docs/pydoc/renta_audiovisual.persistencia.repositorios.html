@@ -140,6 +140,12 @@ Persistencia&nbsp;de&nbsp;equipos&nbsp;(los&nbsp;tres&nbsp;subtipos&nbsp;en&nbsp
 </dl>
 <hr>
 Methods defined here:<br>
+<dl><dt><a name="RepositorioEquipo-eliminar"><strong>eliminar</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;un&nbsp;equipo&nbsp;que&nbsp;no&nbsp;tiene&nbsp;rentas&nbsp;asociadas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;el&nbsp;equipo&nbsp;está&nbsp;asociado&nbsp;a&nbsp;una&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;el&nbsp;equipo&nbsp;no&nbsp;existe.</span></dd></dl>
+
 <dl><dt><a name="RepositorioEquipo-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.elemento.Equipo) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;un&nbsp;equipo&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>
 Args:<br>
@@ -166,6 +172,8 @@ Returns:<br>
 &nbsp;<br>
 Raises:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEquipo-tiene_rentas"><strong>tiene_rentas</strong></a>(self, clave: str) -&gt; bool</dt><dd><span class="code">Indica&nbsp;si&nbsp;el&nbsp;equipo&nbsp;está&nbsp;asociado&nbsp;a&nbsp;líneas&nbsp;de&nbsp;renta.</span></dd></dl>
 
 <dl><dt><a name="RepositorioEquipo-todos"><strong>todos</strong></a>(self) -&gt; list[renta_audiovisual.modelo.elemento.Equipo]</dt><dd><span class="code">Recupera&nbsp;todos&nbsp;los&nbsp;equipos&nbsp;almacenados&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>
@@ -268,12 +276,19 @@ Persistencia&nbsp;de&nbsp;productoras.<br>&nbsp;</span></td></tr>
 </dl>
 <hr>
 Methods defined here:<br>
+<dl><dt><a name="RepositorioProductora-eliminar"><strong>eliminar</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;productora&nbsp;sin&nbsp;rentas&nbsp;asociadas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;existen&nbsp;rentas&nbsp;asociadas.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;la&nbsp;productora&nbsp;no&nbsp;existe.</span></dd></dl>
+
 <dl><dt><a name="RepositorioProductora-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.actor.Productora) -&gt; None</dt><dd><span class="code">Inserta&nbsp;o&nbsp;actualiza&nbsp;una&nbsp;productora&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>
 Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;objeto:&nbsp;Productora&nbsp;que&nbsp;se&nbsp;desea&nbsp;persistir.<br>
 &nbsp;<br>
 Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;el&nbsp;correo&nbsp;pertenece&nbsp;a&nbsp;otra&nbsp;productora.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;operación&nbsp;de&nbsp;persistencia.</span></dd></dl>
 
 <dl><dt><a name="RepositorioProductora-obtener"><strong>obtener</strong></a>(self, clave: str) -&gt; renta_audiovisual.modelo.actor.Productora | None</dt><dd><span class="code">Recupera&nbsp;una&nbsp;productora&nbsp;de&nbsp;SQLite&nbsp;mediante&nbsp;su&nbsp;clave.<br>
@@ -286,6 +301,8 @@ Returns:<br>
 &nbsp;<br>
 Raises:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;Si&nbsp;falla&nbsp;la&nbsp;consulta.</span></dd></dl>
+
+<dl><dt><a name="RepositorioProductora-tiene_rentas"><strong>tiene_rentas</strong></a>(self, clave: str) -&gt; bool</dt><dd><span class="code">Indica&nbsp;si&nbsp;la&nbsp;productora&nbsp;tiene&nbsp;rentas&nbsp;asociadas.</span></dd></dl>
 
 <dl><dt><a name="RepositorioProductora-todos"><strong>todos</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt><dd><span class="code">Recupera&nbsp;todas&nbsp;las&nbsp;productoras&nbsp;almacenadas&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>
@@ -371,6 +388,15 @@ Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;con:&nbsp;Conexión&nbsp;activa&nbsp;a&nbsp;la&nbsp;base&nbsp;de&nbsp;datos&nbsp;SQLite.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;repo_equipos:&nbsp;<a href="#Repositorio">Repositorio</a>&nbsp;para&nbsp;recuperar&nbsp;los&nbsp;equipos.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;repo_productoras:&nbsp;<a href="#Repositorio">Repositorio</a>&nbsp;para&nbsp;recuperar&nbsp;las&nbsp;productoras.</span></dd></dl>
+
+<dl><dt><a name="RepositorioRenta-eliminar"><strong>eliminar</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;renta&nbsp;abierta&nbsp;que&nbsp;no&nbsp;contiene&nbsp;líneas.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave:&nbsp;Identificador&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;existe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;renta&nbsp;no&nbsp;está&nbsp;abierta&nbsp;o&nbsp;tiene&nbsp;líneas.</span></dd></dl>
 
 <dl><dt><a name="RepositorioRenta-guardar"><strong>guardar</strong></a>(self, objeto: renta_audiovisual.modelo.transaccion.Renta) -&gt; None</dt><dd><span class="code">Persiste&nbsp;una&nbsp;renta&nbsp;y&nbsp;reemplaza&nbsp;sus&nbsp;líneas&nbsp;de&nbsp;forma&nbsp;atómica.<br>
 &nbsp;<br>

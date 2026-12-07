@@ -126,7 +126,11 @@ class VentanaPrincipal(tk.Tk):
 
         barra.pack(side="right", fill="y")
         self._tabla_equipos.pack(side="left", fill="both", expand=True)
-
+        # EXT.02: carga del equipo seleccionado.
+        self._tabla_equipos.bind(
+            "<<TreeviewSelect>>",
+            self._seleccionar_equipo,
+        )
         self._actualizar_equipos()
 
     # UI.04: consulta mediante el controlador.
@@ -202,6 +206,19 @@ class VentanaPrincipal(tk.Tk):
             command=self._registrar_equipo,
         ).grid(row=1, column=4, padx=10, pady=8)
 
+        # EXT.02: botones de administración de equipos.
+        ttk.Button(
+            formulario,
+            text="Modificar",
+            command=self._modificar_equipo,
+        ).grid(row=3, column=1, padx=8, pady=8)
+
+        ttk.Button(
+            formulario,
+            text="Eliminar",
+            command=self._eliminar_equipo,
+        ).grid(row=3, column=2, padx=8, pady=8)
+
         ttk.Label(
             formulario,
             text=(
@@ -250,7 +267,100 @@ class VentanaPrincipal(tk.Tk):
             f"Equipo registrado: {clave}",
             parent=self,
         )
+    # EXT.02: recuperación de la selección.
+    def _clave_equipo_seleccionado(self) -> str:
+        """Recupera la clave del equipo seleccionado."""
+        seleccion = self._tabla_equipos.selection()
 
+        if not seleccion:
+            raise ValueError("Selecciona un equipo de la tabla")
+
+        valores = self._tabla_equipos.item(
+            seleccion[0], "values"
+        )
+
+        return str(valores[0])
+
+    # EXT.02: carga de datos en el formulario.
+    def _seleccionar_equipo(self, evento: tk.Event) -> None:
+        """Carga los datos del equipo seleccionado."""
+        seleccion = self._tabla_equipos.selection()
+
+        if not seleccion:
+            return
+
+        valores = self._tabla_equipos.item(
+            seleccion[0], "values"
+        )
+
+        self._tipo_equipo.set(str(valores[1]))
+        self._nombre_equipo.set(str(valores[2]))
+        self._precio_equipo.set(str(valores[3]))
+        self._valor_equipo.set(str(valores[4]))
+
+    # EXT.02: modificación mediante el controlador.
+    def _modificar_equipo(self) -> None:
+        """Modifica el equipo seleccionado y actualiza la tabla."""
+        try:
+            clave = self._clave_equipo_seleccionado()
+
+            self._controlador.modificar_equipo(
+                clave,
+                self._nombre_equipo.get(),
+                float(self._precio_equipo.get()),
+                int(self._valor_equipo.get()),
+            )
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo modificar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._actualizar_equipos()
+
+        messagebox.showinfo(
+            "Modificación exitosa",
+            f"Equipo actualizado: {clave}",
+            parent=self,
+        )
+
+    # EXT.02: eliminación mediante el controlador.
+    def _eliminar_equipo(self) -> None:
+        """Solicita confirmación y elimina el equipo seleccionado."""
+        try:
+            clave = self._clave_equipo_seleccionado()
+
+            if not messagebox.askyesno(
+                "Confirmar eliminación",
+                f"¿Deseas eliminar el equipo {clave}?",
+                parent=self,
+            ):
+                return
+
+            self._controlador.eliminar_equipo(clave)
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo eliminar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._nombre_equipo.set("")
+        self._precio_equipo.set("")
+        self._valor_equipo.set("")
+
+        self._actualizar_equipos()
+
+        messagebox.showinfo(
+            "Eliminación exitosa",
+            f"Equipo eliminado: {clave}",
+            parent=self,
+        )
     # UI.06: panel de consulta y registro de productoras.
     def _crear_panel_productoras(self) -> None:
         """Construye el formulario y la tabla de productoras."""
@@ -305,6 +415,19 @@ class VentanaPrincipal(tk.Tk):
             command=self._registrar_productora,
         ).grid(row=1, column=3, padx=10, pady=8)
 
+        # EXT.03: botones de administración de productoras.
+        ttk.Button(
+            formulario,
+            text="Modificar",
+            command=self._modificar_productora,
+        ).grid(row=2, column=1, padx=8, pady=8)
+
+        ttk.Button(
+            formulario,
+            text="Eliminar",
+            command=self._eliminar_productora,
+        ).grid(row=2, column=2, padx=8, pady=8)
+
         ttk.Button(
             panel,
             text="Actualizar productoras",
@@ -354,6 +477,12 @@ class VentanaPrincipal(tk.Tk):
             side="left", fill="both", expand=True
         )
 
+        # EXT.03: carga de la productora seleccionada.
+        self._tabla_productoras.bind(
+            "<<TreeviewSelect>>",
+            self._seleccionar_productora,
+        )
+
         self._actualizar_productoras()
 
     # UI.06: consulta de productoras mediante el controlador.
@@ -400,6 +529,103 @@ class VentanaPrincipal(tk.Tk):
         messagebox.showinfo(
             "Registro exitoso",
             f"Productora registrada: {clave}",
+            parent=self,
+        )
+
+    # EXT.03: recuperación de la selección.
+    def _clave_productora_seleccionada(self) -> str:
+        """Recupera la clave de la productora seleccionada."""
+        seleccion = self._tabla_productoras.selection()
+
+        if not seleccion:
+            raise ValueError(
+                "Selecciona una productora de la tabla"
+            )
+
+        valores = self._tabla_productoras.item(
+            seleccion[0], "values"
+        )
+
+        return str(valores[0])
+
+    # EXT.03: carga de datos en el formulario.
+    def _seleccionar_productora(self, evento: tk.Event) -> None:
+        """Carga los datos de la productora seleccionada."""
+        seleccion = self._tabla_productoras.selection()
+
+        if not seleccion:
+            return
+
+        valores = self._tabla_productoras.item(
+            seleccion[0], "values"
+        )
+
+        self._nombre_productora.set(str(valores[1]))
+        self._correo_productora.set(str(valores[2]))
+        self._nivel_productora.set(str(valores[3]))
+
+    # EXT.03: modificación mediante el controlador.
+    def _modificar_productora(self) -> None:
+        """Modifica la productora seleccionada."""
+        try:
+            clave = self._clave_productora_seleccionada()
+
+            self._controlador.modificar_productora(
+                clave,
+                self._nombre_productora.get(),
+                self._correo_productora.get(),
+                self._nivel_productora.get(),
+            )
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo modificar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._actualizar_productoras()
+        self._actualizar_rentas()
+
+        messagebox.showinfo(
+            "Modificación exitosa",
+            f"Productora actualizada: {clave}",
+            parent=self,
+        )
+
+    # EXT.03: eliminación mediante el controlador.
+    def _eliminar_productora(self) -> None:
+        """Solicita confirmación y elimina una productora."""
+        try:
+            clave = self._clave_productora_seleccionada()
+
+            if not messagebox.askyesno(
+                "Confirmar eliminación",
+                f"¿Deseas eliminar la productora {clave}?",
+                parent=self,
+            ):
+                return
+
+            self._controlador.eliminar_productora(clave)
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo eliminar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._nombre_productora.set("")
+        self._correo_productora.set("")
+        self._nivel_productora.set("BASICO")
+
+        self._actualizar_productoras()
+
+        messagebox.showinfo(
+            "Eliminación exitosa",
+            f"Productora eliminada: {clave}",
             parent=self,
         )
 
@@ -537,6 +763,19 @@ class VentanaPrincipal(tk.Tk):
             command=self._abrir_renta,
         ).grid(row=0, column=2, padx=10, pady=10)
 
+        # EXT.04: botones de administración de rentas.
+        ttk.Button(
+            formulario,
+            text="Modificar renta",
+            command=self._modificar_renta,
+        ).grid(row=0, column=3, padx=10, pady=10)
+
+        ttk.Button(
+            formulario,
+            text="Eliminar renta",
+            command=self._eliminar_renta,
+        ).grid(row=0, column=4, padx=10, pady=10)
+
         self._actualizar_selector_productoras()
 
     # UI.07.4: consulta de productoras disponibles.
@@ -585,6 +824,97 @@ class VentanaPrincipal(tk.Tk):
             f"Renta abierta: {clave}",
             parent=self,
         )
+
+    # EXT.04: recuperación de la renta seleccionada.
+    def _clave_renta_seleccionada(self) -> str:
+        """Recupera la clave de la renta seleccionada."""
+        seleccion = self._tabla_rentas.selection()
+
+        if not seleccion:
+            raise ValueError("Selecciona una renta de la tabla")
+
+        valores = self._tabla_rentas.item(
+            seleccion[0], "values"
+        )
+
+        return str(valores[0])
+
+    # EXT.04: modificación mediante el controlador.
+    def _modificar_renta(self) -> None:
+        """Modifica la productora de la renta seleccionada."""
+        try:
+            clave = self._clave_renta_seleccionada()
+            seleccion = self._productora_renta.get()
+
+            if not seleccion:
+                raise ValueError(
+                    "Selecciona la nueva productora"
+                )
+
+            clave_productora = seleccion.split(" - ", 1)[0]
+
+            if not messagebox.askyesno(
+                "Confirmar modificación",
+                f"¿Deseas cambiar la productora de {clave}?",
+                parent=self,
+            ):
+                return
+
+            self._controlador.modificar_renta(
+                clave,
+                clave_productora,
+            )
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo modificar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._productora_renta.set("")
+        self._actualizar_rentas()
+        self._actualizar_selector_rentas()
+
+        messagebox.showinfo(
+            "Modificación exitosa",
+            f"Renta actualizada: {clave}",
+            parent=self,
+        )
+
+    # EXT.04: eliminación mediante el controlador.
+    def _eliminar_renta(self) -> None:
+        """Solicita confirmación y elimina la renta seleccionada."""
+        try:
+            clave = self._clave_renta_seleccionada()
+
+            if not messagebox.askyesno(
+                "Confirmar eliminación",
+                f"¿Deseas eliminar la renta {clave}?",
+                parent=self,
+            ):
+                return
+
+            self._controlador.eliminar_renta(clave)
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudo eliminar",
+                str(error),
+                parent=self,
+            )
+            return
+
+        self._actualizar_rentas()
+        self._actualizar_selector_rentas()
+
+        messagebox.showinfo(
+            "Eliminación exitosa",
+            f"Renta eliminada: {clave}",
+            parent=self,
+        )
+
 
     # UI.07.6: formulario para agregar equipos a una renta.
     def _crear_formulario_linea(self, panel: ttk.Frame) -> None:
@@ -647,6 +977,15 @@ class VentanaPrincipal(tk.Tk):
             text="Agregar equipo",
             command=self._agregar_linea,
         ).grid(row=0, column=6, padx=10, pady=5)
+
+        # EXT.05: administración de líneas existentes.
+        ttk.Button(
+            formulario,
+            text="Consultar y editar lineas",
+            command=self._administrar_lineas,
+        ).grid(
+            row=1, column=0, columnspan=7, pady=5
+        )
 
     # UI.07.6: consulta de rentas abiertas.
     def _actualizar_selector_rentas(self) -> None:
@@ -716,6 +1055,246 @@ class VentanaPrincipal(tk.Tk):
             "Equipo agregado a la renta.",
             parent=self,
         )
+
+    # EXT.05: ventana de administración de líneas.
+    def _administrar_lineas(self) -> None:
+        """Abre el detalle y administración de líneas de una renta."""
+        try:
+            clave = self._clave_renta_seleccionada()
+            filas = self._controlador.lineas(clave)
+
+        except (ValueError, KeyError) as error:
+            messagebox.showerror(
+                "No se pudieron consultar las lineas",
+                str(error),
+                parent=self,
+            )
+            return
+
+        ventana = tk.Toplevel(self)
+        ventana.title(f"Detalle de renta - {clave}")
+        ventana.geometry("850x450")
+        ventana.transient(self)
+
+        columnas = (
+            "indice", "equipo", "nombre", "dias", "importe"
+        )
+
+        tabla = ttk.Treeview(
+            ventana,
+            columns=columnas,
+            show="headings",
+            selectmode="browse",
+            height=8,
+        )
+
+        encabezados = (
+            ("indice", "No.", 50),
+            ("equipo", "Clave equipo", 110),
+            ("nombre", "Equipo", 240),
+            ("dias", "Dias", 70),
+            ("importe", "Importe (MXN)", 130),
+        )
+
+        for identificador, titulo, ancho in encabezados:
+            tabla.heading(identificador, text=titulo)
+            tabla.column(
+                identificador,
+                width=ancho,
+                anchor="center",
+            )
+
+        tabla.pack(fill="both", expand=True, padx=15, pady=15)
+
+        formulario = ttk.Frame(ventana)
+        formulario.pack(fill="x", padx=15, pady=10)
+
+        equipo_var = tk.StringVar()
+        dias_var = tk.StringVar(value="1")
+
+        opciones = tuple(
+            f"{equipo['clave']} - {equipo['nombre']}"
+            for equipo in self._controlador.equipos()
+        )
+
+        ttk.Label(formulario, text="Equipo:").grid(
+            row=0, column=0, padx=5, pady=5
+        )
+
+        ttk.Combobox(
+            formulario,
+            textvariable=equipo_var,
+            values=opciones,
+            state="readonly",
+            width=40,
+        ).grid(row=0, column=1, padx=5, pady=5)
+
+        ttk.Label(formulario, text="Dias:").grid(
+            row=0, column=2, padx=5, pady=5
+        )
+
+        ttk.Entry(
+            formulario,
+            textvariable=dias_var,
+            width=8,
+        ).grid(row=0, column=3, padx=5, pady=5)
+
+        def actualizar() -> None:
+            """Recarga las líneas y limpia la selección."""
+            nonlocal filas
+
+            filas = self._controlador.lineas(clave)
+
+            for elemento in tabla.get_children():
+                tabla.delete(elemento)
+
+            for fila in filas:
+                tabla.insert(
+                    "",
+                    "end",
+                    iid=fila["indice"],
+                    values=(
+                        int(fila["indice"]) + 1,
+                        fila["equipo"],
+                        fila["nombre"],
+                        fila["dias"],
+                        fila["importe"],
+                    ),
+                )
+
+            equipo_var.set("")
+            dias_var.set("1")
+            self._actualizar_rentas()
+
+        def indice_seleccionado() -> int:
+            """Obtiene el índice interno de la línea seleccionada."""
+            seleccion = tabla.selection()
+
+            if not seleccion:
+                raise ValueError(
+                    "Selecciona una linea de la tabla"
+                )
+
+            return int(seleccion[0])
+
+        def seleccionar(evento: tk.Event) -> None:
+            """Carga el equipo y los días de la línea seleccionada."""
+            if not tabla.selection():
+                return
+
+            indice = indice_seleccionado()
+            fila = filas[indice]
+
+            equipo_var.set(
+                f"{fila['equipo']} - {fila['nombre']}"
+            )
+            dias_var.set(fila["dias"])
+
+        def verificar_seleccion() -> None:
+            """Comprueba que las líneas consultadas siguen vigentes."""
+            if self._controlador.lineas(clave) != filas:
+                actualizar()
+                raise ValueError(
+                    "Las lineas cambiaron. Selecciona nuevamente."
+                )
+
+        def modificar() -> None:
+            """Modifica la línea seleccionada mediante el controlador."""
+            try:
+                indice = indice_seleccionado()
+                seleccion = equipo_var.get()
+
+                if not seleccion:
+                    raise ValueError("Selecciona un equipo")
+
+                clave_equipo = seleccion.split(" - ", 1)[0]
+                dias = int(dias_var.get())
+
+                if not messagebox.askyesno(
+                    "Confirmar modificacion",
+                    "Deseas modificar la linea seleccionada?",
+                    parent=ventana,
+                ):
+                    return
+
+                verificar_seleccion()
+
+                self._controlador.modificar_linea(
+                    clave, indice, clave_equipo, dias
+                )
+
+                actualizar()
+
+            except (ValueError, KeyError, RuntimeError) as error:
+                messagebox.showerror(
+                    "No se pudo modificar",
+                    str(error),
+                    parent=ventana,
+                )
+                return
+
+            messagebox.showinfo(
+                "Modificacion exitosa",
+                "Linea actualizada correctamente.",
+                parent=ventana,
+            )
+
+        def eliminar() -> None:
+            """Elimina la línea seleccionada mediante el controlador."""
+            try:
+                indice = indice_seleccionado()
+
+                if not messagebox.askyesno(
+                    "Confirmar eliminacion",
+                    "Deseas eliminar la linea seleccionada?",
+                    parent=ventana,
+                ):
+                    return
+
+                verificar_seleccion()
+
+                self._controlador.eliminar_linea(clave, indice)
+                actualizar()
+
+            except (ValueError, KeyError, RuntimeError) as error:
+                messagebox.showerror(
+                    "No se pudo eliminar",
+                    str(error),
+                    parent=ventana,
+                )
+                return
+
+            messagebox.showinfo(
+                "Eliminacion exitosa",
+                "Linea eliminada correctamente.",
+                parent=ventana,
+            )
+
+        tabla.bind("<<TreeviewSelect>>", seleccionar)
+
+        botones = ttk.Frame(ventana)
+        botones.pack(pady=10)
+
+        ttk.Button(
+            botones,
+            text="Modificar linea",
+            command=modificar,
+        ).pack(side="left", padx=10)
+
+        ttk.Button(
+            botones,
+            text="Eliminar linea",
+            command=eliminar,
+        ).pack(side="left", padx=10)
+
+        ttk.Button(
+            botones,
+            text="Cerrar",
+            command=ventana.destroy,
+        ).pack(side="left", padx=10)
+
+        actualizar()
+        ventana.grab_set()
 
     # UI.08.2: formulario de cambio de estado.
     def _crear_formulario_estado(

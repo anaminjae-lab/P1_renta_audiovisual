@@ -43,7 +43,7 @@ Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerar
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
 <td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
-&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFEA0C7C5B0&amp;gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFEA00EC5B0&amp;gt;<br>
 )&nbsp;-&amp;gt;&nbsp;None<br>
 &nbsp;<br>
 Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
@@ -80,7 +80,7 @@ Raises:<br>
 <dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
     self,
     ruta_bd: str = ':memory:',
-    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFEA0C7C5B0&gt;
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFEA00EC5B0&gt;
 ) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;la&nbsp;fachada&nbsp;del&nbsp;dominio&nbsp;y&nbsp;sus&nbsp;recursos&nbsp;en&nbsp;memoria.<br>
 &nbsp;<br>
 Args:<br>
@@ -154,6 +154,14 @@ Returns:<br>
 Espera&nbsp;su&nbsp;finalización&nbsp;sin&nbsp;mantener&nbsp;adquirido&nbsp;el&nbsp;candado<br>
 del&nbsp;servicio&nbsp;y&nbsp;libera&nbsp;la&nbsp;referencia&nbsp;al&nbsp;hilo&nbsp;terminado.</span></dd></dl>
 
+<dl><dt><a name="ServicioRentas-eliminar_equipo"><strong>eliminar_equipo</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;un&nbsp;equipo&nbsp;sin&nbsp;rentas&nbsp;asociadas&nbsp;del&nbsp;sistema.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-eliminar_linea"><strong>eliminar_linea</strong></a>(self, clave_renta: str, indice: int) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;línea&nbsp;de&nbsp;una&nbsp;renta&nbsp;abierta.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-eliminar_productora"><strong>eliminar_productora</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;productora&nbsp;sin&nbsp;rentas&nbsp;asociadas.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-eliminar_renta"><strong>eliminar_renta</strong></a>(self, clave: str) -&gt; None</dt><dd><span class="code">Elimina&nbsp;una&nbsp;renta&nbsp;abierta&nbsp;que&nbsp;no&nbsp;contiene&nbsp;líneas.</span></dd></dl>
+
 <dl><dt><a name="ServicioRentas-historial_eventos"><strong>historial_eventos</strong></a>(self) -&gt; list[tuple[str, str, str]]</dt><dd><span class="code">Recupera&nbsp;los&nbsp;eventos&nbsp;históricos&nbsp;almacenados&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>
 Returns:<br>
@@ -173,6 +181,36 @@ al&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora&nbsp;sobre&nbsp;el&nbsp;importe&nb
 &nbsp;<br>
 Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;periodo:&nbsp;Intervalo&nbsp;en&nbsp;segundos&nbsp;entre&nbsp;revisiones.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-lineas_renta"><strong>lineas_renta</strong></a>(self, clave: str) -&gt; tuple[renta_audiovisual.modelo.transaccion.Renta.Linea, ...]</dt><dd><span class="code">Devuelve&nbsp;las&nbsp;líneas&nbsp;pertenecientes&nbsp;a&nbsp;una&nbsp;renta.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-modificar_equipo"><strong>modificar_equipo</strong></a>(self, clave: str, nombre: str, precio: float, valor: int) -&gt; None</dt><dd><span class="code">Modifica&nbsp;un&nbsp;equipo&nbsp;conservando&nbsp;su&nbsp;clave&nbsp;y&nbsp;subtipo.<br>
+&nbsp;<br>
+Protege&nbsp;las&nbsp;tarifas&nbsp;de&nbsp;los&nbsp;equipos&nbsp;asociados&nbsp;a&nbsp;rentas<br>
+y&nbsp;reutiliza&nbsp;las&nbsp;validaciones&nbsp;del&nbsp;modelo.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-modificar_linea"><strong>modificar_linea</strong></a>(
+    self,
+    clave_renta: str,
+    indice: int,
+    clave_equipo: str,
+    dias: int
+) -&gt; None</dt><dd><span class="code">Modifica&nbsp;una&nbsp;línea&nbsp;de&nbsp;una&nbsp;renta&nbsp;abierta.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-modificar_productora"><strong>modificar_productora</strong></a>(
+    self,
+    clave: str,
+    nombre: str,
+    correo: str,
+    nivel: renta_audiovisual.modelo.actor.Nivel
+) -&gt; None</dt><dd><span class="code">Modifica&nbsp;una&nbsp;productora&nbsp;conservando&nbsp;su&nbsp;identidad.<br>
+&nbsp;<br>
+Protege&nbsp;los&nbsp;descuentos&nbsp;de&nbsp;las&nbsp;rentas&nbsp;existentes&nbsp;y<br>
+reutiliza&nbsp;las&nbsp;validaciones&nbsp;originales&nbsp;del&nbsp;modelo.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-modificar_renta"><strong>modificar_renta</strong></a>(self, clave: str, clave_productora: str) -&gt; None</dt><dd><span class="code">Modifica&nbsp;la&nbsp;productora&nbsp;asociada&nbsp;a&nbsp;una&nbsp;renta&nbsp;abierta.<br>
+&nbsp;<br>
+Conserva&nbsp;la&nbsp;identidad,&nbsp;fecha,&nbsp;estado&nbsp;y&nbsp;líneas&nbsp;de&nbsp;la&nbsp;renta.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-productoras"><strong>productoras</strong></a>(self) -&gt; list[renta_audiovisual.modelo.actor.Productora]</dt><dd><span class="code">Recupera&nbsp;todas&nbsp;las&nbsp;productoras&nbsp;registradas&nbsp;en&nbsp;SQLite.<br>
 &nbsp;<br>

@@ -223,6 +223,70 @@ class Renta:
             return linea
         #raise NotImplementedError
 
+    # EXT.04: modificación de la productora de una renta.
+    def cambiar_productora(self, productora: Productora) -> None:
+        """Cambia la productora de una renta abierta.
+
+        Args:
+            productora: Nueva productora asociada a la renta.
+
+        Raises:
+            ValueError: Si la renta no está abierta.
+        """
+        with self._candado:
+            if self.__estado != self.ABIERTA:
+                raise ValueError("La renta debe estar abierta")
+
+            self.__productora = productora
+
+    # EXT.05: modificación de una línea de renta.
+    def modificar_linea(
+        self,
+        indice: int,
+        equipo: Equipo,
+        dias: int,
+    ) -> None:
+        """Modifica una línea perteneciente a una renta abierta.
+
+        Args:
+            indice: Posición de la línea dentro de la renta.
+            equipo: Nuevo equipo asociado a la línea.
+            dias: Nueva cantidad de días de renta.
+
+        Raises:
+            ValueError: Si la renta no está abierta, el índice
+                es inválido o los días no son válidos.
+        """
+        with self._candado:
+            if self.__estado != self.ABIERTA:
+                raise ValueError("La renta debe estar abierta")
+
+            if not 0 <= indice < len(self.__lineas):
+                raise ValueError("Indice de linea invalido")
+
+            nueva = self.Linea(self, equipo, dias)
+            self.__lineas[indice] = nueva
+
+    # EXT.05: eliminación de una línea de renta.
+    def eliminar_linea(self, indice: int) -> None:
+        """Elimina una línea perteneciente a una renta abierta.
+
+        Args:
+            indice: Posición de la línea que se desea eliminar.
+
+        Raises:
+            ValueError: Si la renta no está abierta o el
+                índice de la línea es inválido.
+        """
+        with self._candado:
+            if self.__estado != self.ABIERTA:
+                raise ValueError("La renta debe estar abierta")
+
+            if not 0 <= indice < len(self.__lineas):
+                raise ValueError("Indice de linea invalido")
+
+            del self.__lineas[indice]
+
     def _restaurar_linea(self, equipo: Equipo, dias: int) -> None:
         """Reconstruye una línea durante la recuperación de una renta.
 

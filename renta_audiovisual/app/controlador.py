@@ -96,6 +96,27 @@ class Controlador:
         self._s.registrar_equipo(e)
         return e.clave
 
+    # EXT.02: modificación de equipos desde la interfaz.
+    def modificar_equipo(
+        self,
+        clave: str,
+        nombre: str,
+        precio: float,
+        valor: int,
+    ) -> None:
+        """Delega la modificación de un equipo al servicio."""
+        self._s.modificar_equipo(
+            clave,
+            nombre,
+            precio,
+            valor,
+        )
+
+    # EXT.02: eliminación de equipos desde la interfaz.
+    def eliminar_equipo(self, clave: str) -> None:
+        """Delega la eliminación de un equipo al servicio."""
+        self._s.eliminar_equipo(clave)
+
     def alta_productora(self, nombre: str, correo: str, nivel: str) -> str:
         """Crea y registra una productora mediante el servicio.
 
@@ -111,6 +132,27 @@ class Controlador:
         self._s.registrar_productora(a)
         return a.clave
 
+    # EXT.03: modificación desde la interfaz.
+    def modificar_productora(
+        self,
+        clave: str,
+        nombre: str,
+        correo: str,
+        nivel: str,
+    ) -> None:
+        """Delega la modificación de una productora al servicio."""
+        self._s.modificar_productora(
+            clave,
+            nombre,
+            correo,
+            Nivel.desde_nombre(nivel),
+        )
+
+    # EXT.03: eliminación desde la interfaz.
+    def eliminar_productora(self, clave: str) -> None:
+        """Delega la eliminación de una productora al servicio."""
+        self._s.eliminar_productora(clave)
+
     def abrir(self, clave_productora: str) -> str:
         """Abre una renta asociada a una productora.
 
@@ -122,6 +164,20 @@ class Controlador:
         """
         return self._s.abrir(clave_productora).clave
 
+    # EXT.04: modificación de rentas desde la interfaz.
+    def modificar_renta(
+        self,
+        clave: str,
+        clave_productora: str,
+    ) -> None:
+        """Delega la modificación de una renta al servicio."""
+        self._s.modificar_renta(clave, clave_productora)
+
+    # EXT.04: eliminación de rentas desde la interfaz.
+    def eliminar_renta(self, clave: str) -> None:
+        """Delega la eliminación de una renta al servicio."""
+        self._s.eliminar_renta(clave)
+
     def agregar(self, clave_renta: str, clave_equipo: str, dias: int) -> None:
         """Agrega una línea de equipo a una renta.
 
@@ -131,6 +187,47 @@ class Controlador:
             dias: Cantidad de días de alquiler.
         """
         self._s.agregar_linea(clave_renta, clave_equipo, dias)
+
+    # EXT.05: consulta de líneas para la interfaz.
+    def lineas(self, clave_renta: str) -> list[Fila]:
+        """Devuelve las líneas de una renta en formato tabular."""
+        return [
+            {
+                "indice": str(indice),
+                "equipo": linea.equipo.clave,
+                "nombre": linea.equipo.nombre,
+                "dias": str(linea.dias),
+                "importe": f"{linea.importe():.2f}",
+            }
+            for indice, linea in enumerate(
+                self._s.lineas_renta(clave_renta)
+            )
+        ]
+
+    # EXT.05: modificación de líneas desde la interfaz.
+    def modificar_linea(
+        self,
+        clave_renta: str,
+        indice: int,
+        clave_equipo: str,
+        dias: int,
+    ) -> None:
+        """Delega la modificación de una línea al servicio."""
+        self._s.modificar_linea(
+            clave_renta,
+            indice,
+            clave_equipo,
+            dias,
+        )
+
+    # EXT.05: eliminación de líneas desde la interfaz.
+    def eliminar_linea(
+        self,
+        clave_renta: str,
+        indice: int,
+    ) -> None:
+        """Delega la eliminación de una línea al servicio."""
+        self._s.eliminar_linea(clave_renta, indice)
 
     def cambiar(self, clave_renta: str, estado: str) -> None:
         """Solicita un cambio de estado de una renta.
