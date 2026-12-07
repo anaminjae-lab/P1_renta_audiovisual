@@ -263,19 +263,51 @@ class Controlador:
             in self._s.historial_eventos()
         ]
 
+    # EXT.07.02 - Formato legible de reportes
     def reportes(self) -> dict[str, str]:
-        """Consulta los reportes disponibles en el sistema.
+        """Consulta y formatea los reportes del sistema.
 
         Returns:
-            Diccionario con el nombre y resultado textual
-            de cada reporte: conteo por estado, ingresos por
-            tipo, equipos más rentados y ticket promedio.
+            Diccionario con los resultados de los reportes
+            en un formato legible para la interfaz gráfica.
         """
+        estados = self._s.conteo_por_estado()
+        ingresos = self._s.ingresos_por_tipo()
+        top = self._s.top_equipos()
+
+        tipos = {
+            "CAM": "Cámaras",
+            "ILU": "Iluminación",
+            "AUD": "Audio",
+        }
+
+        nombres = {
+            equipo["clave"]: equipo["nombre"]
+            for equipo in self.equipos()
+        }
+
+        conteo_texto = "\n".join(
+            f"{estado.replace('_', ' ').capitalize()}: {cantidad}"
+            for estado, cantidad in estados.items()
+        )
+
+        ingresos_texto = "\n".join(
+            f"{tipos.get(tipo, tipo)}: ${importe:,.2f} MXN"
+            for tipo, importe in ingresos.items()
+        )
+
+        top_texto = "\n".join(
+            f"{clave} - {nombres.get(clave, clave)}: {dias} días"
+            for clave, dias in top
+        )
+
         return {
-            "Conteo por estado": str(self._s.conteo_por_estado()),
-            "Ingresos por tipo": str(self._s.ingresos_por_tipo()),
-            "Top equipos": str(self._s.top_equipos()),
-            "Ticket promedio": f"{self._s.ticket_promedio():.2f}",
+            "Conteo por estado": conteo_texto or "Sin rentas",
+            "Ingresos por tipo": ingresos_texto or "Sin ingresos",
+            "Top equipos": top_texto or "Sin equipos rentados",
+            "Ticket promedio": (
+                f"${self._s.ticket_promedio():,.2f} MXN"
+            ),
         }
 
     def pendientes(self) -> list[str]:

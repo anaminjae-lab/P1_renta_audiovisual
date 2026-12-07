@@ -130,12 +130,11 @@ Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;filas&nbsp;con&nbsp;la&nbsp;clave,&nbsp;productora,&nbsp;fecha,<br>
 &nbsp;&nbsp;&nbsp;&nbsp;estado,&nbsp;cantidad&nbsp;de&nbsp;líneas&nbsp;y&nbsp;total&nbsp;de&nbsp;cada&nbsp;renta.</span></dd></dl>
 
-<dl><dt><a name="Controlador-reportes"><strong>reportes</strong></a>(self) -&gt; dict[str, str]</dt><dd><span class="code">Consulta&nbsp;los&nbsp;reportes&nbsp;disponibles&nbsp;en&nbsp;el&nbsp;sistema.<br>
+<dl><dt><a name="Controlador-reportes"><strong>reportes</strong></a>(self) -&gt; dict[str, str]</dt><dd><span class="code">Consulta&nbsp;y&nbsp;formatea&nbsp;los&nbsp;reportes&nbsp;del&nbsp;sistema.<br>
 &nbsp;<br>
 Returns:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;el&nbsp;nombre&nbsp;y&nbsp;resultado&nbsp;textual<br>
-&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;cada&nbsp;reporte:&nbsp;conteo&nbsp;por&nbsp;estado,&nbsp;ingresos&nbsp;por<br>
-&nbsp;&nbsp;&nbsp;&nbsp;tipo,&nbsp;equipos&nbsp;más&nbsp;rentados&nbsp;y&nbsp;ticket&nbsp;promedio.</span></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;los&nbsp;resultados&nbsp;de&nbsp;los&nbsp;reportes<br>
+&nbsp;&nbsp;&nbsp;&nbsp;en&nbsp;un&nbsp;formato&nbsp;legible&nbsp;para&nbsp;la&nbsp;interfaz&nbsp;gráfica.</span></dd></dl>
 
 <dl><dt><a name="Controlador-revisar"><strong>revisar</strong></a>(self) -&gt; tuple[int, int]</dt><dd><span class="code">Solicita&nbsp;la&nbsp;revisión&nbsp;de&nbsp;rentas&nbsp;mediante&nbsp;el&nbsp;servicio.<br>
 &nbsp;<br>

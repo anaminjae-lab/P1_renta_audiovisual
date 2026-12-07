@@ -1399,8 +1399,9 @@ class VentanaPrincipal(tk.Tk):
         )
 
     # UI.09.1: construcción del panel de reportes.
+    # EXT.07.03 - Panel visual de reportes
     def _crear_panel_reportes(self) -> None:
-        """Construye el panel de consulta de reportes."""
+        """Construye el panel de reportes mediante secciones."""
         panel = self._paneles["Reportes"]
 
         ttk.Label(
@@ -1415,52 +1416,65 @@ class VentanaPrincipal(tk.Tk):
             command=self._actualizar_reportes,
         ).pack(pady=5)
 
-        contenedor = ttk.Frame(panel)
-        contenedor.pack(
-            fill="both", expand=True, padx=15, pady=15
+        self._contenedor_reportes = ttk.Frame(panel)
+        self._contenedor_reportes.pack(
+            fill="both",
+            expand=True,
+            padx=25,
+            pady=15,
         )
 
-        self._tabla_reportes = ttk.Treeview(
-            contenedor,
-            columns=("reporte", "resultado"),
-            show="headings",
-        )
+        for columna in range(2):
+            self._contenedor_reportes.columnconfigure(
+                columna, weight=1
+            )
 
-        self._tabla_reportes.heading(
-            "reporte", text="Reporte"
-        )
-        self._tabla_reportes.heading(
-            "resultado", text="Resultado"
-        )
-
-        self._tabla_reportes.column(
-            "reporte", width=250, anchor="w"
-        )
-        self._tabla_reportes.column(
-            "resultado", width=650, anchor="w"
-        )
-
-        self._tabla_reportes.pack(
-            fill="both", expand=True
-        )
+        for fila in range(2):
+            self._contenedor_reportes.rowconfigure(
+                fila, weight=1
+            )
 
         self._actualizar_reportes()
 
     # UI.09.2: consulta de reportes mediante el controlador.
+    # EXT.07.03 - Actualización visual de reportes
     def _actualizar_reportes(self) -> None:
-        """Consulta los reportes y actualiza su presentación."""
+        """Actualiza las secciones con los reportes del sistema."""
         reportes = self._controlador.reportes()
 
-        for elemento in self._tabla_reportes.get_children():
-            self._tabla_reportes.delete(elemento)
+        for elemento in self._contenedor_reportes.winfo_children():
+            elemento.destroy()
 
-        for nombre, resultado in reportes.items():
-            self._tabla_reportes.insert(
-                "",
-                "end",
-                values=(nombre, resultado),
+        for indice, (nombre, resultado) in enumerate(
+                reportes.items()
+        ):
+            seccion = ttk.LabelFrame(
+                self._contenedor_reportes,
+                text=nombre,
+                padding=20,
             )
 
+            seccion.grid(
+                row=indice // 2,
+                column=indice % 2,
+                sticky="nsew",
+                padx=10,
+                pady=10,
+            )
+
+            ttk.Label(
+                seccion,
+                text=resultado,
+                font=("Segoe UI", 13),
+                justify="left",
+                anchor="w",
+                wraplength=420,
+            ).pack(
+                fill="both",
+                expand=True,
+                padx=10,
+                pady=10,
+            )
 
     # UI.09.1: panel de consulta de eventos del sistema.
     # EXT.01.5: presentación del historial persistente.
