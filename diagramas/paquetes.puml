@@ -1,26 +1,67 @@
 @startuml paquetes
+
 skinparam dpi 150
 skinparam shadowing false
-title Renta de equipo audiovisual — paquetes y dependencias permitidas
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam defaultFontSize 14
+skinparam ArrowColor #2F4F6F
+skinparam packageBorderColor #2F4F6F
+
+top to bottom direction
+
+title Renta de equipo audiovisual - Diagrama de paquetes
+
 package "renta_audiovisual" {
-  package ui
-  package app
-  package servicio
-  package modelo
-  package funcional
-  package eventos
-  package concurrencia
-  package persistencia
+
+  package ui #FCEEF2
+  package app #FDF4E8
+  package servicio #EAF7F5
+  package modelo #F0F7FF
+  package funcional #F2F9F2
+  package eventos #FFF5E6
+  package concurrencia #FFF5E6
+  package persistencia #F5F0FF
+
 }
-ui ..> app : sólo importa app.controlador
+
+' Dependencias de la interfaz
+ui ..> app
+
+' Dependencias del controlador
 app ..> servicio
 app ..> modelo
+app ..> eventos
+
+' Dependencias de la fachada
 servicio ..> modelo
 servicio ..> eventos
 servicio ..> concurrencia
 servicio ..> persistencia
+
+' Dependencias del dominio
 funcional ..> modelo
 persistencia ..> modelo
-note bottom of persistencia : sqlite3 + pickle\n(únicos módulos con SQL)
-note right of ui : sin sqlite3, sin SQL,\nsin reglas de negocio
+
+note right of ui
+  Tkinter + ttk
+  Sin SQL
+  Sin reglas de negocio
+end note
+
+note right of app
+  Controlador
+  Comunicacion con el servicio
+  Recepcion de eventos
+end note
+
+note bottom of persistencia
+  SQLite y pickle
+  Repositorios
+  Historial de eventos
+  Transacciones y respaldo
+end note
+
 @enduml

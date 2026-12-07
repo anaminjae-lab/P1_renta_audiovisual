@@ -1,32 +1,47 @@
 @startuml clases
+
 skinparam classAttributeIconSize 0
 skinparam dpi 150
 skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam roundcorner 0
+skinparam defaultFontSize 13
+top to bottom direction
+
 skinparam class {
   BackgroundColor #FDFDFD
   BorderColor #2F4F6F
   ArrowColor #2F4F6F
 }
-hide empty members
-title Renta de equipo audiovisual — diagrama de clases (esqueleto: INCOMPLETO, debes actualizarlo)
 
-package modelo {
+hide empty members
+
+title Renta de equipo audiovisual - Diagrama de clases
+
+package modelo #F0F7FF {
+
   abstract class Tarifable <<ABC>> {
-    {static} MONEDA : str
-    {static} IVA : float
+    {static} MONEDA : str = MXN
+    {static} IVA : float = 0.16
     + cotizar(dias:int) : float
     + cotizar_con_iva(dias:int) : float
     # {abstract} _calcular(dias:int) : float
-    {static} + redondear(v:float) : float
-    {classifier} + moneda() : str
+    {static} + redondear(valor:float) : float
+    {static} + moneda() : str
   }
+
   class Clave {
     {static} - _contadores : dict
     {static} - _candado : Lock
-    {static} + es_valida(t:str) : bool
-    {classifier} + siguiente(prefijo:str) : str
-    {classifier} + registrar(clave:str)
+    + es_valida(texto:str) : bool
+    + siguiente(prefijo:str) : str
+    + registrar(clave:str)
+    + reiniciar()
   }
+
   abstract class Equipo {
     - __clave : str
     # _nombre : str
@@ -36,121 +51,341 @@ package modelo {
     + {abstract} valor_atributo() : int
     + recargo() : float
     + copiar() : Equipo
-    {static} + crear(prefijo, nombre, precio, valor, clave) : Equipo
+    {static} + crear(...) : Equipo
   }
+
   class Capacidad {
     + recargo() : float
     + etiquetas() : list[str]
   }
-  class Asegurable {
-    {static} RECARGO : float = ?
+
+  class Asegurable <<mixin>> {
+    {static} RECARGO : float = 0.10
+    + recargo() : float
   }
-  class Transportable {
-    {static} RECARGO : float = ?
+
+  class Transportable <<mixin>> {
+    {static} RECARGO : float = 0.05
+    + recargo() : float
   }
+
   class Camara <<CAM>> {
-    # _resolucion_mp : int  (8..100)
-    {static} ESCALA : int = ?
+    # _resolucion_mp : int
+    {static} ESCALA : int = 100
     + factor() : float
+    + valor_atributo() : int
   }
+
   class Iluminacion <<ILU>> {
-    # _potencia_w : int  (50..2000)
-    {static} ESCALA : int = ?
+    # _potencia_w : int
+    {static} ESCALA : int = 2000
     + factor() : float
+    + valor_atributo() : int
   }
+
   class Audio <<AUD>> {
-    # _canales : int  (1..32)
-    {static} ESCALA : int = ?
+    # _canales : int
+    {static} ESCALA : int = 32
     + factor() : float
-    + recargo() : float  ' colisión
+    + valor_atributo() : int
+    + recargo() : float
   }
 
   abstract class Nivel <<Singleton>> {
     {static} - _instancia : Nivel
     + __new__(cls) : Nivel
     + {abstract} descuento() : float
-    {static} + desde_nombre(n:str) : Nivel
+    + desde_nombre(nombre:str) : Nivel
   }
-  class Basico
-  class Plata
-  class Oro
-  class Productora <<PRD>> {
-    - __clave : str
-    # _nombre, _correo
-    {classifier} + desde_texto(t:str) : Productora
+
+  class Basico {
     + descuento() : float
   }
+
+  class Plata {
+    + descuento() : float
+  }
+
+  class Oro {
+    + descuento() : float
+  }
+
+  class Productora <<PRD>> {
+    - __clave : str
+    # _nombre : str
+    # _correo : str
+    + nivel : Nivel
+    + desde_texto(texto:str) : Productora
+    + descuento() : float
+  }
+
   class Renta <<REN>> {
     {static} TRANSICIONES : dict
     - __estado : str
     - __lineas : list[Linea]
     # _candado : Lock
     + alertada : bool
-    + agregar(equipo, dias) : Linea
+    + agregar(equipo, dias)
+    + cambiar_productora(productora)
+    + modificar_linea(indice, equipo, dias)
+    + eliminar_linea(indice)
     + cambiar_estado(nuevo:str)
-    + subtotal() / descuento() / total()
-    + __getstate__() / __setstate__()
+    + antiguedad(hoy:date)
+    + subtotal() : float
+    + descuento() : float
+    + total() : float
+    + __getstate__()
+    + __setstate__(estado)
   }
-  class "Renta.Linea" as Linea {
+
+  class "Renta.Linea" as Linea <<anidada>> {
     - __contenedora : Renta
     - __equipo : Equipo
     - __dias : int
     + importe() : float
   }
+
   class Inventario {
     - __equipos : dict[str, Equipo]
-    + agregar(*equipos) : int
-    + buscar(**criterios) : list
-    + ordenados(por, descendente) : list
-    + resumen_por_tipo() : dict
+    + agregar(*equipos)
+    + obtener(clave:str)
+    + quitar(clave:str)
+    + todos()
+    + buscar(**criterios)
+    + ordenados(por, descendente)
+    + resumen_por_tipo()
   }
-}
-package funcional {
-  class Regla {
-    + __call__(equipo) : bool
-    + y(o) / o(o) / negar() : Regla
-  }
-}
-package concurrencia {
-  abstract class TareaPeriodica {
-    - _alto : Event
-    + run() / detener()
-    + {abstract} ejecutar()
-  }
-}
-package servicio {
-  class ServicioRentas <<fachada>> {
-    {static} PLAZO = 3
-    + __enter__() / __exit__()
-    + revisar() : tuple[int,int]
-    + conteo_por_estado() / ingresos_por_tipo() / top_equipos()
-  }
-  class "ServicioRentas.Monitor" as Monitor
-}
-package eventos {
-  abstract class Oyente {
-    + {abstract} notificar(e, d)
+
+  class Acumulador <<local>> {
+    + sumar(tipo:str)
   }
 }
 
+package funcional #F2F9F2 {
+
+  class Regla {
+    + __call__(equipo) : bool
+    + y(otra) : Regla
+    + o(otra) : Regla
+    + negar() : Regla
+  }
+}
+
+package concurrencia #FFF5E6 {
+
+  abstract class TareaPeriodica {
+    - _alto : Event
+    + run()
+    + detener()
+    + {abstract} ejecutar()
+  }
+}
+
+package eventos #FFF5E6 {
+
+  abstract class Oyente {
+    + {abstract} notificar(evento, detalle)
+  }
+
+  class OyenteMemoria {
+    + notificar(evento, detalle)
+  }
+
+  class OyenteCola {
+    + notificar(evento, detalle)
+    + pendientes()
+  }
+}
+
+package persistencia #F5F0FF {
+
+  abstract class "Repositorio<T>" as Repositorio {
+    + {abstract} guardar(objeto:T)
+    + {abstract} obtener(clave:str)
+    + {abstract} todos()
+    # {abstract} _mapear(fila)
+  }
+
+  class RepositorioEquipo {
+    + guardar(objeto)
+    + guardar_varios(objetos)
+    + obtener(clave)
+    + todos()
+    + tiene_rentas(clave)
+    + eliminar(clave)
+  }
+
+  class RepositorioProductora {
+    + guardar(objeto)
+    + obtener(clave)
+    + todos()
+    + tiene_rentas(clave)
+    + eliminar(clave)
+  }
+
+  class RepositorioRenta {
+    + guardar(objeto)
+    + obtener(clave)
+    + todos()
+    + eliminar(clave)
+  }
+
+  class RepositorioEvento {
+    + guardar(evento, detalle)
+    + todos()
+  }
+}
+
+package servicio #EAF7F5 {
+
+  class ServicioRentas <<fachada>> {
+    {static} PLAZO : int = 3
+    + __enter__()
+    + __exit__(...)
+    + registrar_equipo(...)
+    + modificar_equipo(...)
+    + eliminar_equipo(...)
+    + registrar_productora(...)
+    + modificar_productora(...)
+    + eliminar_productora(...)
+    + productoras()
+    + abrir(...)
+    + modificar_renta(...)
+    + eliminar_renta(...)
+    + agregar_linea(...)
+    + modificar_linea(...)
+    + eliminar_linea(...)
+    + lineas_renta(...)
+    + cambiar_estado(...)
+    + rentas(...)
+    + revisar()
+    + iniciar_monitor(...)
+    + detener_monitor()
+    + suscribir(oyente)
+    + historial_eventos()
+    + respaldar(ruta)
+    + conteo_por_estado()
+    + ingresos_por_tipo()
+    + top_equipos()
+    + ticket_promedio()
+  }
+
+  class "ServicioRentas.Monitor" as Monitor <<anidada>> {
+    + ejecutar()
+  }
+}
+
+package app #FDF4E8 {
+
+  class Controlador {
+    + equipos()
+    + productoras()
+    + rentas()
+    + alta_equipo(...)
+    + modificar_equipo(...)
+    + eliminar_equipo(...)
+    + alta_productora(...)
+    + modificar_productora(...)
+    + eliminar_productora(...)
+    + abrir(...)
+    + modificar_renta(...)
+    + eliminar_renta(...)
+    + agregar(...)
+    + modificar_linea(...)
+    + eliminar_linea(...)
+    + lineas(...)
+    + cambiar(...)
+    + revisar()
+    + reportes()
+    + historial_eventos()
+    + pendientes()
+  }
+}
+
+package ui #FCEEF2 {
+
+  class VentanaPrincipal <<Tk>> {
+    # _crear_componentes()
+    # _crear_panel_equipos()
+    # _crear_panel_productoras()
+    # _crear_panel_rentas()
+    # _administrar_lineas()
+    # _crear_panel_reportes()
+    # _crear_panel_eventos()
+    # _sondear_eventos()
+    + destroy()
+  }
+}
+
+' Herencia y capacidades
+
 Tarifable <|-- Equipo
+
 Capacidad <|-- Asegurable
 Capacidad <|-- Transportable
+
 Equipo <|-- Camara
 Equipo <|-- Iluminacion
 Equipo <|-- Audio
+
+Asegurable <|-- Camara
+Asegurable <|-- Audio
+
+Transportable <|-- Iluminacion
+Transportable <|-- Audio
+
 Nivel <|-- Basico
 Nivel <|-- Plata
 Nivel <|-- Oro
+
+' Relaciones del modelo
+
 Productora --> "1" Nivel
 Renta --> "1" Productora
+Renta "1" *-- "0..*" Linea
 Linea --> "1" Equipo
 Inventario o-- "0..*" Equipo
+Inventario ..> Acumulador
 Equipo ..> Clave
-TareaPeriodica <|-- Monitor
-Monitor --> ServicioRentas : servicio
-ServicioRentas --> Inventario
-ServicioRentas --> "0..*" Oyente
+Productora ..> Clave
+Renta ..> Clave
 Regla ..> Equipo
-note "Faltan: capacidades de cada subtipo,\nrelación transacción–línea y anidamiento\ndel monitor. Complétalos en tu entrega." as N1
+
+' Persistencia
+
+Repositorio <|-- RepositorioEquipo
+Repositorio <|-- RepositorioProductora
+Repositorio <|-- RepositorioRenta
+
+RepositorioEquipo ..> Equipo
+RepositorioProductora ..> Productora
+RepositorioRenta ..> Renta
+
+RepositorioRenta --> RepositorioEquipo
+RepositorioRenta --> RepositorioProductora
+
+' Concurrencia y eventos
+
+TareaPeriodica <|-- Monitor
+Oyente <|-- OyenteMemoria
+Oyente <|-- OyenteCola
+
+ServicioRentas *-- "0..1" Monitor
+Monitor --> ServicioRentas : servicio
+ServicioRentas --> "0..*" Oyente
+
+' Fachada y repositorios
+
+ServicioRentas --> Inventario
+ServicioRentas --> RepositorioEquipo
+ServicioRentas --> RepositorioProductora
+ServicioRentas --> RepositorioRenta
+ServicioRentas --> RepositorioEvento
+
+' Controlador e interfaz
+
+VentanaPrincipal --> Controlador
+Controlador --> ServicioRentas
+Controlador *-- OyenteCola
+
 @enduml

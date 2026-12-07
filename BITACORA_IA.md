@@ -53,7 +53,9 @@ y cómo lo comprobaste. Sin bitácora, todo código se considera no declarado.
 | 43 | 2026-12-06 | UI | ChatGPT | Integración de los reportes del grupo E16 en la interfaz gráfica. | Acepté reutilizar Controlador.reportes() y presentar sus resultados mediante una tabla actualizable, sin duplicar los cálculos del servicio. | 9 comprobaciones satisfactorias y visualización de los cuatro reportes del sistema. |
 | 44 | 2026-12-06 | UI | ChatGPT | Integración de eventos, monitor automático, concurrencia y acceso a SQLite desde la interfaz gráfica. | Acepté utilizar OyenteCola, sondeo mediante after() cada 500 ms e iniciar el monitor durante el ciclo de vida del controlador. | 22 comprobaciones satisfactorias correspondientes a UI.09.2 y UI.09.3, incluyendo cancelaciones, alertas, ausencia de duplicados y cierre correcto de recursos. |
 | 45 | 2026-12-06 | UI | ChatGPT | Auditoría de docstrings, generación de Pydoc HTML y validación general de la interfaz gráfica. | Acepté completar los 11 docstrings faltantes del controlador, actualizar la documentación HTML y eliminar un archivo duplicado después de verificar su hash SHA256. | Cero docstrings faltantes en los tres archivos auditados, 28 archivos HTML organizados, Ruff sin errores, Mypy estricto sin errores en 25 archivos y 14 pruebas aprobadas en 0.49 segundos. |
-
+| 46 | 2026-12-06 | EXT.01 | ChatGPT | Implementación de la persistencia del historial de eventos mediante SQLite e integración con el servicio, el controlador y la interfaz gráfica. | Acepté almacenar las notificaciones para conservar el historial después de cerrar la aplicación, manteniendo la comunicación entre el monitor y la interfaz mediante una cola. | 41 comprobaciones satisfactorias, incluyendo persistencia, ejecución del monitor, cancelaciones y alertas sin duplicados. |
+| 47 | 2026-12-06 | EXT.02–06 | ChatGPT | Ampliación de las operaciones CRUD de equipos, productoras, rentas y líneas, con validaciones de integridad y documentación. | Acepté proteger los registros asociados a transacciones, restringir las modificaciones según el estado de la renta y conservar las pruebas originales del profesor. | 94 comprobaciones satisfactorias. Ruff sin errores, mypy estricto sin errores en 25 archivos, 14 pruebas de aceptación aprobadas y 289 definiciones documentadas. |
+| 48 | 2026-12-07 | EXT.07 y entregables | ChatGPT | Mejora de la presentación de reportes, actualización de diagramas UML y apoyo en la preparación del README. | Acepté mejorar la presentación de los resultados sin modificar sus cálculos, actualizar los diagramas conforme a las implementaciones y documentar las extensiones y sus limitaciones. | Visualización de los cuatro reportes, comprobación de persistencia, generación de tres diagramas UML y capturas de la interfaz. |
 
 ## 2. Contraejemplos: errores del LLM que detectaste (mínimo 3)
 
@@ -73,10 +75,15 @@ colisión, descuentos, transiciones, tabla `lineas`): procedimiento seguido y pr
 
 | Elemento | Hipótesis | Ejemplos usados | Resultado de la prueba |
 |---|---|---|---|
-| | | | |
+| Determinar el descuento para el nivel BASICO. | Al observar el total y el subtotal nos podemos dar una idea de que no hubo descuento para este NIVEL simplemente porque sigue siendo la misma cantidad el subtotal y el total.| El PDF nos da de ejemplo para el nivel básico un subtotal de $2000 y un total de $2000, podemos verificar el resultado de 0 con una regla de 3 aunque intuimos que saldrá 0%.| El resultado da 0%|
+| Determinar el descuento para el nivel PLATA.| En el nivel PLATA se ve un descuento de 100 pesos sobre 2000 que sería el subtotal y el total a pagar serían 1900. Básicamente una resta de 2000 - 1900 = 100| Para saber el % que se descontará, simplemente aplicamos una regla de 3 en donde dividimos (100/2000) * 100 lo cual nos dará un resultado de 5 %.| El resultado es 5%|
+| Determinar el descuento para el nivel ORO.| Para el nivel ORO también aplicamos una resta del subtotal con el total, para determinar cuánto sería de descuento con una regla de 3 como en las anteriores deducciones. | Aplicamos la regla de 3 en donde dividimos (200/2000) * 100 lo cual nos dará un resultado de 10%. | El resultado es 10% |
+| Determinar los decimales a utilizar en nuestras implementaciones. | Para calcular los descuentos de los 3 niveles, solo debemos recorrer el punto decimal porque es por cada 100, o como nos explicaron en primaria 2 ceros del 100 se recorren. | Recorrimos el punto decimal dos ceros a cada resultado de las reglas de 3 aplicadas.| 0.0, 0.05 y 0.10 |
+
+Con la información que proporcionó el PDF.
 
 ## 4. Declaración
 
 Declaro que puedo explicar y modificar, sin asistencia, cada línea de este repositorio.
 
-Nombre: ______________________  Número de control: ____________  Fecha: __________
+Nombre: Ana Betsabe Rodriguez Lazaro  Número de control: M14011115  Fecha: 07/12/2026

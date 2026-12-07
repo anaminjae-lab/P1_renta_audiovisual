@@ -1,0 +1,44 @@
+@startuml estados
+
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 14
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam ArrowColor #2F4F6F
+skinparam stateBorderColor #2F4F6F
+
+title Renta de equipo audiovisual - Diagrama de estados
+
+state ABIERTA #DCEBFF
+state EN_CURSO #FFF2CC
+state CERRADA #D5EED8
+state CANCELADA #F8D7DA
+
+[*] --> ABIERTA : Abrir renta
+
+ABIERTA --> EN_CURSO : Iniciar renta
+ABIERTA --> CANCELADA : Cancelar renta
+EN_CURSO --> CERRADA : Cerrar renta
+EN_CURSO --> CANCELADA : Cancelar renta
+
+CERRADA --> [*]
+CANCELADA --> [*]
+
+note left of ABIERTA
+  Monitor R1:
+  Sin lineas y antiguedad >= 1 dia.
+  Cancelacion automatica.
+  Evento: CANCELACION.
+end note
+
+note right of EN_CURSO
+  Monitor R2:
+  Antiguedad > 3 dias.
+  Emite una sola ALERTA.
+  Conserva el estado EN_CURSO.
+  Persiste el indicador alertada.
+end note
+
+@enduml
