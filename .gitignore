@@ -6,3 +6,8 @@ __pycache__/
 .ruff_cache/
 *.pkl
 .idea/
+# Entorno virtual de Python 3.13
+.venv313/
+
+# Archivo local de diferencias de Git
+/c

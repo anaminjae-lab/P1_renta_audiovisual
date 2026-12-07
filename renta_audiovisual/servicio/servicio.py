@@ -21,6 +21,7 @@ from ..persistencia import respaldo
 from ..persistencia.conexion import abrir
 from ..persistencia.repositorios import (
     RepositorioEquipo,
+    RepositorioEvento,
     RepositorioProductora,
     RepositorioRenta,
 )
@@ -94,6 +95,8 @@ class ServicioRentas:
         try:
             self._repo_equipos = RepositorioEquipo(self._con)
             self._repo_productoras = RepositorioProductora(self._con)
+            # EXT.01.3: inicialización del repositorio de eventos.
+            self._repo_eventos = RepositorioEvento(self._con)
             self._repo_rentas = RepositorioRenta(
                 self._con,
                 self._repo_equipos,
@@ -152,22 +155,35 @@ class ServicioRentas:
         #raise NotImplementedError
 
     def _emitir(self, evento: str, detalle: str) -> None:
-        """Distribuye un evento entre los oyentes registrados.
+        """Persiste un evento y lo distribuye entre los oyentes.
 
         Args:
             evento: Tipo de evento generado por el servicio.
             detalle: Información asociada al evento.
 
-        Obtiene una copia de los oyentes bajo sincronización
-        y realiza las notificaciones fuera de la sección crítica.
+        Almacena el evento y obtiene una copia de los oyentes
+        bajo sincronización. Las notificaciones se realizan
+        fuera de la sección crítica.
         """
         # TODO E15: implementar `ServicioRentas._emitir`
+        # EXT.01.3: persistencia del evento antes de notificar.
         with self._candado:
+            self._repo_eventos.guardar(evento, detalle)
             oyentes = tuple(self._oyentes)
 
         for oyente in oyentes:
             oyente.notificar(evento, detalle)
         #raise NotImplementedError
+    # EXT.01.3: consulta del historial persistente de eventos.
+    def historial_eventos(self) -> list[tuple[str, str, str]]:
+        """Recupera los eventos históricos almacenados en SQLite.
+
+        Returns:
+            Lista de tuplas con fecha, tipo y detalle del evento,
+            ordenadas por su registro.
+        """
+        with self._candado:
+            return self._repo_eventos.todos()
 
     # ---------------------------------------------------------------- casos de uso
     def registrar_equipo(self, equipo: Equipo) -> None:

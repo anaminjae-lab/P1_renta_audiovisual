@@ -40,6 +40,12 @@ Referencias:&nbsp;jerarquia06.py&nbsp;(contrato&nbsp;abstracto),&nbsp;elemento.p
 </dd>
 </dl>
 </dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.persistencia.repositorios.html#RepositorioEvento">RepositorioEvento</a>
+</dt></dl>
+</dd>
 <dt class="heading-text"><a href="typing.html#Generic">typing.Generic</a>(<a href="builtins.html#object">builtins.object</a>)
 </dt><dd>
 <dl>
@@ -211,6 +217,38 @@ classes&nbsp;in&nbsp;the&nbsp;first&nbsp;place&nbsp;with&nbsp;`class&nbsp;Foo[T]
 
 <dl><dt><a name="RepositorioEquipo-__init_subclass__"><strong>__init_subclass__</strong></a>(...)</dt><dd><span class="code">Function&nbsp;to&nbsp;initialize&nbsp;subclasses.</span></dd></dl>
 
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="RepositorioEvento">class <strong>RepositorioEvento</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#RepositorioEvento">RepositorioEvento</a>(con:&nbsp;sqlite3.Connection)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Gestiona&nbsp;el&nbsp;almacenamiento&nbsp;y&nbsp;consulta&nbsp;de&nbsp;eventos&nbsp;históricos.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="RepositorioEvento-__init__"><strong>__init__</strong></a>(self, con: sqlite3.Connection) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;repositorio&nbsp;con&nbsp;una&nbsp;conexión&nbsp;activa.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEvento-guardar"><strong>guardar</strong></a>(self, evento: str, detalle: str) -&gt; None</dt><dd><span class="code">Registra&nbsp;un&nbsp;evento&nbsp;con&nbsp;su&nbsp;fecha&nbsp;y&nbsp;hora&nbsp;de&nbsp;ocurrencia.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;evento:&nbsp;Tipo&nbsp;de&nbsp;evento&nbsp;generado.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;detalle:&nbsp;Descripción&nbsp;de&nbsp;la&nbsp;operación&nbsp;realizada.</span></dd></dl>
+
+<dl><dt><a name="RepositorioEvento-todos"><strong>todos</strong></a>(self) -&gt; list[tuple[str, str, str]]</dt><dd><span class="code">Recupera&nbsp;el&nbsp;historial&nbsp;de&nbsp;eventos&nbsp;en&nbsp;orden&nbsp;de&nbsp;registro.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;tuplas&nbsp;con&nbsp;fecha,&nbsp;evento&nbsp;y&nbsp;detalle.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
 </td></tr></table> <p>
 <table class="section">
 <tr class="decor title-decor heading-text">

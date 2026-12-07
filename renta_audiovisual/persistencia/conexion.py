@@ -43,6 +43,25 @@ CREATE TABLE IF NOT EXISTS lineas (
     dias    INTEGER NOT NULL
             CHECK (typeof(dias) = 'integer' AND dias >= 1)
 );
+
+CREATE TABLE IF NOT EXISTS lineas (
+    id      INTEGER PRIMARY KEY,
+    renta   TEXT NOT NULL REFERENCES rentas(clave)
+            ON DELETE CASCADE,
+    equipo  TEXT NOT NULL REFERENCES equipos(clave)
+            ON DELETE RESTRICT,
+    dias    INTEGER NOT NULL
+            CHECK (typeof(dias) = 'integer' AND dias >= 1)
+);
+
+-- EXT.01.1: persistencia del historial de eventos.
+CREATE TABLE IF NOT EXISTS eventos (
+    id          INTEGER PRIMARY KEY,
+    fecha_hora  TEXT NOT NULL,
+    evento      TEXT NOT NULL
+                CHECK (length(trim(evento)) > 0),
+    detalle     TEXT NOT NULL
+);
 """
 
 

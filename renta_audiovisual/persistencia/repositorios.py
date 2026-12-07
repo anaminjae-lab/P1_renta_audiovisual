@@ -6,7 +6,7 @@ Referencias: jerarquia06.py (contrato abstracto), elemento.py
 
 import sqlite3
 from abc import ABC, abstractmethod
-from datetime import date
+from datetime import date, datetime
 
 from ..modelo.actor import Nivel, Productora
 from ..modelo.elemento import Equipo
@@ -393,3 +393,50 @@ class RepositorioRenta(Repositorio[Renta]):
 
         return renta
         #raise NotImplementedError
+
+# EXT.01.2: repositorio del historial de eventos.
+class RepositorioEvento:
+        """Gestiona el almacenamiento y consulta de eventos históricos."""
+
+        def __init__(self, con: sqlite3.Connection) -> None:
+            """Inicializa el repositorio con una conexión activa."""
+            self._con = con
+
+        def guardar(self, evento: str, detalle: str) -> None:
+            """Registra un evento con su fecha y hora de ocurrencia.
+
+            Args:
+                evento: Tipo de evento generado.
+                detalle: Descripción de la operación realizada.
+            """
+            fecha_hora = datetime.now().astimezone().isoformat(
+                timespec="seconds"
+            )
+
+            with transaccion(self._con) as con:
+                con.execute(
+                    "INSERT INTO eventos "
+                    "(fecha_hora, evento, detalle) "
+                    "VALUES (?, ?, ?)",
+                    (fecha_hora, evento, detalle),
+                )
+
+        def todos(self) -> list[tuple[str, str, str]]:
+            """Recupera el historial de eventos en orden de registro.
+
+            Returns:
+                Lista de tuplas con fecha, evento y detalle.
+            """
+            filas = self._con.execute(
+                "SELECT fecha_hora, evento, detalle "
+                "FROM eventos ORDER BY id"
+            ).fetchall()
+
+            return [
+                (
+                    str(fila["fecha_hora"]),
+                    str(fila["evento"]),
+                    str(fila["detalle"]),
+                )
+                for fila in filas
+            ]

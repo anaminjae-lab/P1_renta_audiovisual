@@ -4,6 +4,8 @@ La UI (escritorio o web) SÓLO importa este módulo: recibe y entrega tipos
 simples (``str``, ``int``, ``float``, ``dict``) y nunca toca ``sqlite3``.
 """
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date, timedelta
 
 from ..eventos.oyentes import OyenteCola
@@ -25,11 +27,18 @@ class Controlador:
     """Adaptador de la UI: traduce eventos de interfaz a casos de uso."""
 
     def __init__(self, servicio: ServicioRentas) -> None:
+        """Inicializa el controlador asociado al servicio de rentas."""
         self._s = servicio
         self.eventos = OyenteCola()
         servicio.suscribir(self.eventos)
 
     def equipos(self) -> list[Fila]:
+        """Consulta los equipos registrados en el catálogo.
+
+        Returns:
+            Lista de filas con los datos de los equipos para
+            su presentación en la interfaz de usuario.
+        """
         return [
             {
                 "clave": e.clave,
@@ -42,12 +51,23 @@ class Controlador:
         ]
 
     def productoras(self) -> list[Fila]:
+        """Consulta las productoras registradas en el sistema.
+
+        Returns:
+            Lista de filas con los datos de las productoras.
+        """
         return [
             {"clave": a.clave, "nombre": a.nombre, "correo": a.correo, "nivel": str(a.nivel)}
             for a in self._s.productoras()
         ]
 
     def rentas(self) -> list[Fila]:
+        """Consulta las rentas registradas mediante el servicio.
+
+        Returns:
+            Lista de filas con la clave, productora, fecha,
+            estado, cantidad de líneas y total de cada renta.
+        """
         return [
             {
                 "clave": t.clave,
@@ -61,28 +81,99 @@ class Controlador:
         ]
 
     def alta_equipo(self, tipo: str, nombre: str, precio: float, valor: int) -> str:
+        """Crea y registra un equipo audiovisual.
+
+        Args:
+            tipo: Tipo de equipo audiovisual.
+            nombre: Nombre del equipo.
+            precio: Precio base del equipo.
+            valor: Valor del atributo específico del subtipo.
+
+        Returns:
+            Clave del equipo registrado.
+        """
         e = Equipo.crear(tipo, nombre, precio, valor)
         self._s.registrar_equipo(e)
         return e.clave
 
     def alta_productora(self, nombre: str, correo: str, nivel: str) -> str:
+        """Crea y registra una productora mediante el servicio.
+
+        Args:
+            nombre: Nombre de la productora.
+            correo: Correo electrónico de contacto.
+            nivel: Nombre del nivel de la productora.
+
+        Returns:
+            Clave de la productora registrada.
+        """
         a = Productora(nombre, correo, Nivel.desde_nombre(nivel))
         self._s.registrar_productora(a)
         return a.clave
 
     def abrir(self, clave_productora: str) -> str:
+        """Abre una renta asociada a una productora.
+
+        Args:
+            clave_productora: Clave de la productora registrada.
+
+        Returns:
+            Clave de la renta abierta.
+        """
         return self._s.abrir(clave_productora).clave
 
     def agregar(self, clave_renta: str, clave_equipo: str, dias: int) -> None:
+        """Agrega una línea de equipo a una renta.
+
+        Args:
+            clave_renta: Clave de la renta.
+            clave_equipo: Clave del equipo audiovisual.
+            dias: Cantidad de días de alquiler.
+        """
         self._s.agregar_linea(clave_renta, clave_equipo, dias)
 
     def cambiar(self, clave_renta: str, estado: str) -> None:
+        """Solicita un cambio de estado de una renta.
+
+        Args:
+            clave_renta: Clave de la renta.
+            estado: Nuevo estado solicitado.
+        """
         self._s.cambiar_estado(clave_renta, estado)
 
     def revisar(self) -> tuple[int, int]:
+        """Solicita la revisión de rentas mediante el servicio.
+
+        Returns:
+            Tupla con la cantidad de rentas canceladas y
+            alertas emitidas, respectivamente.
+        """
         return self._s.revisar()
+    # EXT.01.4: consulta del historial persistente.
+    def historial_eventos(self) -> list[Fila]:
+        """Devuelve el historial de eventos para la interfaz.
+
+        Returns:
+            Lista de diccionarios con fecha, evento y detalle.
+        """
+        return [
+            {
+                "fecha_hora": fecha_hora,
+                "evento": evento,
+                "detalle": detalle,
+            }
+            for fecha_hora, evento, detalle
+            in self._s.historial_eventos()
+        ]
 
     def reportes(self) -> dict[str, str]:
+        """Consulta los reportes disponibles en el sistema.
+
+        Returns:
+            Diccionario con el nombre y resultado textual
+            de cada reporte: conteo por estado, ingresos por
+            tipo, equipos más rentados y ticket promedio.
+        """
         return {
             "Conteo por estado": str(self._s.conteo_por_estado()),
             "Ingresos por tipo": str(self._s.ingresos_por_tipo()),
@@ -133,3 +224,28 @@ def poblar_demo(servicio: ServicioRentas) -> None:
 def reloj_demo() -> date:
     """Reloj de ejemplo desplazado; útil para observar el monitor en la UI."""
     return date.today() + timedelta(days=ServicioRentas.PLAZO + 1)
+
+# UI.03: gestión del ciclo de vida de la aplicación gráfica.
+@contextmanager
+def abrir_controlador(
+    ruta_bd: str = "datos.db",
+) -> Iterator[Controlador]:
+    """Proporciona un controlador con el servicio y monitor activos.
+
+    Args:
+        ruta_bd: Ruta de la base de datos SQLite.
+
+    Yields:
+        Controlador conectado al servicio de rentas.
+
+    Inicia el monitor después de suscribir el oyente de eventos.
+    Al finalizar el contexto, el servicio detiene el monitor
+    y cierra la conexión SQLite.
+    """
+    with ServicioRentas(ruta_bd) as servicio:
+        controlador = Controlador(servicio)
+
+        # UI.09.2: inicio automático del monitor de rentas.
+        servicio.iniciar_monitor()
+
+        yield controlador

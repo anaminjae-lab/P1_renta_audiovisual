@@ -43,7 +43,7 @@ Referencias:&nbsp;p23_contexto3.py&nbsp;(``__enter__``/``__exit__``),&nbsp;jerar
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
 <td class="decor title-decor" colspan=2><span class="code"><a href="#ServicioRentas">ServicioRentas</a>(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;str&nbsp;=&nbsp;':memory:',<br>
-&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFE90D1C5B0&amp;gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reloj:&nbsp;collections.abc.Callable[[],&nbsp;datetime.date]&nbsp;=&nbsp;&amp;lt;built-in&nbsp;method&nbsp;today&nbsp;of&nbsp;type&nbsp;<a href="builtins.html#object">object</a>&nbsp;at&nbsp;0x00007FFEA0C7C5B0&amp;gt;<br>
 )&nbsp;-&amp;gt;&nbsp;None<br>
 &nbsp;<br>
 Fachada:&nbsp;casos&nbsp;de&nbsp;uso,&nbsp;eventos,&nbsp;monitor&nbsp;y&nbsp;reportes.<br>&nbsp;</span></td></tr>
@@ -80,7 +80,7 @@ Raises:<br>
 <dl><dt><a name="ServicioRentas-__init__"><strong>__init__</strong></a>(
     self,
     ruta_bd: str = ':memory:',
-    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFE90D1C5B0&gt;
+    reloj: collections.abc.Callable[[], datetime.date] = &lt;built-in method today of type object at 0x00007FFEA0C7C5B0&gt;
 ) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;la&nbsp;fachada&nbsp;del&nbsp;dominio&nbsp;y&nbsp;sus&nbsp;recursos&nbsp;en&nbsp;memoria.<br>
 &nbsp;<br>
 Args:<br>
@@ -153,6 +153,12 @@ Returns:<br>
 &nbsp;<br>
 Espera&nbsp;su&nbsp;finalización&nbsp;sin&nbsp;mantener&nbsp;adquirido&nbsp;el&nbsp;candado<br>
 del&nbsp;servicio&nbsp;y&nbsp;libera&nbsp;la&nbsp;referencia&nbsp;al&nbsp;hilo&nbsp;terminado.</span></dd></dl>
+
+<dl><dt><a name="ServicioRentas-historial_eventos"><strong>historial_eventos</strong></a>(self) -&gt; list[tuple[str, str, str]]</dt><dd><span class="code">Recupera&nbsp;los&nbsp;eventos&nbsp;históricos&nbsp;almacenados&nbsp;en&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;tuplas&nbsp;con&nbsp;fecha,&nbsp;tipo&nbsp;y&nbsp;detalle&nbsp;del&nbsp;evento,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ordenadas&nbsp;por&nbsp;su&nbsp;registro.</span></dd></dl>
 
 <dl><dt><a name="ServicioRentas-ingresos_por_tipo"><strong>ingresos_por_tipo</strong></a>(self) -&gt; dict[str, float]</dt><dd><span class="code">Calcula&nbsp;los&nbsp;ingresos&nbsp;de&nbsp;rentas&nbsp;cerradas&nbsp;por&nbsp;tipo&nbsp;de&nbsp;equipo.<br>
 &nbsp;<br>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module renta_audiovisual.app.controlador</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="renta_audiovisual.html" class="white">renta_audiovisual</a>.<a href="renta_audiovisual.app.html" class="white">app</a>.controlador</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///C:/users/minja/onedrive/documents/proyecto%20python/p1_renta_audiovisual/renta_audiovisual/app/controlador.py">c:\users\minja\onedrive\documents\proyecto python\p1_renta_audiovisual\renta_audiovisual\app\controlador.py</a></td></tr></table>
+    <p><span class="code">Capa&nbsp;de&nbsp;aplicación:&nbsp;puerto&nbsp;único&nbsp;entre&nbsp;la&nbsp;UI&nbsp;y&nbsp;el&nbsp;servicio.<br>
+&nbsp;<br>
+La&nbsp;UI&nbsp;(escritorio&nbsp;o&nbsp;web)&nbsp;SÓLO&nbsp;importa&nbsp;este&nbsp;módulo:&nbsp;recibe&nbsp;y&nbsp;entrega&nbsp;tipos<br>
+simples&nbsp;(``str``,&nbsp;``int``,&nbsp;``float``,&nbsp;``dict``)&nbsp;y&nbsp;nunca&nbsp;toca&nbsp;``sqlite3``.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="renta_audiovisual.app.controlador.html#Controlador">Controlador</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Controlador">class <strong>Controlador</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Controlador">Controlador</a>(servicio:&nbsp;renta_audiovisual.servicio.servicio.ServicioRentas)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Adaptador&nbsp;de&nbsp;la&nbsp;UI:&nbsp;traduce&nbsp;eventos&nbsp;de&nbsp;interfaz&nbsp;a&nbsp;casos&nbsp;de&nbsp;uso.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Controlador-__init__"><strong>__init__</strong></a>(self, servicio: renta_audiovisual.servicio.servicio.ServicioRentas) -&gt; None</dt><dd><span class="code">Inicializa&nbsp;el&nbsp;controlador&nbsp;asociado&nbsp;al&nbsp;servicio&nbsp;de&nbsp;rentas.</span></dd></dl>
+
+<dl><dt><a name="Controlador-abrir"><strong>abrir</strong></a>(self, clave_productora: str) -&gt; str</dt><dd><span class="code">Abre&nbsp;una&nbsp;renta&nbsp;asociada&nbsp;a&nbsp;una&nbsp;productora.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_productora:&nbsp;Clave&nbsp;de&nbsp;la&nbsp;productora&nbsp;registrada.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;de&nbsp;la&nbsp;renta&nbsp;abierta.</span></dd></dl>
+
+<dl><dt><a name="Controlador-agregar"><strong>agregar</strong></a>(self, clave_renta: str, clave_equipo: str, dias: int) -&gt; None</dt><dd><span class="code">Agrega&nbsp;una&nbsp;línea&nbsp;de&nbsp;equipo&nbsp;a&nbsp;una&nbsp;renta.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_renta:&nbsp;Clave&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_equipo:&nbsp;Clave&nbsp;del&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dias:&nbsp;Cantidad&nbsp;de&nbsp;días&nbsp;de&nbsp;alquiler.</span></dd></dl>
+
+<dl><dt><a name="Controlador-alta_equipo"><strong>alta_equipo</strong></a>(self, tipo: str, nombre: str, precio: float, valor: int) -&gt; str</dt><dd><span class="code">Crea&nbsp;y&nbsp;registra&nbsp;un&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tipo:&nbsp;Tipo&nbsp;de&nbsp;equipo&nbsp;audiovisual.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;Nombre&nbsp;del&nbsp;equipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;precio:&nbsp;Precio&nbsp;base&nbsp;del&nbsp;equipo.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor:&nbsp;Valor&nbsp;del&nbsp;atributo&nbsp;específico&nbsp;del&nbsp;subtipo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;del&nbsp;equipo&nbsp;registrado.</span></dd></dl>
+
+<dl><dt><a name="Controlador-alta_productora"><strong>alta_productora</strong></a>(self, nombre: str, correo: str, nivel: str) -&gt; str</dt><dd><span class="code">Crea&nbsp;y&nbsp;registra&nbsp;una&nbsp;productora&nbsp;mediante&nbsp;el&nbsp;servicio.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nombre:&nbsp;Nombre&nbsp;de&nbsp;la&nbsp;productora.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;correo:&nbsp;Correo&nbsp;electrónico&nbsp;de&nbsp;contacto.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nivel:&nbsp;Nombre&nbsp;del&nbsp;nivel&nbsp;de&nbsp;la&nbsp;productora.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Clave&nbsp;de&nbsp;la&nbsp;productora&nbsp;registrada.</span></dd></dl>
+
+<dl><dt><a name="Controlador-cambiar"><strong>cambiar</strong></a>(self, clave_renta: str, estado: str) -&gt; None</dt><dd><span class="code">Solicita&nbsp;un&nbsp;cambio&nbsp;de&nbsp;estado&nbsp;de&nbsp;una&nbsp;renta.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;clave_renta:&nbsp;Clave&nbsp;de&nbsp;la&nbsp;renta.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado:&nbsp;Nuevo&nbsp;estado&nbsp;solicitado.</span></dd></dl>
+
+<dl><dt><a name="Controlador-equipos"><strong>equipos</strong></a>(self) -&gt; list[dict[str, str]]</dt><dd><span class="code">Consulta&nbsp;los&nbsp;equipos&nbsp;registrados&nbsp;en&nbsp;el&nbsp;catálogo.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;filas&nbsp;con&nbsp;los&nbsp;datos&nbsp;de&nbsp;los&nbsp;equipos&nbsp;para<br>
+&nbsp;&nbsp;&nbsp;&nbsp;su&nbsp;presentación&nbsp;en&nbsp;la&nbsp;interfaz&nbsp;de&nbsp;usuario.</span></dd></dl>
+
+<dl><dt><a name="Controlador-historial_eventos"><strong>historial_eventos</strong></a>(self) -&gt; list[dict[str, str]]</dt><dd><span class="code">Devuelve&nbsp;el&nbsp;historial&nbsp;de&nbsp;eventos&nbsp;para&nbsp;la&nbsp;interfaz.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;diccionarios&nbsp;con&nbsp;fecha,&nbsp;evento&nbsp;y&nbsp;detalle.</span></dd></dl>
+
+<dl><dt><a name="Controlador-pendientes"><strong>pendientes</strong></a>(self) -&gt; list[str]</dt><dd><span class="code">Eventos&nbsp;acumulados&nbsp;por&nbsp;otros&nbsp;hilos&nbsp;(se&nbsp;consumen&nbsp;en&nbsp;el&nbsp;hilo&nbsp;de&nbsp;la&nbsp;UI).</span></dd></dl>
+
+<dl><dt><a name="Controlador-productoras"><strong>productoras</strong></a>(self) -&gt; list[dict[str, str]]</dt><dd><span class="code">Consulta&nbsp;las&nbsp;productoras&nbsp;registradas&nbsp;en&nbsp;el&nbsp;sistema.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;filas&nbsp;con&nbsp;los&nbsp;datos&nbsp;de&nbsp;las&nbsp;productoras.</span></dd></dl>
+
+<dl><dt><a name="Controlador-rentas"><strong>rentas</strong></a>(self) -&gt; list[dict[str, str]]</dt><dd><span class="code">Consulta&nbsp;las&nbsp;rentas&nbsp;registradas&nbsp;mediante&nbsp;el&nbsp;servicio.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lista&nbsp;de&nbsp;filas&nbsp;con&nbsp;la&nbsp;clave,&nbsp;productora,&nbsp;fecha,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estado,&nbsp;cantidad&nbsp;de&nbsp;líneas&nbsp;y&nbsp;total&nbsp;de&nbsp;cada&nbsp;renta.</span></dd></dl>
+
+<dl><dt><a name="Controlador-reportes"><strong>reportes</strong></a>(self) -&gt; dict[str, str]</dt><dd><span class="code">Consulta&nbsp;los&nbsp;reportes&nbsp;disponibles&nbsp;en&nbsp;el&nbsp;sistema.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Diccionario&nbsp;con&nbsp;el&nbsp;nombre&nbsp;y&nbsp;resultado&nbsp;textual<br>
+&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;cada&nbsp;reporte:&nbsp;conteo&nbsp;por&nbsp;estado,&nbsp;ingresos&nbsp;por<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tipo,&nbsp;equipos&nbsp;más&nbsp;rentados&nbsp;y&nbsp;ticket&nbsp;promedio.</span></dd></dl>
+
+<dl><dt><a name="Controlador-revisar"><strong>revisar</strong></a>(self) -&gt; tuple[int, int]</dt><dd><span class="code">Solicita&nbsp;la&nbsp;revisión&nbsp;de&nbsp;rentas&nbsp;mediante&nbsp;el&nbsp;servicio.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Tupla&nbsp;con&nbsp;la&nbsp;cantidad&nbsp;de&nbsp;rentas&nbsp;canceladas&nbsp;y<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alertas&nbsp;emitidas,&nbsp;respectivamente.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-abrir_controlador"><strong>abrir_controlador</strong></a>(ruta_bd: str = 'datos.db') -&gt; collections.abc.Iterator[renta_audiovisual.app.controlador.Controlador]</dt><dd><span class="code">Proporciona&nbsp;un&nbsp;controlador&nbsp;con&nbsp;el&nbsp;servicio&nbsp;y&nbsp;monitor&nbsp;activos.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta_bd:&nbsp;Ruta&nbsp;de&nbsp;la&nbsp;base&nbsp;de&nbsp;datos&nbsp;SQLite.<br>
+&nbsp;<br>
+Yields:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Controlador">Controlador</a>&nbsp;conectado&nbsp;al&nbsp;servicio&nbsp;de&nbsp;rentas.<br>
+&nbsp;<br>
+Inicia&nbsp;el&nbsp;monitor&nbsp;después&nbsp;de&nbsp;suscribir&nbsp;el&nbsp;oyente&nbsp;de&nbsp;eventos.<br>
+Al&nbsp;finalizar&nbsp;el&nbsp;contexto,&nbsp;el&nbsp;servicio&nbsp;detiene&nbsp;el&nbsp;monitor<br>
+y&nbsp;cierra&nbsp;la&nbsp;conexión&nbsp;SQLite.</span></dd></dl>
+ <dl><dt><a name="-poblar_demo"><strong>poblar_demo</strong></a>(servicio: renta_audiovisual.servicio.servicio.ServicioRentas) -&gt; None</dt><dd><span class="code">Datos&nbsp;mínimos&nbsp;exigidos:&nbsp;6&nbsp;equipos,&nbsp;3&nbsp;productoras&nbsp;y&nbsp;4&nbsp;rentas&nbsp;(una&nbsp;por&nbsp;estado).</span></dd></dl>
+ <dl><dt><a name="-reloj_demo"><strong>reloj_demo</strong></a>() -&gt; datetime.date</dt><dd><span class="code">Reloj&nbsp;de&nbsp;ejemplo&nbsp;desplazado;&nbsp;útil&nbsp;para&nbsp;observar&nbsp;el&nbsp;monitor&nbsp;en&nbsp;la&nbsp;UI.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ESTADOS</strong> = ('ABIERTA', 'EN_CURSO', 'CERRADA', 'CANCELADA')<br>
+<strong>Fila</strong> = dict[str, str]<br>
+<strong>TIPOS</strong> = {'AUD': 'Audio (canales)', 'CAM': 'Camara (resolucion_mp)', 'ILU': 'Iluminacion (potencia_w)'}<br>
+<strong>__annotations__</strong> = {'ESTADOS': tuple[str, ...], 'TIPOS': dict[str, str]}</td></tr></table>
+</body></html>

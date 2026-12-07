@@ -26,7 +26,6 @@ addopts = "-q"
 python_version = "3.13"
 strict = true
 packages = ["renta_audiovisual"]
-exclude = ["renta_audiovisual/ui/"]
 
 [tool.ruff]
 line-length = 110
